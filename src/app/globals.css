@@ -3,32 +3,37 @@
 @tailwind utilities;
 
 :root {
-  --canvas: oklch(0.988 0.004 85);
-  --surface: oklch(1 0 0);
-  --text: oklch(0.22 0.008 85);
-  --muted: oklch(0.47 0.01 85);
-  --line: oklch(0.9 0.007 85);
-  --accent: oklch(0.45 0.12 255);
-  --focus: oklch(0.52 0.13 255);
-  --on-accent: oklch(0.99 0.003 85);
-  --accent-hover: oklch(0.38 0.12 255);
-  --image-outline: oklch(0 0 0 / 0.12);
+  --canvas: oklch(0.976 0.004 85);
+  --surface: oklch(0.991 0.002 85);
+  --field: oklch(0.942 0.004 85);
+  --text: oklch(0.216 0.003 85);
+  --muted: oklch(0.43 0.004 85);
+  --line: oklch(0.85 0.004 85);
+  --accent: oklch(0.285 0 0);
+  --focus: oklch(0.43 0 0);
+  --on-accent: oklch(0.984 0 0);
+  --accent-hover: oklch(0.16 0 0);
+  --image-outline: oklch(0 0 0 / 0.13);
+  --site-width: 76rem;
+  --site-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-space: clamp(3rem, 7vw, 6.4rem);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 }
 
 .dark {
-  --canvas: oklch(0.19 0.004 85);
-  --surface: oklch(0.225 0.005 85);
-  --text: oklch(0.94 0.006 85);
-  --muted: oklch(0.86 0.01 85);
-  --line: oklch(0.33 0.008 85);
-  --accent: oklch(0.84 0.08 250);
-  --focus: oklch(0.8 0.1 250);
-  --on-accent: oklch(0.15 0.01 250);
-  --accent-hover: oklch(0.9 0.06 250);
-  --image-outline: oklch(1 0 0 / 0.14);
+  --canvas: oklch(0.197 0.002 85);
+  --surface: oklch(0.231 0.002 85);
+  --field: oklch(0.263 0.002 85);
+  --text: oklch(0.95 0.003 85);
+  --muted: oklch(0.859 0.003 85);
+  --line: oklch(0.39 0.003 85);
+  --accent: oklch(0.924 0 0);
+  --focus: oklch(0.83 0 0);
+  --on-accent: oklch(0.18 0 0);
+  --accent-hover: oklch(0.985 0 0);
+  --image-outline: oklch(1 0 0 / 0.16);
 }
 
 html {
@@ -120,19 +125,8 @@ a {
 }
 
 @media (prefers-contrast: more) {
-  :root {
-    --muted: oklch(0.34 0.025 255);
-    --line: oklch(0.56 0.02 255);
-    --accent: oklch(0.43 0.2 255);
-    --focus: oklch(0.38 0.2 250);
-  }
-
-  .dark {
-    --muted: oklch(0.92 0.012 255);
-    --line: oklch(0.7 0.02 255);
-    --accent: oklch(0.92 0.1 250);
-    --focus: oklch(0.92 0.1 245);
-  }
+  :root { --muted: #343434; --line: #666; --focus: #171717; }
+  .dark { --muted: #ededed; --line: #aaa; --focus: #fff; }
 }
 
 @media (prefers-reduced-motion: reduce) {

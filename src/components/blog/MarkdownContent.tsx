@@ -9,7 +9,7 @@ type Block =
 
 export default function MarkdownContent({ content }: { content: string }) {
   return (
-    <div className="mt-12 space-y-7 text-base leading-8 text-[var(--muted)] sm:text-lg sm:leading-9">
+    <div className="essay-prose space-y-7">
       {parseBlocks(content).map((block, index) => renderBlock(block, index))}
     </div>
   )

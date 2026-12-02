@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import type { MouseEventHandler, RefObject } from "react"
@@ -8,14 +9,14 @@ import { profile } from "@/content/profile"
 import { ThemeToggle } from "./ThemeToggle"
 
 const navigation = [
-  { label: "Research", href: "/#research" },
-  { label: "Projects", href: "/#projects" },
+  { label: "Research", href: "/research" },
+  { label: "Projects", href: "/projects" },
   { label: "Writing", href: "/blog" },
   { label: "CV", href: profile.cv.href },
 ] as const
 
 // Static files such as the CV PDF bypass the client router.
-function NavLink({ href, ...props }: { href: string; className: string; onClick?: MouseEventHandler<HTMLAnchorElement>; children: string }) {
+function NavLink({ href, ...props }: { href: string; className: string; onClick?: MouseEventHandler<HTMLAnchorElement>; "aria-current"?: "page" | "location"; children: string }) {
   return href.endsWith(".pdf") ? <a href={href} {...props} /> : <Link href={href} {...props} />
 }
 
@@ -86,11 +87,15 @@ export function MobileMenuButton({
   )
 }
 
-export function MobileNavigation({ onSelect }: { onSelect: MouseEventHandler<HTMLAnchorElement> }) {
+function currentPage(path: string, href: string) {
+  return path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined
+}
+
+export function MobileNavigation({ onSelect, path = "" }: { onSelect: MouseEventHandler<HTMLAnchorElement>; path?: string }) {
   return (
     <nav id="mobile-navigation" className="site-header__mobile-nav" aria-label="Mobile navigation">
       {navigation.map((item) => (
-        <NavLink key={item.label} className="site-header__mobile-link" href={item.href} onClick={onSelect}>
+        <NavLink key={item.label} className="site-header__mobile-link" href={item.href} onClick={onSelect} aria-current={currentPage(path, item.href)}>
           {item.label}
         </NavLink>
       ))}
@@ -102,6 +107,7 @@ export function MobileNavigation({ onSelect }: { onSelect: MouseEventHandler<HTM
 }
 
 export function SiteHeader() {
+  const path = usePathname() ?? ""
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
 
@@ -127,14 +133,14 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link className="site-header__brand" href="/">
+        <Link className="site-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
           {profile.name}
         </Link>
 
         <div className="site-header__controls">
           <nav className="site-header__desktop-nav" aria-label="Primary navigation">
             {navigation.map((item) => (
-              <NavLink key={item.label} className="site-header__nav-link" href={item.href}>
+              <NavLink key={item.label} className="site-header__nav-link" href={item.href} aria-current={currentPage(path, item.href)}>
                 {item.label}
               </NavLink>
             ))}
@@ -149,7 +155,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {isMenuOpen && <MobileNavigation onSelect={handleMobileSelection} />}
+      {isMenuOpen && <MobileNavigation onSelect={handleMobileSelection} path={path} />}
     </header>
   )
 }

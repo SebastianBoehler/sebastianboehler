@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ArticleHeader } from "@/components/blog/ArticleHeader"
+import { FolioBack } from "@/components/site/PageCover"
 import MarkdownContent from "@/components/blog/MarkdownContent"
 import { getBlogPost, getBlogPosts } from "@/lib/blog"
 import { absoluteUrl, site } from "@/lib/site"
@@ -92,13 +93,16 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <article className="mx-auto w-full max-w-[70ch] px-4 py-16 sm:px-6 sm:py-24">
+    <article className="essay">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <ArticleHeader post={post} />
-      <MarkdownContent content={post.content} />
+      <div className="essay-reading">
+        <MarkdownContent content={post.content} />
+        <footer className="essay-end"><FolioBack href="/blog">Back to the writing archive</FolioBack></footer>
+      </div>
     </article>
   )
 }

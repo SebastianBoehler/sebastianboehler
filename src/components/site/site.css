@@ -12,8 +12,8 @@
 }
 
 .site-header__inner {
-  width: min(100% - 2rem, 75rem);
-  min-height: 3.75rem;
+  width: min(var(--site-width), calc(100% - var(--site-gutter) * 2));
+  min-height: 4.1rem;
   margin-inline: auto;
   display: flex;
   align-items: center;
@@ -34,7 +34,7 @@
 
 .site-header__brand {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.24rem);
   font-weight: 600;
 }
 
@@ -58,6 +58,8 @@
   transition: color 160ms ease;
 }
 
+.site-header__nav-link[aria-current],
+.site-header__mobile-link[aria-current],
 .site-header__nav-link:hover,
 .site-header__mobile-link:hover {
   color: var(--text);
@@ -107,7 +109,7 @@
   top: 100%;
   right: 0;
   left: 0;
-  padding: 0.75rem 1rem 1rem;
+  padding: 0.75rem var(--site-gutter) 1rem;
   display: grid;
   border-bottom: 1px solid var(--line);
   background: var(--surface);
@@ -121,7 +123,7 @@
 }
 
 .site-footer__inner {
-  width: min(100% - 2rem, 75rem);
+  width: min(var(--site-width), calc(100% - var(--site-gutter) * 2));
   margin-inline: auto;
   padding-block: 2rem;
   display: flex;
@@ -169,3 +171,7 @@
     background: Canvas;
   }
 }
+
+.site-header [aria-current]:not(.site-header__brand) { text-decoration: underline; text-underline-offset: .4em; }
+.theme-toggle:hover, .site-header__menu-button:hover { background: var(--field); }
+.site-footer { background: var(--field); }

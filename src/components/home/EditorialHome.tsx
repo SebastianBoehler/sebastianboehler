@@ -2,32 +2,8 @@ import Link from "next/link"
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { profile } from "@/content/profile"
 import { competitions, projects, publications } from "@/content/work"
+import { BrazenFigure } from "@/components/site/BrazenFigure"
 import type { BlogPostMeta } from "@/lib/blog"
-
-function PortalFigure() {
-  const traces = Array.from({ length: 22 }, (_, i) => {
-    const points = Array.from({ length: 145 }, (_, j) => {
-      const t = j / 144 * Math.PI * 2
-      const r = 1 + .21 * Math.cos(3 * t + i * .093) + .09 * Math.sin(2 * t - i * .12)
-      const x = 349 + Math.cos(t) * r * (148 + i * 5.3) + i * .7
-      const y = 273 + Math.sin(t) * r * (128 + i * 4.5) - Math.cos(t) * (38 + i * .9)
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    return <polyline key={i} points={points.join(" ")} opacity={.32 + (i % 5) * .115} />
-  })
-  return (
-    <figure className="editorial-hero__figure" aria-hidden="true">
-      <svg viewBox="0 0 640 520" fill="none" focusable="false">
-        <path className="editorial-gridline" d="M25 42H615V478H25z M25 151H615 M25 260H615 M25 369H615 M172.5 42V478 M320 42V478 M467.5 42V478" />
-        <path className="editorial-gridline" d="M25 35V49M18 42H32 M615 35V49M608 42H622 M25 471V485M18 478H32 M615 471V485M608 478H622" />
-        <g className="editorial-traces" transform="translate(41.88 32.76) scale(.88)">{traces}</g>
-        <circle cx="349" cy="273" r="3" fill="currentColor" />
-        <path className="editorial-gridline" d="M316 273H339M359 273H382M349 240V263M349 283V306" />
-      </svg>
-      <figcaption>Contour study <span>Illustration</span></figcaption>
-    </figure>
-  )
-}
 
 const learn = competitions.find((item) => item.id === "learn2design")!
 const quant = competitions.find((item) => item.id === "start-hack")!
@@ -43,7 +19,7 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
       <section className="editorial-hero" aria-labelledby="editorial-title">
         <div className="editorial-wrap editorial-hero__inner">
           <div className="editorial-hero__copy">
-            <h1 id="editorial-title">Sebastian<br />Böhler<span>.</span></h1>
+            <h1 id="editorial-title">Sebastian Böhler</h1>
             <p className="editorial-hero__role">Research &amp; engineering</p>
             <p className="editorial-hero__intro">I build simulators and learning systems for scientific design, robotics and speech. I study computer science in Tübingen and run Sunderlabs.</p>
             <div className="editorial-actions">
@@ -51,7 +27,7 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
               <External href={profile.cv.href}>CV</External>
             </div>
           </div>
-          <PortalFigure />
+          <BrazenFigure priority />
         </div>
         <aside className="editorial-event editorial-wrap" id="neurips-sydney" aria-label="NeurIPS Sydney">
           <div><strong>NeurIPS Sydney</strong><span>Learn2Design talk &amp; poster · Friday, 11 December 2026</span></div>
@@ -62,7 +38,7 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
       <section className="editorial-wrap editorial-work" id="projects" aria-labelledby="editorial-work-title">
         <div className="editorial-heading">
           <h2 id="editorial-work-title" data-anchor-focus tabIndex={-1}>Selected work</h2>
-          <p>Three projects, with results and sources.</p>
+          <Link className="editorial-link" href="/projects">All projects <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
 
         <article className="editorial-feature">
@@ -109,7 +85,7 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
               <p>{paper.title}</p>
               <p className="editorial-muted">{paper.venue}</p>
               <External href={paper.links[0].href}>Read the paper</External>
-              <Link className="editorial-link editorial-archive__follow" href="/neurips">More competition results <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              <Link className="editorial-link editorial-archive__follow" href="/research">Research and results <ArrowUpRight size={16} aria-hidden="true" /></Link>
             </div>
             <div id="writing">
               <h3>Recent writing</h3>

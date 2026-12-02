@@ -1,48 +1,39 @@
 .editorial {
-  --ed-paper: #f4f2e9;
-  --ed-ink: #1c2320;
-  --ed-muted: #535c53;
-  --ed-rule: #c9cac0;
-  --ed-accent: #435b35;
-  --ed-hero: #1c2320;
-  --ed-hero-ink: #f4f2e9;
-  --ed-hero-muted: #c0c8b9;
-  --ed-hero-accent: #d3e6ab;
-  --ed-hero-rule: #49534b;
-  --ed-block: #e6eadb;
-  --ed-secondary: #eae8de;
-  --ed-gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --ed-paper: var(--canvas);
+  --ed-ink: var(--text);
+  --ed-muted: var(--muted);
+  --ed-rule: var(--line);
+  --ed-accent: var(--accent);
+  --ed-hero: var(--field);
+  --ed-hero-ink: var(--text);
+  --ed-hero-muted: var(--muted);
+  --ed-hero-accent: var(--accent);
+  --ed-hero-rule: var(--line);
+  --ed-block: var(--field);
+  --ed-secondary: var(--field);
+  --ed-gutter: var(--site-gutter);
   background: var(--ed-paper);
   color: var(--ed-ink);
   overflow: clip;
 }
-.dark .editorial {
-  --ed-paper: #242d27;
-  --ed-ink: #f1f0e5;
-  --ed-muted: #c5cbbe;
-  --ed-rule: #505a51;
-  --ed-accent: #d3e6ab;
-  --ed-block: #303c30;
-  --ed-secondary: #1f2822;
-}
 .editorial * { scroll-margin-top: 5.25rem; }
 .editorial a { color: inherit; }
 .editorial a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.editorial-wrap { width: min(74rem, calc(100% - var(--ed-gutter) * 2)); margin-inline: auto; }
+.editorial-wrap { width: min(var(--site-width), calc(100% - var(--ed-gutter) * 2)); margin-inline: auto; }
 .editorial-hero { background: var(--ed-hero); color: var(--ed-hero-ink); }
 .editorial-hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
   align-items: center;
-  min-height: min(39rem, 75svh);
+  min-height: min(36rem, 65svh);
   gap: clamp(1.25rem, 4vw, 3.75rem);
   padding-block: clamp(3rem, 7vw, 6.25rem) clamp(2.5rem, 5vw, 4.5rem);
 }
 .editorial-hero h1 {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 7.6vw, 7rem);
+  font-size: clamp(3.2rem, 6.8vw, 6.8rem);
   font-weight: 600;
-  line-height: .86;
+  line-height: .92;
   letter-spacing: -.062em;
   margin: 0 0 clamp(1.3rem, 3vw, 2rem);
 }
@@ -50,13 +41,10 @@
 .editorial-hero__role { font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 600; margin: 0 0 .45rem; }
 .editorial-hero__intro { max-width: 35ch; color: var(--ed-hero-muted); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.6; margin-bottom: 1.35rem; }
 .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; }
-.editorial .editorial-button { display: inline-flex; gap: .75rem; align-items: center; padding: 0 .85rem; min-height: 44px; color: var(--ed-hero); background: var(--ed-hero-accent); font-weight: 650; font-size: .9rem; text-decoration: none; }
+.editorial .editorial-button { display: inline-flex; gap: .75rem; align-items: center; padding: 0 .85rem; min-height: 44px; color: var(--on-accent); background: var(--ed-hero-accent); font-weight: 650; font-size: .9rem; text-decoration: none; }
 .editorial-button:hover { filter: brightness(1.08); }
-.editorial-hero__figure { min-width: 0; margin: 0; color: var(--ed-hero-accent); }
-.editorial-hero__figure svg { display: block; width: 100%; }
-.editorial-gridline { stroke: var(--ed-hero-rule); stroke-width: 1; }
-.editorial-traces { stroke: var(--ed-hero-accent); stroke-width: 1.18; }
-.editorial-hero__figure figcaption { display: flex; justify-content: space-between; padding-inline: 3.9%; font-size: .74rem; color: var(--ed-hero-muted); }
+.editorial-hero__inner .brazen-figure { min-width: 0; align-self: center; }
+.editorial-hero__copy { animation: folio-entrance 360ms ease-out both; }
 .editorial-event {
   border-top: 1px solid var(--ed-hero-rule);
   display: flex;
@@ -109,8 +97,6 @@ body:has(.editorial) .site-footer { margin-top: 0; }
   .editorial-hero__inner, .editorial-feature, .editorial-pair, .editorial-archive__grid, .editorial-end { grid-template-columns: minmax(0, 1fr); }
   .editorial-hero__inner { min-height: auto; gap: 1.15rem; padding-block: 2.7rem 1.25rem; }
   .editorial-hero h1 { font-size: clamp(3.4rem, 12.5vw, 5.1rem); }
-  .editorial-hero__figure { max-width: 28rem; width: 100%; justify-self: center; }
-  .editorial-hero__figure svg { max-height: 14.5rem; }
   .editorial-event div { display: grid; gap: .2rem; }
   .editorial-pair article + article { border-top: 1px solid var(--ed-rule); }
 }

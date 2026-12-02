@@ -96,7 +96,7 @@ test("keeps dark secondary and primary-control text above the APCA QA floor", as
   expect(Math.abs(apca(onAccent, accent))).toBeGreaterThanOrEqual(75)
 })
 
-test("activates the rendered mobile Projects link, closes the menu, and focuses its destination", () => {
+test("links to the project index and keeps same-page anchors accessible", () => {
   const MobileNavigation = Reflect.get(SiteHeaderModule, "MobileNavigation")
   const MobileMenuButton = Reflect.get(SiteHeaderModule, "MobileMenuButton")
   const handleMobileLinkSelection = Reflect.get(SiteHeaderModule, "handleMobileLinkSelection")
@@ -134,13 +134,13 @@ test("activates the rendered mobile Projects link, closes the menu, and focuses 
     },
   }
 
-  expect(workHref).toBe("/#projects")
+  expect(workHref).toBe("/projects")
   expect(destination).toMatch(
     /<h2(?=[^>]*data-anchor-focus="true")(?=[^>]*tabindex="-1")[^>]*>/,
   )
 
   handleMobileLinkSelection({
-    currentTarget: { href: new URL(workHref!, location.href).href },
+    currentTarget: { href: new URL("/#projects", location.href).href },
     preventDefault: () => { prevented = true },
   }, () => { isMenuOpen = false }, browser as unknown as Parameters<
     typeof SiteHeaderModule.handleMobileLinkSelection

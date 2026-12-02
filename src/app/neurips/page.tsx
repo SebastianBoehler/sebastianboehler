@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { NetworkingOverview } from "@/components/home/NetworkingOverview"
-import "@/components/home/overview.css"
 import { profile } from "@/content/profile"
 import { getBlogPosts } from "@/lib/blog"
 

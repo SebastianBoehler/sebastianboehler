@@ -7,6 +7,8 @@ import "./concept-lab.css"
 import "./concept-lab-primitives.css"
 import "./concept-lab-charts.css"
 import "@/components/site/site.css"
+import "@/components/site/folio.css"
+
 import { ThemeProvider } from "@/components/ThemeProvider"
 import { SiteFooter } from "@/components/site/SiteFooter"
 import { SiteHeader } from "@/components/site/SiteHeader"

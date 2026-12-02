@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { FolioJump, PageCover } from "@/components/site/PageCover"
 import { PostRow } from "@/components/blog/PostRow"
 import { getBlogPosts } from "@/lib/blog"
 import { absoluteUrl, site } from "@/lib/site"
@@ -45,25 +46,17 @@ export default async function BlogPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[75rem] px-4 py-16 sm:px-6 sm:py-24 lg:py-28">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <header className="max-w-3xl space-y-4">
-        <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-7xl">
-          Writing archive
-        </h1>
-        <p className="max-w-[65ch] text-lg leading-8 text-[var(--muted)] sm:text-xl sm:leading-9">
-          Lightweight posts on models, software systems, and the strange parts of engineering with AI.
-        </p>
-      </header>
-
-      <div className="mt-14 max-w-5xl border-t border-[var(--line)] sm:mt-20">
-        {posts.map((post) => (
-          <PostRow key={post.slug} post={post} />
-        ))}
-      </div>
-    </div>
+      <PageCover section="Portfolio / Writing" title="Writing archive" description="Notes on machine learning, research software, and building with AI. Some essays include interactive experiments.">
+        <FolioJump href="#essay-index">Browse the essays</FolioJump>
+      </PageCover>
+      <section id="essay-index" className="folio-shell folio-section" aria-label="Essays in publication order">
+        {posts.map((post, index) => <PostRow key={post.slug} post={post} featured={index === 0} />)}
+      </section>
+    </>
   )
 }

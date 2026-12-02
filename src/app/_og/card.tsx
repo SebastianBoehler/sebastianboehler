@@ -9,8 +9,8 @@ export const ogAlt = `${profile.name}: research and NeurIPS 2026 competitions`
 
 const ink = "#262522"
 const muted = "#6b6a63"
-const paper = "#fbfaf7"
-const accent = "#2f5596"
+const paper = "#f4f3ef"
+const accent = "#343434"
 
 // Source Serif 4 (SIL Open Font License), bundled because next/og cannot use next/font.
 export async function renderCard(eyebrow: string) {

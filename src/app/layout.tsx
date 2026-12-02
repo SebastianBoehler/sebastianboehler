@@ -22,7 +22,7 @@ const serif = Source_Serif_4({
 
 const title = "Sebastian Böhler"
 const description =
-  "M.Sc. Computer Science student at the University of Tübingen and founder of Sunderlabs. NeurIPS 2026 competitions: fusion equilibria, gravitational-wave detector design, EEG decoding."
+  "Research and engineering in simulation, scientific machine learning and speech. M.Sc. Computer Science student in Tübingen and founder of Sunderlabs."
 
 const themeScript = `(() => {
   try {

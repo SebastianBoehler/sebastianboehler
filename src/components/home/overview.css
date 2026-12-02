@@ -42,12 +42,14 @@
 .overview-background strong { font-weight: 550; }
 .overview-background span, .overview-tools { color: var(--muted); }
 .overview .overview-tools { margin-top: 0.85rem; font-size: 0.75rem; }
-.overview-meet { display: flex; align-items: center; gap: 0.65rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1.1rem; }
-.overview-meet > span:nth-child(2) { flex: 1; }
-.overview-meet strong, .overview-meet span span { display: block; font-size: 0.8125rem; }
-.overview-meet strong { font-weight: 550; }
-.overview-meet span span { color: var(--muted); font-size: 0.75rem; }
-.overview-meet__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.overview-meet { padding: 0.9rem 0.95rem 0.35rem; margin-top: 0.65rem; border: 1px solid var(--line); border-radius: 0.4rem; }
+.overview-meet h2 { display: flex; align-items: center; gap: 0.5rem; }
+.overview-meet__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: 0 0 6px; }
+.overview-meet .overview-meet__talk { margin-top: 0.4rem; font-size: 0.85rem; }
+.overview-meet .overview-meet__details { margin-top: 0.16rem; font-size: 0.75rem; color: var(--muted); }
+.overview-meet .overview-meet__description { margin-top: 0.4rem; font-size: 0.8125rem; }
+.overview-meet .overview-meet__links { margin-top: 0.25rem; display: flex; flex-wrap: wrap; column-gap: 0.8rem; }
+.overview-meet__links a { display: inline-flex; align-items: center; gap: 0.22rem; min-height: 44px; font-size: 0.75rem; text-decoration: underline; text-underline-offset: 0.2em; }
 
 .overview-section-heading { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.9rem; }
 .overview-section-heading > span { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }

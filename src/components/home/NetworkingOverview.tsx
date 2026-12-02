@@ -24,6 +24,7 @@ function Identity() {
       <ul className="overview-socials" aria-label="Profile links">
         {profile.socialLinks.map((link) => <li key={link.label}><a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></li>)}
       </ul>
+      <NeuripsCard />
       <div className="overview-background">
         <h2>Background</h2>
         <p><strong>{education[0].role}</strong><span>{education[0].organization} · since 2025</span></p>
@@ -31,11 +32,29 @@ function Identity() {
         <p><strong>Founder, Sunderlabs</strong><span>Simulation, robot learning and speech</span></p>
         <p className="overview-tools">{overview.tools}</p>
       </div>
-      <a className="overview-meet" href={`mailto:${profile.email}?subject=Meet%20at%20NeurIPS`}>
-        <span className="overview-meet__dot" aria-hidden="true" />
-        <span><strong>Meet at NeurIPS</strong><span>Sydney · 11–12 December 2026</span></span>
-        <ArrowUpRight size={16} aria-hidden="true" />
-      </a>
+    </section>
+  )
+}
+
+function NeuripsCard() {
+  const links = [
+    { label: "Workshop programme", href: "https://neurips.cc/virtual/2026/loc/sydney/competition/137689" },
+    { label: "Official results", href: "https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv" },
+    { label: "Robot learning in simulation", href: "https://www.sunderlabs.com/results#insertion" },
+    { label: "Meet in Sydney", href: `mailto:${profile.email}?subject=Meet%20at%20NeurIPS` },
+  ]
+
+  return (
+    <section className="overview-meet" id="neurips-sydney" aria-labelledby="neurips-sydney-heading">
+      <h2 id="neurips-sydney-heading"><span className="overview-meet__dot" aria-hidden="true" />NeurIPS Sydney</h2>
+      <p className="overview-meet__talk"><strong>Learn2Design talk &amp; poster</strong></p>
+      <p className="overview-meet__details">Friday 11 December · ICC Sydney · C4.2<br />Workshop 08:00–10:15 AEDT</p>
+      <p className="overview-meet__description">Optimizing gravitational-wave detector designs with a differentiable simulator in JAX.</p>
+      <ul className="overview-meet__links">
+        {links.map(({ label, href }) => (
+          <li key={href}><a href={href}>{label} <ArrowUpRight size={13} aria-hidden="true" /></a></li>
+        ))}
+      </ul>
     </section>
   )
 }

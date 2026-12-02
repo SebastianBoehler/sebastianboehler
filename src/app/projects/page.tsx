@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { QuadrupedArtifact, quadrupedDemo } from "@/components/site/WorkArtifacts"
 import { BrazenFigure } from "@/components/site/BrazenFigure"
 import { FolioJump, PageCover, SectionTitle, SourceLinks } from "@/components/site/PageCover"
 import { competitions, projects } from "@/content/work"
@@ -29,6 +30,15 @@ export default function ProjectsPage() {
               <SourceLinks links={[{ label: "Source and benchmarks", href: "https://github.com/sunderlabs-ug/brazen" }]} />
             </div>
             <BrazenFigure detail priority />
+          </div>
+          <div className="folio-exhibit" id="quadruped">
+            <div className="folio-exhibit__copy">
+              <p className="folio-index">Sunderlabs · Robot learning</p>
+              <h2>Wheeled quadruped</h2>
+              <p>One learned policy for rolling across smooth ground and stepping over uneven terrain. The replay shows a simulation, not a hardware trial.</p>
+              <SourceLinks links={[{ label: "Watch the replay and see the results", href: quadrupedDemo }]} />
+            </div>
+            <QuadrupedArtifact />
           </div>
         </section>
 

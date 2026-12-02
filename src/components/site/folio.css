@@ -78,3 +78,10 @@
   .essay-index__row > .folio-index { grid-column: 1 / -1; }
   .essay-index__entry--latest .essay-index__row { min-height: initial; }
 }
+.work-artifact__frame { aspect-ratio: 3 / 2; overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.work-artifact__frame img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.work-artifact--scene img { object-fit: cover; object-position: 45% 50%; }
+.work-artifact--diagram img { padding: clamp(.55rem,1.3vw,1.25rem); }
+.work-artifact--plot img { padding-block: .32rem; }
+
+.work-artifact__credit { display: block; }

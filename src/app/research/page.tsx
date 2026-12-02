@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { InterferometerArtifact } from "@/components/site/WorkArtifacts"
 import { FolioJump, PageCover, SectionTitle, SourceLinks } from "@/components/site/PageCover"
 import { neuripsCompetitions, publications, grants } from "@/content/work"
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 }
 
 export default function ResearchPage() {
+  const learn = neuripsCompetitions.find((item) => item.id === "learn2design")!
   const fusion = neuripsCompetitions.find((item) => item.id === "fusion")!
   const figure = fusion.figure!
   return (
@@ -29,7 +31,15 @@ export default function ResearchPage() {
         </section>
         <section className="folio-section" aria-labelledby="competition-results">
           <SectionTitle id="competition-results" index="02 / Results">Competition research</SectionTitle>
-          {neuripsCompetitions.filter((item) => item.id !== "fusion").map(({ id, name, venue, result, summary, links }) => (
+          <article className="folio-exhibit" id={learn.id}>
+            <div className="folio-exhibit__copy">
+              <p className="folio-index">{learn.venue}</p>
+              <h3 className="folio-display">{learn.name}</h3>
+              <p className="folio-placement">{learn.result}</p><p>{learn.summary}</p><SourceLinks links={learn.links} />
+            </div>
+            <InterferometerArtifact />
+          </article>
+          {neuripsCompetitions.filter((item) => item.id !== "fusion" && item.id !== "learn2design").map(({ id, name, venue, result, summary, links }) => (
             <article className="folio-row" key={id} id={id}>
               <p className="folio-index">{venue}</p>
               <div><h3>{name}</h3><p className="folio-placement">{result}</p><p>{summary}</p><SourceLinks links={links} /></div>

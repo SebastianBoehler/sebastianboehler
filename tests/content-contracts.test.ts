@@ -118,6 +118,10 @@ test("academic homepage makes contact and research scannable without publishing 
   expect(markup).toContain("13th of 110")
   expect(markup).toContain("11th in cross-machine generalisation")
   expect(markup).toContain("3.97×")
+  const background = markup.match(/<section[^>]*id="background"[^>]*>[\s\S]*?<\/section>/)?.[0]
+  expect(background).toContain("M.Sc. Computer Science")
+  expect(background).toContain("B.Sc. Computer Science")
+  expect(background).toContain("IU International University of Applied Sciences")
   expect(markup).toContain('href="/neurips#neurips-sydney"')
   expect(markup).toContain('href="/projects#brazen"')
   expect(markup).toContain('href="/research#fusion"')

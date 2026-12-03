@@ -83,9 +83,9 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
         </Entry>
       </IndexSection>
 
-      <IndexSection id="background" title="Experience">
+      <IndexSection id="background" title="Experience &amp; education">
         <ol className="academic-timeline">
-          {[experience[0], education[0], experience[1], experience[3]].map((item) => (
+          {[experience[0], ...education, experience[1], experience[3]].map((item) => (
             <li key={item.organization}><div><strong>{item.role}</strong><span>{item.organization}</span></div><small>{item.period}</small></li>
           ))}
         </ol>

@@ -1,8 +1,8 @@
 import Link from "next/link"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
-import { profile } from "@/content/profile"
-import { competitions, projects, publications } from "@/content/work"
-import { FusionArtifact, InterferometerArtifact, QuadrupedArtifact, quadrupedDemo } from "@/components/site/WorkArtifacts"
+import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react"
+import type { ReactNode } from "react"
+import { education, experience, profile } from "@/content/profile"
+import { competitions, publications } from "@/content/work"
 import type { BlogPostMeta } from "@/lib/blog"
 
 const learn = competitions.find((item) => item.id === "learn2design")!
@@ -10,121 +10,97 @@ const fusion = competitions.find((item) => item.id === "fusion")!
 const quant = competitions.find((item) => item.id === "start-hack")!
 const paper = publications[0]
 
-function External({ href, children }: { href: string; children: React.ReactNode }) {
-  return <a className="editorial-link" href={href}>{children} <ArrowUpRight size={16} aria-hidden="true" /></a>
+function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return href.startsWith("/") && !href.endsWith(".pdf")
+    ? <Link className="academic-link" href={href}>{children} <ArrowRight aria-hidden="true" size={13} /></Link>
+    : <a className="academic-link" href={href}>{children} <ArrowUpRight aria-hidden="true" size={13} /></a>
+}
+
+function IndexSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section className="academic-section" id={id} aria-labelledby={`academic-${id}-title`}>
+      <h2 id={`academic-${id}-title`} tabIndex={-1} data-anchor-focus>{title}</h2>
+      <div className="academic-section__body">{children}</div>
+    </section>
+  )
+}
+
+function Entry({ title, summary, children }: { title: string; summary: string; children: ReactNode }) {
+  return <article className="academic-entry"><h3>{title}</h3><p>{summary}</p><div className="academic-entry__links">{children}</div></article>
 }
 
 export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
   return (
-    <div className="editorial">
-      <section className="editorial-hero" aria-labelledby="editorial-title">
-        <div className="editorial-wrap editorial-hero__inner">
-          <div className="editorial-hero__copy">
-            <p className="editorial-hero__role">Research &amp; engineering</p>
-            <h1 id="editorial-title">Sebastian Böhler</h1>
-            <div className="editorial-hero__deck">
-              <p className="editorial-hero__intro">I build simulators and learning systems for scientific design, robotics and speech. I study computer science in Tübingen and run Sunderlabs.</p>
-              <div className="editorial-actions">
-                <a className="editorial-button" href="#projects">Selected work <ArrowDown size={16} aria-hidden="true" /></a>
-                <External href={profile.cv.href}>CV</External>
-              </div>
-            </div>
-          </div>
-        </div>
-        <aside className="editorial-event editorial-wrap" id="neurips-sydney" aria-label="NeurIPS Sydney">
-          <div><strong>NeurIPS Sydney</strong><span>Learn2Design talk &amp; poster · Friday, 11 December 2026</span></div>
-          <Link className="editorial-link" href="/neurips#neurips-sydney">Talk &amp; venue <ArrowUpRight size={16} aria-hidden="true" /></Link>
-        </aside>
+    <div className="academic">
+      <section className="academic-intro" aria-labelledby="editorial-title">
+        <h1 id="editorial-title">{profile.name}</h1>
+        <p className="academic-intro__line">Machine learning, simulation &amp; scientific computing</p>
+        <p className="academic-intro__bio">I’m a computer science M.Sc. student at the University of Tübingen and a research assistant at the Hector Research Institute. My work spans gravitational-wave detector design, robot learning in simulation, and speech models.</p>
+        <ul className="academic-contact" aria-label="Contact and profiles">
+          <li><a className="academic-contact__email" href={`mailto:${profile.email}`}><Mail size={17} aria-hidden="true" /> Email</a></li>
+          {profile.socialLinks.filter(({ label }) => label !== "Hugging Face").reverse().map(({label, href}) => <li key={href}><TextLink href={href}>{label}</TextLink></li>)}
+          <li><TextLink href={profile.cv.href}>CV</TextLink></li>
+          <li className="academic-contact__extra"><TextLink href="https://x.com/sebastianboehle">X</TextLink></li>
+        </ul>
       </section>
 
-      <section className="editorial-wrap editorial-work" id="projects" aria-labelledby="editorial-work-title">
-        <div className="editorial-heading">
-          <h2 id="editorial-work-title" data-anchor-focus tabIndex={-1}>Selected work</h2>
-          <Link className="editorial-link" href="/projects">All projects <ArrowUpRight size={16} aria-hidden="true" /></Link>
+      <aside className="academic-event" id="neurips-sydney" aria-labelledby="academic-event-title">
+        <MapPin size={19} strokeWidth={1.75} aria-hidden="true" />
+        <div><h2 id="academic-event-title">NeurIPS Sydney</h2><p>Learn2Design talk &amp; poster · <time dateTime="2026-12-11">Friday, 11 December</time> · ICC Sydney, C4.2</p></div>
+        <div className="academic-event__links">
+          <TextLink href="/neurips#neurips-sydney">Talk details</TextLink>
+          <TextLink href={`mailto:${profile.email}?subject=Meet%20at%20NeurIPS`}>Meet in Sydney</TextLink>
         </div>
+      </aside>
 
-        <div className="editorial-exhibits">
-          <article>
-            <QuadrupedArtifact />
-            <p className="editorial-project-type">01 / Robotics</p>
-            <h3>Robotics at Sunderlabs</h3>
-            <p>Robot learning in simulation, from wheeled locomotion to Brazen, our MuJoCo-compatible physics engine for Apple GPUs.</p>
-            <div className="editorial-exhibit-links">
-              <External href={quadrupedDemo}>Watch the robot dog</External>
-              <Link className="editorial-link" href="/projects#brazen">Brazen benchmark <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            </div>
-          </article>
-          <article>
-            <InterferometerArtifact />
-            <p className="editorial-project-type">02 / Scientific design</p>
-            <h3>Learn2Design</h3>
-            <p className="editorial-proof">13th of 110 <span>Final round</span></p>
-            <p>Optimizing gravitational-wave detector designs in a differentiable simulator.</p>
-            <div className="editorial-exhibit-links">
-              <External href={learn.links[0].href}>Official leaderboard</External>
-              <Link className="editorial-link" href="/neurips#neurips-sydney">Sydney talk <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            </div>
-          </article>
-          <article>
-            <FusionArtifact />
-            <p className="editorial-project-type">03 / Scientific computing</p>
-            <h3>Fusion equilibrium</h3>
-            <p className="editorial-proof">11th <span>Cross-machine generalisation</span></p>
-            <p>Reconstructing tokamak magnetic equilibria from diagnostics with a physics solver.</p>
-            <External href={fusion.links[0].href}>Code &amp; write-up</External>
-          </article>
-        </div>
-        <article className="editorial-result-line">
-          <div>
-            <h3>QuantCo challenge</h3>
-            <p>1st of 12 teams · An insurance-pricing agent with a 60-second deadline.</p>
-          </div>
-          <External href={quant.links[0].href}>Code &amp; report</External>
-        </article>
-      </section>
+      <IndexSection id="research" title="Selected research">
+        <Entry title="Gravitational-wave detector design" summary="13th of 110 in the final round of NeurIPS Learn2Design. Optimised interferometer designs in a differentiable simulator.">
+          <TextLink href="/research#learn2design">Learn2Design</TextLink>
+          <TextLink href={learn.links[0].href}>Official leaderboard</TextLink>
+        </Entry>
+        <Entry title="Magnetic equilibria in fusion plasmas" summary="11th in cross-machine generalisation at NeurIPS. Reconstructed tokamak equilibria from diagnostics using a physics solver.">
+          <TextLink href="/research#fusion">Method &amp; figure</TextLink>
+          <TextLink href={fusion.links[1].href}>Results</TextLink>
+        </Entry>
+        <Entry title={paper.title} summary={paper.venue}>
+          <TextLink href={paper.links[0].href}>Read the paper</TextLink>
+          <TextLink href="/research">All research</TextLink>
+        </Entry>
+      </IndexSection>
 
-      <section className="editorial-archive" id="research" aria-labelledby="editorial-research-title">
-        <div className="editorial-wrap">
-          <div className="editorial-heading"><h2 id="editorial-research-title" data-anchor-focus tabIndex={-1}>Research &amp; writing</h2></div>
-          <div className="editorial-archive__grid">
-            <div>
-              <h3>Publication</h3>
-              <p>{paper.title}</p>
-              <p className="editorial-muted">{paper.venue}</p>
-              <External href={paper.links[0].href}>Read the paper</External>
-              <Link className="editorial-link editorial-archive__follow" href="/research">Research and results <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            </div>
-            <div id="writing">
-              <h3>Recent writing</h3>
-              <ul>{posts.slice(0, 3).map((post) => <li key={post.slug}><Link className="editorial-link" href={`/blog/${post.slug}`}>{post.title} <ArrowUpRight size={16} aria-hidden="true" /></Link></li>)}</ul>
-              <Link className="editorial-link editorial-archive__follow" href="/blog">All posts <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="editorial-wrap editorial-project-index">
-        <details>
-          <summary>More projects</summary>
-          <ul>{projects.map((project) => (
-            <li key={project.id}>
-              <External href={project.links[0].href}>{project.name}</External>
-              <p>{project.summary} {project.status}</p>
-            </li>
-          ))}</ul>
-        </details>
-      </div>
-      <section id="background" className="editorial-wrap editorial-end" aria-labelledby="editorial-background-title">
-        <div>
-          <h2 id="editorial-background-title">Background</h2>
-          <p>M.Sc. Computer Science at the University of Tübingen. Research assistant at the Hector Research Institute. Founder of <a href="https://sunderlabs.com">Sunderlabs</a>.</p>
-          <External href={profile.cv.href}>Full CV</External>
-        </div>
-        <div id="contact">
-          <h2>Get in touch</h2>
-          <p>Open to research collaborations and internships, including quantitative research.</p>
-          <External href={`mailto:${profile.email}`}>{profile.email}</External>
-        </div>
-      </section>
+      <IndexSection id="projects" title="Selected projects">
+        <Entry title="Brazen" summary="Open-source MuJoCo-compatible physics on Apple GPUs. 3.97× MuJoCo C throughput on Panda peg insertion on the same M4 Max.">
+          <TextLink href="/projects#brazen">Benchmark &amp; setup</TextLink>
+          <TextLink href="https://github.com/sunderlabs-ug/brazen">GitHub</TextLink>
+        </Entry>
+        <Entry title="QuantCo challenge" summary="1st of 12 teams at START Hack Munich. Our agent priced simulated insurance claims under a 60-second deadline.">
+          <TextLink href="/projects#quantco">Project details</TextLink>
+          <TextLink href={quant.links[0].href}>Code &amp; report</TextLink>
+        </Entry>
+        <Entry title="Robot learning in simulation" summary="A single policy for wheeled locomotion on smooth and uneven ground. The replay shows simulation, not a hardware trial.">
+          <TextLink href="/projects#quadruped">Replay &amp; details</TextLink>
+          <TextLink href="/projects">All projects</TextLink>
+        </Entry>
+      </IndexSection>
+
+      <IndexSection id="background" title="Experience">
+        <ol className="academic-timeline">
+          {[experience[0], education[0], experience[1], experience[3]].map((item) => (
+            <li key={item.organization}><div><strong>{item.role}</strong><span>{item.organization}</span></div><small>{item.period}</small></li>
+          ))}
+        </ol>
+        <TextLink href={profile.cv.href}>Full CV</TextLink>
+      </IndexSection>
+
+      <IndexSection id="writing" title="Writing">
+        <ul className="academic-writing">{posts.slice(0, 3).map((post) => <li key={post.slug}><TextLink href={`/blog/${post.slug}`}>{post.title}</TextLink></li>)}</ul>
+        <TextLink href="/blog">All posts</TextLink>
+      </IndexSection>
+
+      <IndexSection id="contact" title="Contact">
+        <p className="academic-contact-note">I’m open to research collaborations and internships, including quantitative research.</p>
+        <TextLink href={`mailto:${profile.email}`}>{profile.email}</TextLink>
+      </IndexSection>
     </div>
   )
 }

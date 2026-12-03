@@ -24,7 +24,7 @@ const serif = Source_Serif_4({
 
 const title = "Sebastian Böhler"
 const description =
-  "Research and engineering in simulation, scientific machine learning and speech. M.Sc. Computer Science student in Tübingen and founder of Sunderlabs."
+  "Sebastian Böhler works on machine learning, simulation and scientific computing. M.Sc. student at the University of Tübingen and research assistant at the Hector Research Institute."
 
 const themeScript = `(() => {
   try {
@@ -101,12 +101,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         url: site.url,
         email: profile.email,
         sameAs: profile.socialLinks.map((link) => link.href),
-        jobTitle: "Founder, Sunderlabs",
+        jobTitle: "Research Assistant",
         affiliation: {
           "@type": "CollegeOrUniversity",
           name: "University of Tübingen",
         },
-        worksFor: { "@type": "Organization", name: "Sunderlabs", url: "https://sunderlabs.com" },
+        worksFor: { "@type": "Organization", name: "Hector Research Institute of Education Sciences and Psychology" },
       },
     ],
   }

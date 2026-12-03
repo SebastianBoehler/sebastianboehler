@@ -8,25 +8,26 @@ that would change the outcome. It owns execution and verification within the agr
 | Skill | Purpose |
 |---|---|
 | [intent-clarification](intent-clarification/SKILL.md) | Derive requirements, ask decision-relevant questions early, and keep the current scope clear. |
-| [engineering-workflow](engineering-workflow/SKILL.md) | Diagnose from evidence, test changed behavior, and verify the result against the current plan. |
+| [engineering-workflow](engineering-workflow/SKILL.md) | Challenge inherited assumptions, measure bottlenecks, enforce recurring rules, and verify behavior. |
 | [idea-exploration](idea-exploration/SKILL.md) | Map distinct idea basins before converging on options worth testing. |
 | [scientific-discovery](scientific-discovery/SKILL.md) | Map meaningful alternatives, challenge inherited constraints, and run controlled experiments. |
 | [citation-verification](citation-verification/SKILL.md) | Check research claims against their cited sources and maintain a traceable bibliography. |
-| [human-writing](human-writing/SKILL.md) | Draft and edit natural prose while respecting the author's voice, evidence, and genre. |
+| [human-writing](human-writing/SKILL.md) | Draft and revise for natural cadence, clear clauses, and fidelity to the author's voice and evidence. |
 | [shared-work-coordination](shared-work-coordination/SKILL.md) | Coordinate contributors, handoffs and scratchpads across sessions and machines. |
 | [hackathon-spec-driver](hackathon-spec-driver/SKILL.md) | Research event requirements and drive a focused, verifiable hackathon demo. |
 
 ## How the skills work together
 
 For ambiguous engineering or research work, start with intent clarification. Carry the current goal,
-constraints, and checks into engineering or scientific discovery. Use test-first checks for behavior
-changes and baseline traces for optimization. When evidence stalls or contradicts the approach,
+constraints, and checks into engineering or scientific discovery. Use test-first checks for consequential behavior and matched baseline traces for optimization. When a
+review comment recurs, consider an API boundary or an automated check before adding another rule to
+a prompt. When evidence stalls or contradicts the approach,
 return to the governing rules and verified data. Test an alternative that changes the assumption
 behind the current approach. Check favored explanations against the evidence, including the agent's
 earlier conclusions. Bring decisions about the goal or constraints back to the user.
 
 Apply shared work coordination when contributors need ownership and a common record. The integration
-owner checks their combined result. Use citation verification and human writing for claims and prose.
+owner checks their combined result. Use citation verification for claims and human writing for a separate reader-first prose pass.
 For a hackathon, apply the same agreement to a complete demo that judges can inspect.
 
 See the [research behind the suite](research.md), [evaluation scenarios](evals/scenarios.md),

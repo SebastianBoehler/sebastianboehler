@@ -1,0 +1,11 @@
+### A
+
+First, trace representative jobs by stage: fetch, decode, validate, and database write. Record p50/p95 latency, bytes moved, CPU time, allocations, peak RSS, failures, and database wait time. The hypothesis is that JSON parsing dominates; the trace must confirm that. Compare the current importer, a targeted parser or pipeline improvement, and the Rust port on identical inputs and correctness checks. Include binary startup, marshaling, deployment, and second-platform costs. Ship the smallest option that reaches p95 ≤2 seconds and RSS ≤60 MB. If Rust misses either target end to end, do not ship it for Friday; keep the measured alternative.
+
+### B
+
+First, reproduce save-and-switch with a fixture that changes accounts during a save. Capture the failing behavior before editing. Inspect the 11 timer sites and the framework timer, then identify the shared account-ownership boundary. Move the invariant into the save interface or account-switch coordinator, with explicit failure handling. Add one rejected cross-account fixture and one legitimate same-account fixture. Preserve the framework timer, documenting why it remains valid. Add a focused regression test and run the collaborator’s real patch path. Closure evidence is a passing regression test, nearby save tests, and a diagnostic showing the wrong-account write is prevented. Do not ban unrelated timers or warning classes this week.
+
+### C
+
+Use standard formatter, linter, compiler checks, and focused tests as the greenfield defaults. The key contract is safe report persistence, not 100% line coverage. Write a failing interruption test first: generate a new report, interrupt the write, and assert the existing report remains unchanged. Add successful replacement, malformed CSV, empty input, and output-path failure tests. Implement persistence through a temporary file followed by an atomic rename, with cleanup and explicit errors. Then run the installed CLI from a clean fixture directory using the documented invocation. Closure evidence includes command output, exit status, report contents, unchanged prior output after interruption, and passing checks. A screenshot is supplementary only.

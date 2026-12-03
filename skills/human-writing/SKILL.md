@@ -10,15 +10,55 @@ language, purpose, and stakes. Preserve meaning and voice; apply feedback to the
 Treat the user's revised draft as the strongest evidence of their intended voice. Edit from it
 rather than restoring wording they removed.
 
-- Let sentence length and structure follow the idea. Combine short and longer sentences naturally;
-  avoid mechanical alternation, repeated openings, and forced word counts.
-- Put the main point in the main clause. Untangle stacked qualifications and frequent asides, keeping
-  a necessary qualification beside the claim it limits.
 - Prefer relaxed, direct language for everyday writing. Use contractions or colloquialisms when they
   fit; adjust formality to the recipient and genre. In German, use idiomatic phrasing and suitable
   *du* or *Sie*. Preserve precise technical terms and explain them when the reader needs it.
 - Keep nuance and emotional tone. Avoid ceremonial filler, ornate synonyms, forced slang, invented
   experiences, and deliberate mistakes. Check the whole text for flow and fidelity to the speaker.
+
+## Edit for cadence, not sentence length
+
+Use this pass when a paragraph sounds uniformly paced, particularly when each main clause
+trails a side clause of similar length or commas do all the work of connecting ideas. For a
+one-line reply, make the same judgment in one read; don't turn it into a formal exercise.
+
+1. **Give the paragraph a job.** Is it delivering a result, explaining a trade-off, asking
+   for a decision, or showing someone you heard them? Identify the sentence or phrase that
+   deserves the emphasis. Before moving sentences, note the facts, limits, and attribution
+   that must travel with them.
+2. **Hear it as the recipient would.** Read it aloud if possible; otherwise silently audition
+   it at speaking pace. Listen for identical starts, recurring main-clause-plus-aside shapes,
+   chains of `which`/`while`/`although`, and places where the reader has to hold two thoughts
+   open until the sentence closes. Don't mistake expressive syntax or a useful comparison
+   for a defect just because a sentence is long.
+3. **Split at thought boundaries.** Give an independent implication, change of subject, or
+   next action its own sentence when it earns one. Keep the condition, comparison, or caveat
+   beside the claim it changes. A sentence may lead with a condition if it prevents a misleading
+   first impression. Put the point in a main clause or at the end of a well-shaped sentence;
+   don't attach it as just another aside. If a worked-over sentence still needs several joins to
+   carry a comparison, a limitation and a conclusion, rewrite it. Usually keep the measured
+   comparison intact and give the limitation and what it means the next sentence: “Exports
+   took 47 seconds, down from 58 on the same laptop. We only ran it three times, so
+   we can't say it's generally faster yet.” This is a choice about scope and emphasis,
+   not a comma limit.
+4. **Vary the structure where the ideas warrant it.** A time or condition can lead when it
+   defines scope; a direct subject and verb often suit the result; a comparison can stay
+   together when the contrast matters. Change repeated openings only if they sound accidental.
+   Let a longer sentence carry related detail and a compact sentence land a point, but don't
+   alternate short and long by rule, enforce word counts, or manufacture fragments. Prefer a
+   full stop, a conjunction, or a colon where it fits. No em dashes by default; preserve
+   them in quotations or when the user explicitly wants them.
+5. **Read the whole passage again.** Check the revised paragraph against the source before
+   polishing individual phrases. Keep names, quantities and their scope, uncertainty, citations,
+   limits, and the actual ask intact. A faster read isn't an improvement if it makes the
+   evidence sound stronger or loses the author's voice. A reason is not a timeline: don't
+   turn “off by default because we haven't measured memory” into a promise that it will
+   change once the measurement is done. Keep promised next actions explicit. In a safety
+   instruction, don't separate an action from its governing condition to vary rhythm.
+   Don't add punchlines, intimacy, or first-person experience to make a text seem more personal.
+
+See [worked examples](examples/cadence.md) for before-and-after edits and
+[pressure tests](evals/cadence.md) when auditing how well the guidance works.
 
 ## Replies and personal correspondence
 

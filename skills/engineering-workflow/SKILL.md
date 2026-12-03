@@ -1,56 +1,54 @@
 ---
 name: engineering-workflow
-description: Use for software implementation, debugging, refactoring, profiling and performance optimization, reviews, and technical design.
+description: Use for software implementation, debugging, refactoring, performance work, technical design, and code review.
 ---
 
 # Engineering workflow
 
-Use these practices where they help, without a fixed sequence or extra approval gates. Follow project
-conventions and existing authorization, preserve others' work, and adapt to the user's feedback.
+Adapt to the project and user. This is not a fixed sequence or an extra approval gate. Respect
+existing authorization, preserve others' work, and update the plan and checks when direction changes.
 
-- **Frame the outcome.** Inspect the owning code, current plan, and source of each material
-  requirement. For each consequential deliverable, identify observable acceptance evidence from
-  the real calling path. Use thresholds only when the goal needs one. Apply new user direction to
-  the plan and checks. Raise consequential trade-offs and continue independent work.
-- **Investigate uncertainty.** For a bug or regression, seek a reproduction, trace, failing check, or
-  measured baseline. Test explanations against evidence. If reproduction is unavailable, investigate
-  what you can and state the verification limit. Use a small, clearly marked prototype when it can
-  resolve an important design question.
-- **Profile before optimizing.** Use a representative workload and check that timing, synchronization,
-  and correctness measure the intended path. Use the baseline trace to locate the limiting stage.
-  State the expected signal and what would disprove the explanation. Test the change on matched
-  work and quality, and report end-to-end impact alongside any component gain.
-- **Design for the current problem.** Prefer cohesive interfaces that hide complexity. Account for
-  invariants and errors; add abstractions only when needed. Make the smallest coherent change and
-  handle failures explicitly, avoiding speculative features and unrelated cleanup.
-- **Plan security and defensive behavior early.** Before choosing an approach, consider the real
-  exposure: sensitive data and secrets, trust boundaries, untrusted inputs, permissions, external
-  dependencies, and plausible failures or misuse. Select safeguards proportionate to the impact
-  and current stage. Plan validation at boundaries, least privilege, safe defaults, and explicit
-  failure handling where relevant; avoid leaking secrets or sensitive data in logs and errors.
-  Put essential safeguards and their checks in the owning work, not a generic later hardening task.
-  For a draft or MVP, keep the solution simple and record material risks deferred before wider use.
-- **Verify the safeguards that matter.** Include targeted checks for relevant invalid input,
-  unauthorized access, and failure paths alongside the normal path. Use existing language and
-  framework security guidance when it applies. Do not imply a full security audit or protection
-  against threats that were not assessed.
-- **Test first when feasible.** For a bug or behavior change, use the narrowest meaningful check
-  with expectations from the user or governing contract. Run it on the original code and observe
-  the relevant failure before editing the implementation. Make the smallest coherent fix, rerun
-  the check, and check nearby behavior. For a behavior-preserving refactor, capture a passing baseline.
-  If a test-first check is impractical, record the reason and use the best available evidence.
-- **Reconsider when evidence stalls or contradicts the approach.** Return to the current objective,
-  governing constraints, and last verified state. Identify which assumption the approach relies on,
-  including your own earlier assumptions. Look for the strongest relevant counterevidence. Correct
-  any conclusion it overturns, then test a different cause, abstraction, or design when warranted.
-- **Verify the result against the current plan.** Review each consequential requirement against
-  actual output, test results, or another appropriate check. Record what ran and what remains
-  unverified. Broaden checks for relevant risk or project requirements. Report code, verified
-  behavior, and deployment as distinct states. Use a visual or worked example when it helps.
+- **Define the observable result.** Find the owning code, governing contract, and real caller.
+  Identify what must work from that caller's point of view and the evidence that would show it.
+  Inspect existing patterns for intent, constraints, and known workarounds; old code is evidence,
+  not a mandate to copy it. Preserve real compatibility requirements.
+- **Investigate before prescribing.** Reproduce or get a trace; name the hypothesis and what would
+  falsify it. If evidence contradicts the plan, revisit the cause, abstraction, or design before
+  polishing the patch. When evidence is incomplete, use a small bounded probe or report the gap.
+- **Optimize the actual limit.** Set a relevant workload, quality/correctness conditions, and
+  target. Measure the end-to-end baseline and profile the limiting stage; include synchronization
+  and data movement where relevant. For consequential headroom, estimate a resource floor or
+  ceiling from measured effective throughput, unavoidable work, and traffic; state assumptions.
+  Ask whether eliminating that stage entirely could meet the target before rewriting it.
+  Compare matched workload/quality and report component and end-to-end results. Choose a native
+  module or binary only when evidence supports a meaningful gain or requirement after accounting
+  for boundary, distribution, and maintenance costs. Stop when the target is met or further gains
+  do not justify complexity; do not infer a production bottleneck from component timings alone.
+- **Design out bad choices.** Put invariants and safe defaults in the owning interface; make invalid
+  choices impossible where practical and handle failure explicitly. Consider data, permissions,
+  untrusted inputs, dependencies, and misuse in proportion to exposure. For a meaningful recurring
+  mistake, prefer a narrow deterministic check at the boundary when the API cannot prevent it.
+  Require a bad-use fixture and an allowed-use fixture; the diagnostic says where it failed,
+  why it matters, and the supported alternative. Keep legitimate exceptions explicit, remove or mark
+  misleading precedents in scope, and do not generalize a local fix into a repository-wide ban.
+- **Make quality checks usable.** In greenfield work, start with the stack's standard formatter,
+  linter, type/compiler check where supported, and tests; give people a simple local command and
+  enforce it in CI. In legacy repos, reuse existing tooling and enforce on the affected boundary
+  or no-new-violations baseline before broadening. If the formatter exists but CI does not check it,
+  add its non-mutating check to CI for changed files or the owning module when that gate is in
+  scope; avoid unrelated cleanup or a CI rewrite for a tiny unrelated patch.
+- **Test first where the risk warrants it.** For critical behavior or a regression, write the
+  narrowest meaningful contract check and see it fail for the right reason before fixing. Capture
+  a passing baseline for behavior-preserving refactors. Cover consequential failure paths and
+  safeguards, not every line or implementation detail. For timing-sensitive behavior, control
+  scheduling or use a fake clock in the contract test; measure wall-clock performance separately.
+  If red-first is infeasible, say why and use
+  the best available seam, reproduction, or verification.
+- **Run the path the user uses.** Exercise the running app, CLI, service, or installed package.
+  When the path isn't obvious or is repeatedly exercised, add or update a small feature map:
+  user-facing name, entry point, runnable invocation or steps, and expected outcome. Keep evidence
+  appropriate to the claim (assertion, trace, screenshot, recording, or artifact). Record what
+  actually ran, what passed, what was unverified, and distinguish implemented from released.
 
-Use specialist workflows when needed and compatible with the user's instructions. Suggest a lasting
-skill improvement when feedback reveals a recurring issue.
-
-## Sources for these practices
-
-Checks that fail before a fix and pass after it draw on [Haratian et al., ADAPT](https://arxiv.org/abs/2611.16114v1). Choosing measurements for the suspected bottleneck draws on [Wang et al., AutoProfiler](https://arxiv.org/abs/2610.36576v1).
+See [practice notes](references/practice-notes.md) for examples and the source of the guardrail
+and runtime-evidence ideas. Use specialist workflows when they improve the result.

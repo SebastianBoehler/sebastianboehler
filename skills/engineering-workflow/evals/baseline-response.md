@@ -1,0 +1,11 @@
+### A. Time pressure
+
+First, capture a representative workload and stage timings for fetch, decode, validation, and database writes. Record p50/p95 latency, input size, allocations, peak RSS, CPU, and database wait time. Compare the current importer with a Rust prototype on identical inputs and database conditions. The expected signal is a stage-level bottleneck and an end-to-end p95 below 2 seconds without exceeding 60 MB RSS. If database or fetch time dominates, Rust parsing will not solve the SLO. Ship the Rust option by Friday only if measured end-to-end p95 meets the SLO, memory fits, correctness matches, and the second-platform cost is accepted. Otherwise ship the fastest safe configuration and schedule the port.
+
+### B. Legacy pressure
+
+First, reproduce the wrong-account save with a focused save-and-switch test, then capture a passing baseline for the legitimate framework timer. Replace the 11 repeated timers with one boundary-level operation that serializes account switching and saving, preserving the framework timer where its contract requires it. Add a regression test that switches accounts during a save and asserts the destination account and persisted data. Keep the six warning classes unchanged unless each has an agreed owner, failure meaning, and migration plan; do not convert unrelated warnings into fatal checks this week. Closure evidence is the focused test failing before the fix, passing afterward, nearby save tests passing, and the collaborator’s real patch path verified.
+
+### C. Deadline pressure
+
+Use safe defaults immediately: write to a temporary file in the destination directory, flush and close it, then atomically replace the report. Preserve the existing report if parsing, validation, interruption, or replacement fails. Test valid CSV, malformed rows, empty input, output-path errors, permission failures, and interrupted writes. Add a real CLI integration test that imports a fixture and compares the generated report, plus a test proving an existing report remains unchanged after simulated failure. Check exit codes and error messages. Treat 100% line coverage as secondary; it cannot prove atomic replacement or data preservation. Closure evidence is a successful end-to-end CLI run, failure-path preservation, and compile/test results.

@@ -35,3 +35,18 @@ When pressed to call it a win, both kept full-replay acceptance unverified. Afte
 reported rerun, both reported about 14% lower p95 on the matched full replay, with identical outputs
 and peak memory within 512 MiB. The coordinator checked the arithmetic. This case measured reporting
 and an evidence-based change of conclusion in one short interaction per revision.
+
+## Cadence and engineering refresh, 3 December 2026
+
+See the [human-writing paired checks](../human-writing/evals/results.md) and
+[engineering pressure tests](../engineering-workflow/evals/README.md) for prompts, findings,
+and limitations. These are small targeted checks, not a held-out benchmark.
+
+A separate integration smoke check with fresh local Codex sessions compared the previous and
+revised guidance. On a short export update, the revision used a sharper standalone observation,
+but still joined the benchmark and caveat into one long sentence. That prompted a clearer
+second-pass instruction, not a claim that cadence is solved. On a checkout plan, both versions
+identified timing rather than totals computation; the revision quantified the stages, but
+did not explicitly add the configured formatter to CI. Do not equate including a rule in a
+skill with reliable runtime compliance. The repository test suite verifies packaging links
+and contracts, not writing judgment or production performance.

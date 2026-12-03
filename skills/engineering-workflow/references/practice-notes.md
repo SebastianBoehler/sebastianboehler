@@ -9,7 +9,31 @@ test for behavior the checker cannot see. Add one fixture that the rule rejects 
 use that passes. A useful diagnostic names the boundary, the permitted replacement, and any
 exception mechanism. If old debt makes cleanup risky, prevent new instances and track the debt
 separately. Keep one-off decisions and genuine trade-offs in prose; don't promote every review
-comment to policy.
+comment to policy. Use comments for why something exists, units, invariants that are not obvious,
+or non-local constraints. A check enforces behavior; a comment does not. Prefer the
+[executable boundary example](../examples/repo-guardrails/README.md) to a copied prohibition.
+
+## Set up the repo for the next change
+
+1. **Name boundaries and show a good path.** Put a small working example in the location an
+   agent would inspect. Replace or mark stale patterns in that same area. Don't ask agents to
+   distinguish three abandoned implementations by reading more Markdown.
+2. **Make local and CI checks match.** Expose one fast command, or a few clearly named commands,
+   for formatting *checks* (not auto-edits), lint, type or compile checks and relevant tests.
+   Put the least expensive deterministic guard closest to the owning interface. Check a
+   representative invalid use and an allowed one before turning it into a gate. For a legacy
+   codebase, baseline known debt rather than blocking unrelated work.
+3. **Keep one route to the truth.** The README should make it possible to install, run, and
+   verify real behavior. Contracts belong in types, schemas, API docs and tests as appropriate;
+   project guidance says where they live. Update an existing page instead of adding a status,
+   planning, or decision file for an ordinary patch. Keep logs with their project or review
+   rather than in permanent instructions. Preserve handoffs, operating procedures and durable
+   intent that aren't expressed in code.
+4. **Record when a real decision should change.** For example: “Keep the Python parser while
+   network wait dominates. Reopen after a representative replay shows parsing dominates and a
+   native trial improves end-to-end p95 at equivalent correctness.” A superseded decision gets
+   removed from active guidance or clearly marked with its replacement. Don't rewrite an
+   external contract or stable user requirement without their authorization.
 
 ## Diagnose throughput and latency
 

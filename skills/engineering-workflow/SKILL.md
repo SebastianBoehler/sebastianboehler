@@ -31,6 +31,11 @@ existing authorization, preserve others' work, and update the plan and checks wh
   Require a bad-use fixture and an allowed-use fixture; the diagnostic says where it failed,
   why it matters, and the supported alternative. Keep legitimate exceptions explicit, remove or mark
   misleading precedents in scope, and do not generalize a local fix into a repository-wide ban.
+- **Keep decisions revisable.** A scratch plan, comment, or Markdown note is not a permanent
+  requirement. Check it against the current user goal, governing contract, and evidence. Keep
+  hard requirements explicit. For a consequential choice, record the reason, trade-off and
+  what would reopen it in the existing source of truth. Update or retire superseded guidance
+  alongside the change; don't grow permanent Markdown for every task.
 - **Make quality checks usable.** In greenfield work, start with the stack's standard formatter,
   linter, type/compiler check where supported, and tests; give people a simple local command and
   enforce it in CI. In legacy repos, reuse existing tooling and enforce on the affected boundary

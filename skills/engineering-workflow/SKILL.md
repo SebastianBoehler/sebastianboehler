@@ -5,13 +5,20 @@ description: Use for software implementation, debugging, refactoring, performanc
 
 # Engineering workflow
 
-Adapt to the project and user. This is not a fixed sequence or an extra approval gate. Respect
-existing authorization, preserve others' work, and update the plan and checks when direction changes.
+Adapt to the project and user. This is a decision aid, not a mandatory repo audit, cleanup,
+optimization pass, or extra approval gate for the requested work. Inspect only the relevant
+paths by default. If a broader rewrite, performance project, security audit, or tooling rollout
+looks valuable, explain the benefit, risk, and scope. Start that separate work only with the
+user's agreement. Continue the agreed task unless that work is genuinely blocked.
 
 - **Define the observable result.** Find the owning code, governing contract, and real caller.
   Identify what must work from that caller's point of view and the evidence that would show it.
   Inspect existing patterns for intent, constraints, and known workarounds; old code is evidence,
   not a mandate to copy it. Preserve real compatibility requirements.
+- **Choose against the objective.** For a material design decision, compare the existing path
+  with a viable simpler alternative. Weigh security and failure modes, latency, throughput,
+  compute, peak memory, portability, operational cost, and maintainability as relevant. Treat stack
+  choice as a means, not a preference to impose. Keep the existing stack when it serves the goal.
 - **Investigate before prescribing.** Reproduce or get a trace; name the hypothesis and what would
   falsify it. If evidence contradicts the plan, revisit the cause, abstraction, or design before
   polishing the patch. When evidence is incomplete, use a small bounded probe or report the gap.
@@ -20,9 +27,11 @@ existing authorization, preserve others' work, and update the plan and checks wh
   and data movement where relevant. For consequential headroom, estimate a resource floor or
   ceiling from measured effective throughput, unavoidable work, and traffic; state assumptions.
   Ask whether eliminating that stage entirely could meet the target before rewriting it.
-  Compare matched workload/quality and report component and end-to-end results. Choose a native
-  module or binary only when evidence supports a meaningful gain or requirement after accounting
-  for boundary, distribution, and maintenance costs. Stop when the target is met or further gains
+  Compare matched workload/quality and report component and end-to-end results. Approach the real
+  resource limit by reducing avoidable software work where the design and measurements justify
+  it. A native binary isn't the goal; start with the simplest viable approach and consider changing
+  the stack or adding a native path only if evidence and total costs warrant it. Stop when
+  the target is met or further gains
   do not justify complexity; do not infer a production bottleneck from component timings alone.
 - **Design out bad choices.** Put invariants and safe defaults in the owning interface; make invalid
   choices impossible where practical and handle failure explicitly. Consider data, permissions,
@@ -41,7 +50,10 @@ existing authorization, preserve others' work, and update the plan and checks wh
   enforce it in CI. In legacy repos, reuse existing tooling and enforce on the affected boundary
   or no-new-violations baseline before broadening. If the formatter exists but CI does not check it,
   add its non-mutating check to CI for changed files or the owning module when that gate is in
-  scope; avoid unrelated cleanup or a CI rewrite for a tiny unrelated patch.
+  scope; avoid unrelated cleanup or a CI rewrite for a tiny unrelated patch. Run the applicable
+  checks yourself against what changed, such as a formatter check, lint, dependency boundary or
+  graph check, type check, and targeted tests. Record which commands passed, what was skipped,
+  and why. A rule described in Markdown alone is not a passing check.
 - **Test first where the risk warrants it.** For critical behavior or a regression, write the
   narrowest meaningful contract check and see it fail for the right reason before fixing. Capture
   a passing baseline for behavior-preserving refactors. Cover consequential failure paths and

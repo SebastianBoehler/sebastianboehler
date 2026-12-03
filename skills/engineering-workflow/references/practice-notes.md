@@ -35,6 +35,15 @@ or non-local constraints. A check enforces behavior; a comment does not. Prefer 
    removed from active guidance or clearly marked with its replacement. Don't rewrite an
    external contract or stable user requirement without their authorization.
 
+## Decide proportional to the request
+
+A wording change needs the owning component and a relevant smoke check, not a profiling
+campaign. If you notice a slow bootstrap or an enforceable convention nearby, mention it
+separately without modifying it. For a greenfield or agreed architecture change, pick the
+smallest stack that meets the product goal and documented constraints. Compare realistic
+alternatives, including keeping the current approach. Put security, resource budgets,
+failure behavior, and ownership in that comparison before committing to a design.
+
 ## Diagnose throughput and latency
 
 Define an output quality gate first. Refresh the representative profile after each significant

@@ -15,6 +15,9 @@ rather than restoring wording they removed.
   *du* or *Sie*. Preserve precise technical terms and explain them when the reader needs it.
 - Keep nuance and emotional tone. Avoid ceremonial filler, ornate synonyms, forced slang, invented
   experiences, and deliberate mistakes. Check the whole text for flow and fidelity to the speaker.
+- When the writer is not a native speaker, correct grammar, articles and typos, but keep their plain
+  vocabulary, connectors and sentence shapes. Don't upgrade the register to native idiom; the text
+  should sound like them on a good day, not like a different author.
 
 ## Edit for cadence, not sentence length
 
@@ -86,7 +89,18 @@ passage; when asked for the full message, integrate it into the latest accepted 
 
 For **scientific writing**, preserve claims, methods, quantities, uncertainty, and claim–citation links.
 Verify source support when requested or needed for new claims, using the available citation-verification
-workflow. Label unchecked evidence; a stylistic rewrite does not verify citations.
+workflow. Label unchecked evidence; a stylistic rewrite does not verify citations. If ratings or
+judgments come from an LLM, say so in the text rather than letting them read as human annotation.
+
+- Replace coined compound labels ("admissibility gate", "numeric anchoring") with a plain description
+  of what happens. Next to each formula, say in words what each term does and why it is there.
+- When the text describes a system, procedure or scoring rule, check each mechanism against the code
+  or specification, not only the numbers. Small wording slips change meaning: "entailment" for
+  "contradiction", "retried once" for "up to three calls", "1–2 quotes" for "always 2".
+- Keep tense consistent by function. A common convention is present tense for the method and findings
+  and past tense for events; if the writer has set a rule, apply it everywhere.
+
+See the [technical report fixture](evals/technical-report.md) for a pressure test of these points.
 
 For **controlled or safety-critical writing**, follow the applicable specification, including ASD-STE100
 when required. Precision and prescribed language take precedence over stylistic variation. Claim

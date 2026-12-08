@@ -39,6 +39,9 @@ export type Project = {
   links: readonly Link[]
 }
 
+const agenthonPreprint: Link = { label: "arXiv:2612.09951", href: "https://arxiv.org/abs/2612.09951" }
+const agenthonCode: Link = { label: "Code", href: "https://github.com/SebastianBoehler/agenthon-2026-t4-analysis" }
+
 export const neuripsCompetitions: readonly NeuripsCompetition[] = [
   {
     id: "agenthon",
@@ -48,7 +51,11 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
     short: "Quant-finance agents in four tracks, with my team Proof of Alpha.",
     summary:
       "Four tracks that test whether AI agents produce finance outputs that hold up under automated evaluation: coding, forecasting, simulation and explainability. In the explainability track, the agent predicts a label, value or ordering from a table and text evidence, and has to ground its reasons in exact quotes from that evidence. I took part with my team, Proof of Alpha.",
-    links: [{ label: "Final leaderboard", href: "https://www.agenthon.net/#leaderboard" }],
+    links: [
+      { label: "Final leaderboard", href: "https://www.agenthon.net/#leaderboard" },
+      agenthonPreprint,
+      agenthonCode,
+    ],
   },
   {
     id: "fusion",
@@ -121,6 +128,12 @@ export const publications: readonly Publication[] = [
     venue: "IEEE ICETSIS 2026, pp. 1548–1555",
     year: 2026,
     links: [{ label: "DOI 10.1109/ICETSIS68266.2026.11549360", href: "https://doi.org/10.1109/ICETSIS68266.2026.11549360" }],
+  },
+  {
+    title: "Financial Forecasting from Documents Under a Fixed Inference Budget",
+    venue: "arXiv preprint · Agenthon 2026 technical report",
+    year: 2026,
+    links: [agenthonPreprint, agenthonCode],
   },
 ]
 

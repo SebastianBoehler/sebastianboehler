@@ -13,18 +13,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
     },
-    ...["/research", "/projects"].map((path) => ({
-      url: absoluteUrl(path),
-      lastModified: now,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    {
-      url: absoluteUrl("/neurips"),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
     {
       url: absoluteUrl("/blog"),
       lastModified: posts[0]?.date ? new Date(posts[0].date) : now,

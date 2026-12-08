@@ -19,7 +19,7 @@ export type Competition = {
   links: readonly Link[]
 }
 
-type NeuripsCompetition = Competition & { short: string }
+type NeuripsCompetition = Omit<Competition, "id"> & { id: Exclude<Competition["id"], "start-hack">; short: string }
 
 export type Publication = {
   title: string

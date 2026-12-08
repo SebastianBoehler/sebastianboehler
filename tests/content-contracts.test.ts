@@ -112,19 +112,25 @@ test("academic homepage makes contact and research scannable without publishing 
   expect(intro).toContain("https://github.com/SebastianBoehler")
   expect(intro).toContain("/sebastian_boehler_cv.pdf")
   expect(intro).not.toContain("Sunderlabs")
-  expect(markup).not.toContain("<img")
-  expect(markup.indexOf("NeurIPS Sydney")).toBeLessThan(markup.indexOf("Selected research"))
-  expect(markup.indexOf("Selected research")).toBeLessThan(markup.indexOf("Selected projects"))
+  expect(markup).toContain("<details")
+  expect(markup.indexOf("NeurIPS Sydney")).toBeLessThan(markup.indexOf('id="publications"'))
+  expect(markup.indexOf('id="research"')).toBeLessThan(markup.indexOf('id="projects"'))
   expect(markup).toContain("13th of 110")
-  expect(markup).toContain("11th in cross-machine generalisation")
+  expect(markup).toContain("11th, cross-machine generalisation")
   expect(markup).toContain("3.97×")
   const background = markup.match(/<section[^>]*id="background"[^>]*>[\s\S]*?<\/section>/)?.[0]
   expect(background).toContain("M.Sc. Computer Science")
   expect(background).toContain("B.Sc. Computer Science")
   expect(background).toContain("IU International University of Applied Sciences")
-  expect(markup).toContain('href="/neurips#neurips-sydney"')
-  expect(markup).toContain('href="/projects#brazen"')
-  expect(markup).toContain('href="/research#fusion"')
+  expect(markup).toContain('href="/blog"')
+  for (const id of ["neurips-sydney", "brazen", "fusion", "agenthon", "learn2design", "quadruped", "quantco"]) {
+    expect(markup).toContain(`id="${id}"`)
+  }
+  const papers = markup.match(/<section[^>]*id="publications"[^>]*>[\s\S]*?<\/section>/)?.[0]
+  for (const paper of publications) {
+    expect(papers).toContain(paper.title)
+    expect(papers).toContain(paper.links[0].href)
+  }
   expect(markup).toContain("https://doi.org/10.1109/ICETSIS68266.2026.11549360")
   expect(markup).not.toContain("Learn2Design-2026-research")
   expect(markup).not.toContain("github.com/SebastianBoehler/difo")

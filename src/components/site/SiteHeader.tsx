@@ -9,9 +9,10 @@ import { profile } from "@/content/profile"
 import { ThemeToggle } from "./ThemeToggle"
 
 const navigation = [
-  { label: "Research", href: "/research" },
-  { label: "Projects", href: "/projects" },
-  { label: "Writing", href: "/blog" },
+  { label: "Publications", href: "/#publications" },
+  { label: "Research", href: "/#research" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Blog", href: "/blog" },
   { label: "CV", href: profile.cv.href },
 ] as const
 

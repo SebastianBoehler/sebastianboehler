@@ -72,3 +72,9 @@ body:has(.academic) .site-footer { margin-top: 0; }
   .academic-contact { gap: .1rem .75rem; }
   .academic-timeline li { flex-wrap: wrap; }
 }
+
+.academic-entry .academic-entry__meta { font-size: .88rem; font-weight: 580; }
+.academic-figure { margin: 0 0 .45rem; max-width: 35rem; }
+.academic-figure summary { color: var(--academic-link); font-size: .88rem; min-height: 44px; align-content: center; cursor: pointer; }
+.academic-figure summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.academic-figure figure { margin-top: .35rem; }

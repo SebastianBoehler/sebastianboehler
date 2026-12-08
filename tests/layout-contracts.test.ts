@@ -134,7 +134,7 @@ test("links to the project index and keeps same-page anchors accessible", () => 
     },
   }
 
-  expect(workHref).toBe("/projects")
+  expect(workHref).toBe("/#projects")
   expect(destination).toMatch(
     /<h2(?=[^>]*data-anchor-focus="true")(?=[^>]*tabindex="-1")[^>]*>/,
   )

@@ -2,13 +2,21 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, Mail, MapPin } from "lucide-react"
 import type { ReactNode } from "react"
 import { education, experience, profile } from "@/content/profile"
-import { competitions, publications } from "@/content/work"
+import { competitions, grants, neuripsCompetitions, projects, publications } from "@/content/work"
+import type { Link as WorkLink } from "@/content/work"
+import { BrazenFigure } from "@/components/site/BrazenFigure"
+import { FusionArtifact, InterferometerArtifact, QuadrupedArtifact, quadrupedDemo } from "@/components/site/WorkArtifacts"
 import type { BlogPostMeta } from "@/lib/blog"
 
-const learn = competitions.find((item) => item.id === "learn2design")!
-const fusion = competitions.find((item) => item.id === "fusion")!
 const quant = competitions.find((item) => item.id === "start-hack")!
-const paper = publications[0]
+const competitionOrder = ["learn2design", "fusion", "agenthon", "eeg"] as const
+const selectedResearch = competitionOrder.map((id) => neuripsCompetitions.find((item) => item.id === id)!)
+const competitionNotes = {
+  learn2design: "Optimised gravitational-wave detector designs in a differentiable JAX simulator.",
+  fusion: "Reconstructed tokamak equilibria from diagnostics using a physics solver for MAST and an ensemble for DIII-D.",
+  agenthon: "Forecasted financial outcomes from documents and grounded explanations in exact quotes.",
+  eeg: "Decoded cognitive tasks from EEG using an ensemble and label-free session adaptation.",
+}
 
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return href.startsWith("/") && !href.endsWith(".pdf")
@@ -25,8 +33,22 @@ function IndexSection({ id, title, children }: { id: string; title: string; chil
   )
 }
 
-function Entry({ title, summary, children }: { title: string; summary: string; children: ReactNode }) {
-  return <article className="academic-entry"><h3>{title}</h3><p>{summary}</p><div className="academic-entry__links">{children}</div></article>
+function Entry({ id, title, summary, meta, links, children }: { id?: string; title: string; summary?: string; meta?: string; links: readonly WorkLink[]; children?: ReactNode }) {
+  return (
+    <article id={id} className="academic-entry">
+      <h3>{title}</h3>
+      {meta && <p className="academic-entry__meta">{meta}</p>}
+      {summary && <p>{summary}</p>}
+      <div className="academic-entry__links">
+        {links.map(({ href, label }) => <TextLink key={href} href={href}>{label}</TextLink>)}
+      </div>
+      {children}
+    </article>
+  )
+}
+
+function FigureDetails({ label, children }: { label: string; children: ReactNode }) {
+  return <details className="academic-figure"><summary>{label}</summary>{children}</details>
 }
 
 export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
@@ -46,41 +68,36 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
 
       <aside className="academic-event" id="neurips-sydney" aria-labelledby="academic-event-title">
         <MapPin size={19} strokeWidth={1.75} aria-hidden="true" />
-        <div><h2 id="academic-event-title">NeurIPS Sydney</h2><p>Learn2Design talk &amp; poster · <time dateTime="2026-12-11">Friday, 11 December</time> · ICC Sydney, C4.2</p></div>
+        <div><h2 id="academic-event-title">NeurIPS Sydney</h2><p>Learn2Design talk &amp; poster · <time dateTime="2026-12-11">Friday, 11 December</time> · 08:00–10:15 AEDT · ICC Sydney, C4.2</p></div>
         <div className="academic-event__links">
-          <TextLink href="/neurips#neurips-sydney">Talk details</TextLink>
+          <TextLink href="https://neurips.cc/virtual/2026/loc/sydney/competition/137689">Workshop programme</TextLink>
           <TextLink href={`mailto:${profile.email}?subject=Meet%20at%20NeurIPS`}>Meet in Sydney</TextLink>
         </div>
       </aside>
 
-      <IndexSection id="research" title="Selected research">
-        <Entry title="Gravitational-wave detector design" summary="13th of 110 in the final round of NeurIPS Learn2Design. Optimised interferometer designs in a differentiable simulator.">
-          <TextLink href="/research#learn2design">Learn2Design</TextLink>
-          <TextLink href={learn.links[0].href}>Official leaderboard</TextLink>
-        </Entry>
-        <Entry title="Magnetic equilibria in fusion plasmas" summary="11th in cross-machine generalisation at NeurIPS. Reconstructed tokamak equilibria from diagnostics using a physics solver.">
-          <TextLink href="/research#fusion">Method &amp; figure</TextLink>
-          <TextLink href={fusion.links[1].href}>Results</TextLink>
-        </Entry>
-        <Entry title={paper.title} summary={paper.venue}>
-          <TextLink href={paper.links[0].href}>Read the paper</TextLink>
-          <TextLink href="/research">All research</TextLink>
-        </Entry>
+      <IndexSection id="publications" title="Publications">
+        {publications.map(({ title, venue, links }) => <Entry key={title} title={title} meta={venue} links={links} />)}
       </IndexSection>
 
-      <IndexSection id="projects" title="Selected projects">
-        <Entry title="Brazen" summary="Open-source MuJoCo-compatible physics on Apple GPUs. 3.97× MuJoCo C throughput on Panda peg insertion on the same M4 Max.">
-          <TextLink href="/projects#brazen">Benchmark &amp; setup</TextLink>
-          <TextLink href="https://github.com/sunderlabs-ug/brazen">GitHub</TextLink>
+      <IndexSection id="research" title="Research">
+        {selectedResearch.map((item) => (
+          <Entry key={item.id} id={item.id} title={item.name} meta={item.result} summary={competitionNotes[item.id]} links={item.links}>
+            {item.id === "learn2design" && <FigureDetails label="View example interferometers"><InterferometerArtifact /></FigureDetails>}
+            {item.id === "fusion" && <FigureDetails label="View the equilibrium plot"><FusionArtifact /></FigureDetails>}
+          </Entry>
+        ))}
+        <p className="academic-contact-note">{grants[0]}</p>
+      </IndexSection>
+
+      <IndexSection id="projects" title="Projects">
+        <Entry id="brazen" title="Brazen" summary="Open-source MuJoCo-compatible physics on Apple GPUs. 3.97× MuJoCo C throughput on Panda peg insertion on the same M4 Max." links={[{ label: "Source and benchmarks", href: "https://github.com/sunderlabs-ug/brazen" }]}>
+          <FigureDetails label="View Brazen’s benchmark and setup"><BrazenFigure detail /></FigureDetails>
         </Entry>
-        <Entry title="QuantCo challenge" summary="1st of 12 teams at START Hack Munich. Our agent priced simulated insurance claims under a 60-second deadline.">
-          <TextLink href="/projects#quantco">Project details</TextLink>
-          <TextLink href={quant.links[0].href}>Code &amp; report</TextLink>
+        <Entry id="quadruped" title="Wheeled quadruped" summary="One policy for smooth and uneven terrain. The replay shows simulation, not a hardware trial." links={[{ label: "Watch the replay", href: quadrupedDemo }]}>
+          <FigureDetails label="View the simulation still"><QuadrupedArtifact /></FigureDetails>
         </Entry>
-        <Entry title="Robot learning in simulation" summary="A single policy for wheeled locomotion on smooth and uneven ground. The replay shows simulation, not a hardware trial.">
-          <TextLink href="/projects#quadruped">Replay &amp; details</TextLink>
-          <TextLink href="/projects">All projects</TextLink>
-        </Entry>
+        <Entry id="quantco" title="QuantCo challenge" meta={quant.result} summary="Our agent priced simulated insurance claims under a 60-second deadline." links={quant.links} />
+        {projects.map(({ id, name, summary, links }) => <Entry key={id} id={id} title={name} summary={summary} links={links} />)}
       </IndexSection>
 
       <IndexSection id="background" title="Experience &amp; education">
@@ -94,7 +111,7 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
 
       <IndexSection id="writing" title="Writing">
         <ul className="academic-writing">{posts.slice(0, 3).map((post) => <li key={post.slug}><TextLink href={`/blog/${post.slug}`}>{post.title}</TextLink></li>)}</ul>
-        <TextLink href="/blog">All posts</TextLink>
+        <TextLink href="/blog">Visit the blog</TextLink>
       </IndexSection>
 
       <IndexSection id="contact" title="Contact">

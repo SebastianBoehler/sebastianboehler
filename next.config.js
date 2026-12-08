@@ -5,7 +5,10 @@ const nextConfig = {
   outputFileTracingRoot: path.join(__dirname),
   async redirects() {
     return [
-      { source: "/sydney", destination: "/neurips", permanent: false },
+      // Fragment-free Location lets browsers carry old bookmarks such as /research#publications.
+      ...["/research", "/projects", "/neurips", "/sydney"].map((source) => ({
+        source, destination: "/", permanent: true,
+      })),
       { source: "/cv", destination: "/sebastian_boehler_cv.pdf", permanent: false },
     ]
   },

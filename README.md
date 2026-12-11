@@ -26,5 +26,5 @@ IEEE ICETSIS 2026, pp. 1548–1555
 | [Learn2Design](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv)<br>NeurIPS 2026 Competition Track · Sydney | 13th of 110 in the final round<br>[Oral presentation and poster](https://neurips.cc/virtual/2026/loc/sydney/competition/137689) on gravitational-wave detector design |
 | [Agenthon](https://www.agenthon.net/#leaderboard)<br>NeurIPS 2026 Competition Track · Atlanta | 2nd of 63 in Explainability |
 | [Fusion Equilibrium](https://fusion-equilibrium-challenge.sophelio.io/results/)<br>NeurIPS 2026 Competition Track | 11th in cross-machine generalisation, 18th on DIII-D |
-| [EEG/EMG Foundation · Track 2](https://neural-interfaces26.github.io/leaderboard.html#track-2)<br>NeurIPS 2026 Brain & Body Workshop · Sydney | 11th in the sealed final, provisional pending audit |
+| [EEG/EMG Foundation · Track 2](https://neural-interfaces26.github.io/leaderboard.html#track-2)<br>NeurIPS 2026 Brain & Body Workshop · Sydney | 11th in the sealed final |
 | [QuantCo](https://github.com/MattisKra/START)<br>START Hack League Munich 2026 | 1st of 12 teams |

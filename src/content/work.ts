@@ -95,7 +95,7 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
     id: "eeg",
     name: "EEG/EMG Foundation Challenge 2026, Track 2",
     venue: "NeurIPS 2026 Brain & Body Workshop · Sydney",
-    result: "11th in the sealed final (provisional pending audit) · 84.4% cell-mean balanced accuracy",
+    result: "11th in the sealed final · 84.4% cell-mean balanced accuracy",
     short: "Decoding cognitive tasks from EEG across sessions and participants.",
     summary:
       "The decoder classified motor imagery, mental subtraction and word generation from four-second EEG windows. It combined an ensemble with label-free adaptation within each session and used participant-specific models when it recognized a returning participant.",

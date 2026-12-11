@@ -1,25 +1,30 @@
 # Sebastian Böhler
 
-I’m an M.Sc. Computer Science student and research assistant at the University of Tübingen. I work on scientific optimization, simulation, and machine learning. I also run [Sunderlabs](https://sunderlabs.com), where I work on learned flight control and speech models.
+I’m a computer science master’s student at the University of Tübingen and a research assistant at the Hector Research Institute. I work on scientific computing and machine learning. At [Sunderlabs](https://sunderlabs.com), I build simulators and train robots in simulation.
 
-[Website](https://sebastian-boehler.com) · [CV (PDF)](public/sebastian_boehler_cv.pdf) · [LinkedIn](https://www.linkedin.com/in/sebastian-boehler/)
+[Website](https://sebastian-boehler.com) · [CV (PDF)](public/sebastian_boehler_cv.pdf) · [LinkedIn](https://www.linkedin.com/in/sebastian-boehler/) · [Email](mailto:contact@sebastian-boehler.com)
 
-## Selected research
+## Research
 
-- **Learn2Design 2026** — Optimized gravitational-wave detector layouts and built a faster JAX simulator backend. **13th of 110** in the final round. A follow-up paper is in progress. [Leaderboard](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv)
-- **Fusion Equilibrium Challenge** — Reconstructed magnetic equilibria in MAST with a free-boundary Grad–Shafranov solver on CPU. **11th in cross-machine generalization** and **18th on DIII-D** in the organizers’ final results. [Code and write-up](https://github.com/SebastianBoehler/fusion-equilibrium-challenge) · [Results](https://fusion-equilibrium-challenge.sophelio.io/results/)
-- **EEG/EMG Foundation Challenge, Track 2** — Combined an EEG model ensemble with label-free session adaptation. **84.4% cell-mean balanced accuracy** in the sealed final, provisional pending audit. [Leaderboard](https://neural-interfaces26.github.io/leaderboard.html#track-2)
+**[Financial Forecasting from Documents Under a Fixed Inference Budget](https://arxiv.org/abs/2612.09951)**<br>
+Agenthon 2026 · arXiv preprint · [Code](https://github.com/SebastianBoehler/agenthon-2026-t4-analysis)
 
-<a href="./assets/learn2design-leaderboard.png"><img src="./assets/learn2design-leaderboard.png" width="520" alt="Learn2Design final-round scores for 110 entrants. My entry ranked 13th with a mean feasible loss of −0.418. Lower loss is better."></a>
+**[QLoRA Fine-Tuning for Next User Turn Prediction and Multi-Step Dialogue Rollouts](https://doi.org/10.1109/ICETSIS68266.2026.11549360)**<br>
+IEEE ICETSIS 2026, pp. 1548–1555
 
-*Learn2Design final round. My entry scored −0.418 mean feasible loss, where lower is better.*
+## Projects
 
-## Open-source software
+- [Brazen](https://github.com/sunderlabs-ug/brazen) — MuJoCo-compatible physics simulation on Apple GPUs.
+- [Fusion Equilibrium Challenge](https://github.com/SebastianBoehler/fusion-equilibrium-challenge) — A CPU solver for reconstructing magnetic equilibria from tokamak measurements.
+- [Prediction Market Research Lab](https://github.com/SebastianBoehler/prediction-market-research-lab) — Tools for collecting market data and testing strategies on Polymarket and Kalshi.
+- [Agent skills](skills/README.md) — Workflows for engineering, research and collaboration.
 
-- **Prediction Market Research Lab** — Collects market snapshots from Polymarket and Kalshi and supports pricing analysis, strategy experiments, and outcome verification. [Research Lab](https://github.com/SebastianBoehler/prediction-market-research-lab)
-- **C++ market clients** — [Polymarket](https://github.com/SebastianBoehler/polymarket-cpp-client) · [Limitless](https://github.com/SebastianBoehler/limitless-cpp-client) · [Opinion.trade](https://github.com/SebastianBoehler/opinion-cpp-client)
-- **Agent skills** — Workflows for engineering, research, and coordination. [Skills](skills/README.md)
+## Competition results
 
-## Publication
-
-**QLoRA Fine-Tuning for Next User Turn Prediction and Multi-Step Dialogue Rollouts.** IEEE ICETSIS 2026, pp. 1548–1555. [DOI](https://doi.org/10.1109/ICETSIS68266.2026.11549360)
+| Competition | Result |
+| --- | --- |
+| [Learn2Design](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv)<br>NeurIPS 2026 Competition Track · Sydney | 13th of 110 in the final round<br>[Oral presentation and poster](https://neurips.cc/virtual/2026/loc/sydney/competition/137689) on gravitational-wave detector design |
+| [Agenthon](https://www.agenthon.net/#leaderboard)<br>NeurIPS 2026 Competition Track · Atlanta | 2nd of 63 in Explainability |
+| [Fusion Equilibrium](https://fusion-equilibrium-challenge.sophelio.io/results/)<br>NeurIPS 2026 Competition Track | 11th in cross-machine generalisation, 18th on DIII-D |
+| [EEG/EMG Foundation · Track 2](https://neural-interfaces26.github.io/leaderboard.html#track-2)<br>NeurIPS 2026 Brain & Body Workshop · Sydney | 11th in the sealed final, provisional pending audit |
+| [QuantCo](https://github.com/MattisKra/START)<br>START Hack League Munich 2026 | 1st of 12 teams |

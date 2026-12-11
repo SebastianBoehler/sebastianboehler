@@ -9,9 +9,9 @@ import { profile } from "@/content/profile"
 import { ThemeToggle } from "./ThemeToggle"
 
 const navigation = [
-  { label: "Publications", href: "/#publications" },
   { label: "Research", href: "/#research" },
   { label: "Projects", href: "/#projects" },
+  { label: "Results", href: "/#results" },
   { label: "Blog", href: "/blog" },
   { label: "CV", href: profile.cv.href },
 ] as const
@@ -135,7 +135,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="site-header__brand" href="/" aria-current={path === "/" ? "page" : undefined}>
-          {profile.name}
+          {path === "/" ? <abbr title={profile.name}>SB</abbr> : profile.name}
         </Link>
 
         <div className="site-header__controls">

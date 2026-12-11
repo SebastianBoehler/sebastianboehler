@@ -101,21 +101,23 @@ test("networking overview links to public NeurIPS talk and work", () => {
   expect(card).not.toContain("Learn2Design-2026-research")
 })
 
-test("academic homepage makes contact and research scannable without publishing private sources", async () => {
+test("academic homepage makes contact and research scannable without linking unfinished drafts", async () => {
   const { EditorialHome } = await import("../src/components/home/EditorialHome")
   const markup = renderToStaticMarkup(createElement(EditorialHome, { posts: [] }))
   const intro = markup.match(/<section[^>]*aria-labelledby="editorial-title"[^>]*>[\s\S]*?<\/section>/)?.[0]
   expect(intro).toBeDefined()
-  expect(intro).toContain("Machine learning, simulation")
+  expect(intro).toContain("gravitational-wave detectors")
   expect(intro).toContain("mailto:contact@sebastian-boehler.com")
   expect(intro).toContain("https://www.linkedin.com/in/sebastian-boehler/")
   expect(intro).toContain("https://github.com/SebastianBoehler")
   expect(intro).toContain("/sebastian_boehler_cv.pdf")
-  expect(intro).not.toContain("Sunderlabs")
-  expect(markup).toContain("<details")
-  expect(markup.indexOf("NeurIPS Sydney")).toBeLessThan(markup.indexOf('id="publications"'))
+  expect(intro).toContain("Sunderlabs")
+  expect(markup).not.toContain("Meet in Sydney")
   expect(markup.indexOf('id="research"')).toBeLessThan(markup.indexOf('id="projects"'))
   expect(markup).toContain("13th of 110")
+  expect(markup).toContain("NeurIPS 2026 Competition Track · Sydney")
+  expect(markup).toContain("Oral presentation and poster")
+  expect(markup).toContain("NeurIPS 2026 Competition Track · Atlanta")
   expect(markup).toContain("11th, cross-machine generalisation")
   expect(markup).toContain("3.97×")
   const background = markup.match(/<section[^>]*id="background"[^>]*>[\s\S]*?<\/section>/)?.[0]
@@ -123,17 +125,31 @@ test("academic homepage makes contact and research scannable without publishing 
   expect(background).toContain("B.Sc. Computer Science")
   expect(background).toContain("IU International University of Applied Sciences")
   expect(markup).toContain('href="/blog"')
-  for (const id of ["neurips-sydney", "brazen", "fusion", "agenthon", "learn2design", "quadruped", "quantco"]) {
+  for (const id of ["results", "brazen", "fusion", "agenthon", "learn2design", "quadruped", "quantco"]) {
     expect(markup).toContain(`id="${id}"`)
   }
-  const papers = markup.match(/<section[^>]*id="publications"[^>]*>[\s\S]*?<\/section>/)?.[0]
+  const papers = markup.match(/<section[^>]*id="research"[^>]*>[\s\S]*?<\/section>/)?.[0]
   for (const paper of publications) {
     expect(papers).toContain(paper.title)
     expect(papers).toContain(paper.links[0].href)
   }
   expect(markup).toContain("https://doi.org/10.1109/ICETSIS68266.2026.11549360")
-  expect(markup).not.toContain("Learn2Design-2026-research")
+  expect(papers).not.toContain("technical_report/arxiv/main.pdf")
   expect(markup).not.toContain("github.com/SebastianBoehler/difo")
   expect(markup.match(/<h1\b/g)).toHaveLength(1)
   for (const id of ["projects", "research", "writing", "background", "contact"]) expect(markup).toContain(`id="${id}"`)
+})
+
+test("GitHub profile links the same papers and lists results without a leaderboard plot", async () => {
+  const readme = await Bun.file("README.md").text()
+  const research = readme.split("## Research")[1].split("## Projects")[0]
+  for (const paper of publications) {
+    expect(research).toContain(`[${paper.title}](${paper.links[0].href})`)
+  }
+  expect(readme).toContain("13th of 110")
+  for (const item of competitions) expect(readme).toContain(item.venue)
+  expect(readme).toContain("Oral presentation and poster")
+  expect(readme).toContain("provisional pending audit")
+  expect(readme).not.toContain("learn2design-leaderboard")
+  expect(readme).not.toContain("technical_report/arxiv/main.pdf")
 })

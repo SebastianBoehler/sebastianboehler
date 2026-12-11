@@ -22,6 +22,7 @@ export type Competition = {
 type NeuripsCompetition = Omit<Competition, "id"> & { id: Exclude<Competition["id"], "start-hack">; short: string }
 
 export type Publication = {
+  summary: string
   title: string
   venue: string
   year: number
@@ -39,14 +40,14 @@ export type Project = {
   links: readonly Link[]
 }
 
-const agenthonPreprint: Link = { label: "arXiv:2612.09951", href: "https://arxiv.org/abs/2612.09951" }
+const agenthonPreprint: Link = { label: "arXiv", href: "https://arxiv.org/abs/2612.09951" }
 const agenthonCode: Link = { label: "Code", href: "https://github.com/SebastianBoehler/agenthon-2026-t4-analysis" }
 
 export const neuripsCompetitions: readonly NeuripsCompetition[] = [
   {
     id: "agenthon",
     name: "Agenthon 2026",
-    venue: "Quant-finance agent competition, Stony Brook University · workshop at NeurIPS 2026",
+    venue: "NeurIPS 2026 Competition Track · Atlanta",
     result: "2nd of 63, Explainability track · 6th of 87 Forecasting · 6th of 55 Simulation · 17th of 61 Coding",
     short: "Quant-finance agents in four tracks, with my team Proof of Alpha.",
     summary:
@@ -60,7 +61,7 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
   {
     id: "fusion",
     name: "Fusion Equilibrium Challenge",
-    venue: "NeurIPS 2026 competition",
+    venue: "NeurIPS 2026 Competition Track",
     result: "11th, cross-machine generalisation · 18th, DIII-D",
     short: "Tokamak plasma equilibria. For MAST, a free-boundary Grad–Shafranov solve per shot on CPU, without machine learning.",
     summary:
@@ -80,11 +81,11 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
   {
     id: "learn2design",
     name: "Learn2Design 2026",
-    venue: "NeurIPS 2026 competition",
+    venue: "NeurIPS 2026 Competition Track · Sydney",
     result: "13th of 110 in the final round",
-    short: "Gravitational-wave detector design in JAX. Technical report submitted; winners are announced on 11 December.",
+    short: "Gravitational-wave detector design in JAX.",
     summary:
-      "Optimizers that design gravitational-wave detector interferometers in a differentiable simulator. I worked in JAX and built differometor-fast, a faster backend for the simulator. I submitted a technical report on 29 October; winners are announced on 11 December. A follow-up paper is in progress.",
+      "Optimizers that design gravitational-wave detector interferometers in a differentiable simulator. I built a faster JAX simulator backend and presented my approach in an oral presentation and a poster in Sydney.",
     links: [
       { label: "Official leaderboard", href: "https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv" },
       { label: "Competition", href: "https://github.com/artificial-scientist-lab/Learn2Design-2026" },
@@ -93,7 +94,7 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
   {
     id: "eeg",
     name: "EEG/EMG Foundation Challenge 2026, Track 2",
-    venue: "NeurIPS 2026 Brain & Body Workshop",
+    venue: "NeurIPS 2026 Brain & Body Workshop · Sydney",
     result: "11th in the sealed final (provisional pending audit) · 84.4% cell-mean balanced accuracy",
     short: "Decoding cognitive tasks from EEG across sessions and participants.",
     summary:
@@ -124,21 +125,23 @@ export const competitions: readonly Competition[] = [
 
 export const publications: readonly Publication[] = [
   {
-    title: "QLoRA Fine-Tuning for Next User Turn Prediction and Multi-Step Dialogue Rollouts",
-    venue: "IEEE ICETSIS 2026, pp. 1548–1555",
-    year: 2026,
-    links: [{ label: "DOI 10.1109/ICETSIS68266.2026.11549360", href: "https://doi.org/10.1109/ICETSIS68266.2026.11549360" }],
-  },
-  {
+    summary: "Our agent forecasts financial outcomes and quotes the passages that support each prediction.",
     title: "Financial Forecasting from Documents Under a Fixed Inference Budget",
-    venue: "arXiv preprint · Agenthon 2026 technical report",
+    venue: "Agenthon 2026 · Preprint",
     year: 2026,
     links: [agenthonPreprint, agenthonCode],
+  },
+  {
+    title: "QLoRA Fine-Tuning for Next User Turn Prediction and Multi-Step Dialogue Rollouts",
+    summary: "I fine-tuned a language model to predict the next user message and simulate longer conversations.",
+    venue: "IEEE ICETSIS 2026, pp. 1548–1555",
+    year: 2026,
+    links: [{ label: "DOI", href: "https://doi.org/10.1109/ICETSIS68266.2026.11549360" }],
   },
 ]
 
 export const grants = [
-  "EuroHPC AI Factory compute: two awards of 5,000 GPU-hours each on Leonardo (CINECA), one for the speech agent below and one for follow-up research on Learn2Design.",
+  "EuroHPC AI Factory compute: two awards of 5,000 GPU-hours each on Leonardo (CINECA), one for the German voice agent and one for follow-up research on Learn2Design.",
 ] as const
 
 export const projects: readonly Project[] = [

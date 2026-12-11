@@ -27,7 +27,6 @@ export async function GET() {
     `- [Homepage](${absoluteUrl("/")}): Research, competitions, projects and background.`,
     `- [Research](${absoluteUrl("/#research")}): Publications, competition results and methods.`,
     `- [Projects](${absoluteUrl("/#projects")}): Brazen and other software and systems work.`,
-    `- [NeurIPS 2026](${absoluteUrl("/#neurips-sydney")}): Learn2Design talk and poster in Sydney.`,
     `- [CV](${absoluteUrl(profile.cv.href)}): Curriculum vitae (PDF).`,
     ...profile.socialLinks.map((link) => `- [${link.label}](${link.href})`),
     "",

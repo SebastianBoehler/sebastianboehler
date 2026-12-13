@@ -33,6 +33,13 @@ user's agreement. Continue the agreed task unless that work is genuinely blocked
   the stack or adding a native path only if evidence and total costs warrant it. Stop when
   the target is met or further gains
   do not justify complexity; do not infer a production bottleneck from component timings alone.
+- **Make performance patches reviewable.** Keep one measured change in the patch; leave unrelated cleanup
+  and speculative abstractions out. State the behavior that must stay the same and run the smallest
+  check that can catch a regression. Give one reproduction command and a matched before/after result
+  with the workload, relevant environment, and untested cases. When the goal is reaching a quality
+  target, report time to a fixed outcome; report throughput separately. Label a component-only improvement
+  as such. Review AI-assisted code line by line, check it against an independent reference where
+  practical, and be able to explain every changed invariant.
 - **Design out bad choices.** Put invariants and safe defaults in the owning interface; make invalid
   choices impossible where practical and handle failure explicitly. Consider data, permissions,
   untrusted inputs, dependencies, and misuse in proportion to exposure. For a meaningful recurring

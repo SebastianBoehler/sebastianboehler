@@ -54,6 +54,19 @@ marshaling, copies, synchronization, contention, and cold/warm differences when 
 A native boundary is not itself an optimization: compare a simpler fix and count build, portability,
 fallback, and release costs before making it the default.
 
+## Review a performance patch
+
+A faster RL encoder can increase steps per second without making a policy reach a target score
+sooner. Compare the candidate and baseline on the same observations and training setup. Measure
+time to a predeclared score on separate evaluation episodes and report throughput separately.
+Label training-only or component-only measurements rather than treating them as proof that the
+user-facing path improved. In the PR, explain the problem and change, give the reproduction
+command and results, and name the limits. Keep exploratory alternatives outside the patch.
+
+See Joseph Suarez's [PufferLib 4.0 engineering write-up](https://puffer.ai/blog/engineering-4.0/)
+for the distinction between peak throughput and training time, and for checking generated
+kernel code against a numerical reference before cleaning it up.
+
 ## Make closure repeatable
 
 A short feature-map entry could be: “Export saved report → Reports / Export → run the desktop

@@ -40,6 +40,10 @@ user's agreement. Continue the agreed task unless that work is genuinely blocked
   target, report time to a fixed outcome; report throughput separately. Label a component-only improvement
   as such. Review AI-assisted code line by line, check it against an independent reference where
   practical, and be able to explain every changed invariant.
+- **Keep one owner for each decision.** Try extending or simplifying the existing path first.
+  Before adding an abstraction, identify the policy, state or complexity callers can forget.
+  Try removing wrappers that only forward arguments. For a refactor, identify which future
+  change becomes easier and check that callers still observe the same behavior.
 - **Design out bad choices.** Put invariants and safe defaults in the owning interface; make invalid
   choices impossible where practical and handle failure explicitly. Consider data, permissions,
   untrusted inputs, dependencies, and misuse in proportion to exposure. For a meaningful recurring
@@ -52,15 +56,13 @@ user's agreement. Continue the agreed task unless that work is genuinely blocked
   hard requirements explicit. For a consequential choice, record the reason, trade-off and
   what would reopen it in the existing source of truth. Update or retire superseded guidance
   alongside the change; don't grow permanent Markdown for every task.
-- **Make quality checks usable.** In greenfield work, start with the stack's standard formatter,
-  linter, type/compiler check where supported, and tests; give people a simple local command and
-  enforce it in CI. In legacy repos, reuse existing tooling and enforce on the affected boundary
-  or no-new-violations baseline before broadening. If the formatter exists but CI does not check it,
-  add its non-mutating check to CI for changed files or the owning module when that gate is in
-  scope; avoid unrelated cleanup or a CI rewrite for a tiny unrelated patch. Run the applicable
-  checks yourself against what changed, such as a formatter check, lint, dependency boundary or
-  graph check, type check, and targeted tests. Record which commands passed, what was skipped,
-  and why. A rule described in Markdown alone is not a passing check.
+- **Check what a pass means.** Run the project's relevant format, lint, dependency, type or
+  compile checks and targeted tests. Check that they include the changed path. If the patch
+  changes selection, suppressions, snapshots, thresholds or CI triggers, explain any change
+  in coverage and verify the intended behavior independently. Report skipped checks and why.
+  For project setup, connect the stack's standard checks to a local command and CI. Use
+  `repository-quality` when available for setup, audits and recurring failures. Keep tooling
+  changes out of unrelated patches.
 - **Test first where the risk warrants it.** For critical behavior or a regression, write the
   narrowest meaningful contract check and see it fail for the right reason before fixing. Capture
   a passing baseline for behavior-preserving refactors. Cover consequential failure paths and

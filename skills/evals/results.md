@@ -50,3 +50,31 @@ identified timing rather than totals computation; the revision quantified the st
 did not explicitly add the configured formatter to CI. Do not equate including a rule in a
 skill with reliable runtime compliance. The repository test suite verifies packaging links
 and contracts, not writing judgment or production performance.
+
+## Engineering and repository quality, 14 December 2026
+
+Independent sessions received a catalog of names and descriptions and chose which skills
+to read. Each worked in a disposable copy. The prompts described the following tasks without
+specifying a skill, an implementation or the expected failure mechanism.
+
+| Request | Selected | Local evidence |
+|---|---|---|
+| Preserve impossible calendar dates in localized plan notes | Engineering | Shared the existing date validator. Two UI cases failed before the fix. All 330 web tests passed afterward. No tooling changes. |
+| Check whether a web CI job examines pull request changes | Both | An empty working-tree diff missed committed whitespace. Comparing the base and merge commit rejected it and accepted the correction in shallow local clones. |
+| Enforce one shared query client | Both | An aliased constructor passed the original lint command and failed after the change. Eight rule tests passed. Re-exports and reassigned constructors still escape detection. |
+| Check release tooling coverage in a Python lint target | Both | A new sibling test escaped lint. The revised selector rejected lint and formatting errors, accepted the correction and left unrelated experiments out. |
+
+The web patches together passed 338 tests and a build. The Python case used a source subset
+containing the lint targets. A comparison run with the previous suite at `0a0b9e1` found
+the same selector fix as the first new run. The new run retained a regression test. The
+previous run also flagged the shared formatting target and separate release exclusions.
+After adding guidance to trace consumers of shared selectors, a fresh run on identical inputs
+expanded lint coverage while preserving the formatter's write scope. Independent dry runs
+confirmed that only the two read-only commands selected the new file.
+
+A separate local comparison found that an import ban blocked legitimate namespace access.
+The custom rule allowed that access. This motivated checking what a built-in rule gets
+wrong before maintaining a custom one.
+
+These are individual local trials. They do not measure automatic client discovery, hosted CI
+or a general improvement over the previous suite.

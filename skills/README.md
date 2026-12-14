@@ -9,6 +9,7 @@ that would change the outcome. It owns execution and verification within the agr
 |---|---|
 | [intent-clarification](intent-clarification/SKILL.md) | Derive requirements, ask decision-relevant questions early, and keep the current scope clear. |
 | [engineering-workflow](engineering-workflow/SKILL.md) | Challenge inherited assumptions, measure bottlenecks, enforce recurring rules, and verify behavior. |
+| [repository-quality](repository-quality/SKILL.md) | Set up or audit project checks and prove that real mistakes fail locally and in CI. |
 | [idea-exploration](idea-exploration/SKILL.md) | Map distinct idea basins before converging on options worth testing. |
 | [scientific-discovery](scientific-discovery/SKILL.md) | Map meaningful alternatives, challenge inherited constraints, and run controlled experiments. |
 | [citation-verification](citation-verification/SKILL.md) | Check research claims against their cited sources and maintain a traceable bibliography. |
@@ -20,8 +21,9 @@ that would change the outcome. It owns execution and verification within the agr
 
 For ambiguous engineering or research work, start with intent clarification. Carry the current goal,
 constraints, and checks into engineering or scientific discovery. Use test-first checks for consequential behavior and matched baseline traces for optimization. When a
-review comment recurs, consider an API boundary or an automated check before adding another rule to
-a prompt. When evidence stalls or contradicts the approach,
+review comment recurs, use repository quality to decide whether an API boundary or automated
+check can prevent the mistake. Keep ordinary changes in engineering workflow.
+When evidence stalls or contradicts the approach,
 return to the governing rules and verified data. Test an alternative that changes the assumption
 behind the current approach. Check favored explanations against the evidence, including the agent's
 earlier conclusions. Bring decisions about the goal or constraints back to the user.

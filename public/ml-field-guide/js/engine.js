@@ -361,6 +361,9 @@
       this.svg.setAttribute('aria-label', lesson.title)
       this.audio = new Audio()
       this.audio.preload = 'auto'
+      this.audio.addEventListener('error', () => {
+        if (this.clip && this.audio.error) this.voiceFailed()
+      })
       this.muted = localStorage.getItem('guide-muted') === '1'
       this.bind()
       this.build()
@@ -392,8 +395,8 @@
         this.muted = !this.muted
         localStorage.setItem('guide-muted', this.muted ? '1' : '0')
         showMute()
-        this.audio.pause(); this.clip = null
-        this.syncVoice()
+        this.hush()
+        if (this.playing) this.startVoice()
       }
       const full = this.root.querySelector('.full')
       if (!this.root.requestFullscreen) full.hidden = true
@@ -476,6 +479,11 @@
       this.seek(target ?? (dir > 0 ? this.film.total : 0))
     }
     seek(t) {
+      this.hush()
+      this.frame(t)
+      if (this.playing) this.startVoice()
+    }
+    frame(t) {
       this.t = clamp(t, 0, this.film.total)
       const now = stateAt(this.film, this.t)
       this.current = now
@@ -495,39 +503,67 @@
         `<button data-v='${JSON.stringify(v)}' aria-pressed="${this.answered.has(ask.ask.key) && this.state[ask.ask.key] === v}">${label}</button>`).join('')}</div>` : ''
       this.root.classList.toggle('asking', !!ask)
       this.root.classList.toggle('ended', this.t >= this.film.total - .001)
-      this.syncVoice()
       if (this.opts.onFrame) this.opts.onFrame(this)
     }
-    // The clip that belongs at the current moment: the current beat's own clip.
-    // A beat outlasts its clip by VOICE_PAD (see timing), so a clip that started
-    // a little late may finish inside its beat; it is never restarted once it ended.
-    voiceNow() {
-      const b = this.film.beats[this.current.index]
-      if (!b?.voice) return null
-      const off = this.t - b.start
-      return off >= 0 && off < b.voice.d + VOICE_PAD ? { key: b.voice.key, off, d: b.voice.d } : null
+    hush() {
+      this.request = this.clip = this.queued = null
+      this.audio.pause()
     }
-    say(key, off = 0, d = Infinity) {
+    say(clip, offset = 0) {
       const a = this.audio
-      if (this.clip !== key) {
-        if (off > d - .15) return this.hush()  // joined too late to be worth a fragment
-        this.clip = key
-        a.src = voice.dir + key + '.mp3' + (off > .05 ? '#t=' + off.toFixed(2) : '')
-        return a.play().catch(() => {})
-      }
-      if (a.ended) return
-      if (off < d && Math.abs(a.currentTime - off) > .35 && a.readyState >= 2) a.currentTime = off
-      if (a.paused) a.play().catch(() => {})
+      if (this.clip !== clip) {
+        this.clip = clip
+        if (this.queued !== clip || a.error || offset > 0) {
+          a.src = voice.dir + clip.key + '.mp3' + (offset > 0 ? '#t=' + offset : '')
+        }
+        this.queued = null
+      } else if (a.ended) return
+      const request = this.request = a.play()
+      request.catch(() => {
+        if (this.request !== request) return  // superseded by a pause, seek or another lesson
+        this.voiceFailed()
+      })
     }
-    hush() { if (!this.audio.paused) this.audio.pause(); this.clip = null }
-    syncVoice() {
-      if (!this.audio || this.opts.export) return
-      if (this.asking) return  // the question clip is playing over a paused film
-      const want = this.playing && !this.muted ? this.voiceNow() : null
-      want ? this.say(want.key, want.off, want.d) : this.hush()
+    voiceFailed() {
+      const question = this.current.ask?.askVoice === this.clip
+      this.pause()
+      this.hush()
+      this.whyEl.hidden = false
+      this.whyEl.textContent = question
+        ? 'The question audio could not play. You can still choose an answer.'
+        : 'Narration could not play. Press play to retry or mute to continue.'
+    }
+    startVoice() {
+      if (this.muted || this.opts.export) return
+      const beat = this.film.beats[this.current.index]
+      const off = this.t - beat.start
+      if (beat.voice && (this.clip === beat.voice || off < beat.voice.d)) {
+        this.say(beat.voice, off > .05 ? off : 0)
+      }
+    }
+    // Speech owns the clock, including while the browser is waiting for data.
+    // Only the quiet part of a beat advances on animation time.
+    advance(elapsed) {
+      const beat = this.film.beats[this.current.index]
+      if (this.clip) {
+        if (!this.audio.ended) {
+          return Math.max(this.t, beat.start + Math.min(this.audio.currentTime, this.clip.d))
+        }
+        this.clip = null
+        // Use the gap after a sentence to load the next one on the same element.
+        const next = this.film.beats[this.current.index + 1]
+        this.queued = next?.voice || next?.askVoice
+        if (this.queued) this.audio.src = voice.dir + this.queued.key + '.mp3'
+        return beat.start + beat.voice.d
+      }
+      // Exact boundaries belong to the previous frame. Enter one beat at a
+      // time, even after a suspended tab, and always start new speech at zero.
+      const next = this.t + elapsed
+      return next > beat.end ? beat.end + .001 : next
     }
     play() {
-      this.asking = false
+      if (this.playing) return
+      if (this.clip && this.clip !== this.film.beats[this.current.index].voice) this.hush()
       if (this.tinkered) {
         this.tinkered = false
         this.state = { ...(this.lesson.state || {}), ...(this.opts.state || {}), ...Object.fromEntries([...this.answered].map(k => [k, this.state[k]])) }
@@ -536,23 +572,25 @@
       }
       if (this.t >= this.film.total - .001) this.seek(0)
       this.playing = true
+      this.startVoice()
       this.playBtn.innerHTML = icon.pause
       this.playBtn.setAttribute('aria-label', 'Pause')
       this.whyEl.hidden = true
       let last = performance.now()
       const tick = now => {
         if (!this.playing) return
-        const next = this.t + (now - last) / 1000
+        const next = this.advance(Math.max(0, now - last) / 1000)
         last = now
         // Stop exactly at a question the learner hasn't answered yet.
-        const stop = this.film.beats.find(b => b.ask && b.end > this.t + .001 && b.end <= next && !this.answered.has(b.ask.key))
-        if (stop) {
-          this.seek(stop.end); this.pause()
-          if (stop.askVoice && !this.muted) { this.say(stop.askVoice.key); this.asking = true }
+        const beat = this.film.beats[this.current.index]
+        if (beat.ask && this.t < beat.end && next >= beat.end && !this.answered.has(beat.ask.key)) {
+          this.frame(beat.end); this.pause()
+          if (beat.askVoice && !this.muted) this.say(beat.askVoice)
           return
         }
-        if (next >= this.film.total) { this.seek(this.film.total); this.pause(); this.opts.onEnd?.(this); return }
-        this.seek(next)
+        if (next >= this.film.total) { this.frame(this.film.total); this.pause(); this.opts.onEnd?.(this); return }
+        if (next !== this.t) this.frame(next)
+        if (next > beat.end) this.startVoice()
         this.raf = requestAnimationFrame(tick)
       }
       this.raf = requestAnimationFrame(tick)
@@ -562,8 +600,8 @@
       cancelAnimationFrame(this.raf)
       this.playBtn.innerHTML = icon.play
       this.playBtn.setAttribute('aria-label', 'Play')
-      this.asking = false
-      this.syncVoice()
+      this.request = null
+      this.audio.pause()
     }
     destroy() { this.pause(); this.hush(); this.audio.removeAttribute('src'); this.ro?.disconnect(); removeEventListener('keydown', this.keys) }
     // The last frame, for thumbnails and hand-offs.

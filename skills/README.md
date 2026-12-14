@@ -35,6 +35,10 @@ For a hackathon, apply the same agreement to a complete demo that judges can ins
 See the [research behind the suite](research.md), [evaluation scenarios](evals/scenarios.md),
 and [release validation](evals/results.md).
 
+Run `bun run check:skills` from the repository root with Bun and Python 3. It checks the
+catalog, discovery metadata, documentation links and executable boundary example. Use the
+evaluation scenarios to check how agents apply the instructions.
+
 ## Local installation
 
 Use the [tagged release](https://github.com/SebastianBoehler/sebastianboehler/releases/tag/skills-v1.0.1)

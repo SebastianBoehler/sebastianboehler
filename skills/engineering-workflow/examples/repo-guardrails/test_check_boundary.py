@@ -8,12 +8,12 @@ from pathlib import Path
 
 
 class BoundaryContract(unittest.TestCase):
-    def run_checker(self, domain_source, adapter_source="from app.domain import quotes\n"):
+    def run_checker(self, domain_source, domain_path="app/domain/quotes.py"):
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             for name, source in (
-                ("app/domain/quotes.py", domain_source),
-                ("app/adapters/web.py", adapter_source),
+                (domain_path, domain_source),
+                ("app/adapters/web.py", "from app.domain import quotes\n"),
             ):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -32,6 +32,12 @@ class BoundaryContract(unittest.TestCase):
         for line in (1, 2, 3):
             self.assertIn(f"app/domain/quotes.py:{line}: DEP001", result.stderr)
         self.assertIn("pass an interface", result.stderr)
+
+    def test_checks_nested_domain_packages(self):
+        path = "app/domain/orders/load.py"
+        result = self.run_checker("from app.adapters import web\n", domain_path=path)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(f"{path}:1: DEP001", result.stderr)
 
     def test_allows_reverse_dependency_and_ignores_example_text(self):
         result = self.run_checker(

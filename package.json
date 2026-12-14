@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "bun test",
+    "check:skills": "bun test ./tests/skills-contracts.test.ts && python3 -B skills/engineering-workflow/examples/repo-guardrails/test_check_boundary.py -q",
     "sync:github-profile": "node scripts/sync-github-profile.mjs",
     "sync:github-throughput": "node scripts/generate-github-throughput-svg.mjs",
     "sync:github-loc-history": "node scripts/generate-github-loc-history-svg.mjs"

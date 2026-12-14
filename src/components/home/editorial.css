@@ -81,13 +81,13 @@ body:has(.academic) {
 .academic li p { color: var(--muted); font-size: .9rem; }
 
 @media (min-width: 48.01rem) {
-  .academic-work { row-gap: 0; }
+  .academic-work { grid-template-rows: auto repeat(var(--work-rows), auto); row-gap: 0; }
   .academic-work section, .academic-work #publications {
     display: grid;
     grid-template-rows: subgrid;
   }
-  .academic-work section { grid-row: span 4; }
-  .academic-work #publications { grid-row: span 3; }
+  .academic-work section { grid-row: 1 / -1; }
+  .academic-work #publications { grid-row: 2 / -1; }
 }
 
 @media (min-width: 23rem) and (max-width: 51.99rem) {

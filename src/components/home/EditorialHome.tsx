@@ -1,5 +1,5 @@
 import Link from "next/link"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { education, experience, profile } from "@/content/profile"
 import { competitions, projects, publications } from "@/content/work"
 import type { Competition, Link as WorkLink } from "@/content/work"
@@ -84,7 +84,10 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
         <Orbit />
       </section>
 
-      <div className="academic-pair academic-work">
+      <div
+        className="academic-pair academic-work"
+        style={{ "--work-rows": Math.max(publications.length, selectedProjects.length) } as CSSProperties}
+      >
         <Section id="research" title="Research">
           <div id="publications">
             {publications.map(({ title, venue, summary, links }) => (

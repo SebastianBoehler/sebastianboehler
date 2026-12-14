@@ -21,6 +21,12 @@ const selectedProjects = [
     links: [{ label: "Simulation replay", href: quadrupedDemo }],
   },
   ...projects.filter(({ id }) => id === "lecture-pilot"),
+  {
+    id: "ml-field-guide",
+    name: "ML Field Guide",
+    summary: "I made 64 short, interactive films about machine learning. The first series shows how a language model learns to predict the next token using just the word “banana”.",
+    links: [{ label: "Explore the guide", href: "/ml-field-guide" }],
+  },
 ]
 
 const results: { id: Competition["id"]; name: string }[] = [

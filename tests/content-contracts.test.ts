@@ -121,6 +121,8 @@ test("academic homepage makes contact and research scannable without linking unf
   expect(markup).toContain("NeurIPS 2026 Competition Track · Atlanta")
   expect(markup).toContain("11th, cross-machine generalisation")
   expect(markup).toContain("3.97×")
+  expect(markup).toContain('<a href="/ml-field-guide">ML Field Guide</a>')
+  expect(await Bun.file("public/ml-field-guide/index.html").exists()).toBeTrue()
   const background = markup.match(/<section[^>]*id="background"[^>]*>[\s\S]*?<\/section>/)?.[0]
   expect(background).toContain("M.Sc. Computer Science")
   expect(background).toContain("B.Sc. Computer Science")

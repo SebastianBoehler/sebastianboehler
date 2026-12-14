@@ -160,8 +160,6 @@ body[data-view=lesson] header.top{max-width:calc(var(--fit) + var(--side) + 44px
 .time{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
 
 /* after the film */
-.download{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:15px;font-weight:560;color:var(--blue)}
-.download:hover{text-decoration:underline;text-underline-offset:3px}
 .after{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start;margin-top:20px;padding-top:22px;border-top:1.5px solid var(--ink)}
 .named{font-size:17px;max-width:var(--read);text-wrap:pretty}
 .named dt{font-size:14px;color:var(--muted);font-weight:560}
@@ -193,7 +191,7 @@ body[data-view=lesson] header.top{max-width:calc(var(--fit) + var(--side) + 44px
 
 /* export: just the stage and the caption, at a fixed size */
 body.export{background:var(--paper);overflow:hidden}
-body.export header.top,body.export .ribbon,body.export .titlerow,body.export .playlist,body.export .controls,body.export .download,body.export .after{display:none}
+body.export header.top,body.export .ribbon,body.export .titlerow,body.export .playlist,body.export .controls,body.export .after{display:none}
 body.export .lesson{display:block;max-width:none;padding:0;margin:0}
 body.export .player{margin:0;width:1280px;height:720px;background:var(--paper)}
 body.export .stage{box-shadow:none;border-radius:0;width:1120px;margin:0 auto}

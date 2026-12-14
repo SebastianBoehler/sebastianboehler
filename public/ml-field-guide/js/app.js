@@ -18,7 +18,6 @@
   const filmLength = l => Engine.timing(l.film({ ...(l.state || {}) })).total
   const minutes = s => s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min'
   const href = (chain, id, extra = '') => `#/${chain}/${id}${extra}`
-  const films = 'https://github.com/SebastianBoehler/sebastianboehler/releases/download/ml-field-guide-v1.0.0'
 
   let player = null
   const TRACKS = [
@@ -100,11 +99,6 @@
           </div>
         </div>
         <div id="film"></div>
-        <a class="download" href="${films}/${l.chain}-${l.id}.mp4">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 2v8m-3-3 3 3 3-3M2 11v3h12v-3"/>
-          </svg>Download MP4
-        </a>
         <section class="after">
           <dl class="named"><dt>The name for what you just saw</dt><dd>${l.term}</dd>${(l.notes || []).map(n => `<p>${n}</p>`).join('')}</dl>
           <div class="next">

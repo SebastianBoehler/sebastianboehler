@@ -38,6 +38,7 @@ export async function GET() {
     ...grants.map((grant) => `- ${grant}`),
     "",
     "## Projects",
+    `- [ML Field Guide](${absoluteUrl("/ml-field-guide")}): Interactive lessons on language models, neural networks, generative models and classic machine learning.`,
     ...projects.map((item) => `- [${item.name}](${item.links[0].href}) (${item.context}): ${item.summary} ${item.status}`),
     "",
     "## Articles",

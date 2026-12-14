@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backpropagation and the chain rule | ML Field Guide</title>
+<meta name="description" content="Trace an error backwards through a small neural network. Multiply slopes along each path to find how an early weight affects the loss.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/backpropagation">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Backpropagation and the chain rule | ML Field Guide">
+<meta property="og:description" content="Trace an error backwards through a small neural network. Multiply slopes along each path to find how an early weight affects the loss.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/backpropagation">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Backpropagation · How does a weight in the middle learn?","description":"Trace an error backwards through a small neural network. Multiply slopes along each path to find how an early weight affects the loss.","url":"https://www.sebastian-boehler.com/ml-field-guide/backpropagation","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Backpropagation","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Why does a network need layers?">
+          <span class="chainname">Neurons and layers</span>
+          <a href="/ml-field-guide/artificial-neuron" class="done">
+            <span>1</span><b>AND neuron</b></a><a href="/ml-field-guide/decision-boundary" class="done">
+            <span>2</span><b>one straight cut</b></a><a href="/ml-field-guide/xor" class="done">
+            <span>3</span><b>no line works</b></a><a href="/ml-field-guide/hidden-layers" class="done">
+            <span>4</span><b>XOR network</b></a><a href="/ml-field-guide/activation-functions" class="done">
+            <span>5</span><b>the bend</b></a><a href="/ml-field-guide/backpropagation" aria-current="step" class="">
+            <span>6</span><b>slope −0.132</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">How does a weight in the middle learn?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/activation-functions" aria-label="Previous film: Why do hidden layers need a bend?" title="Why do hidden layers need a bend?">←</a>
+            <a class="go" href="/ml-field-guide">All chains →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Backpropagation</h2><p>A change to an early weight reaches the penalty through the links in between. Multiply the slopes along each path, and add where paths meet: that is the <b>chain rule</b>. Applying it backwards from the penalty, reusing each link’s slope for every weight behind it, is <b>backpropagation</b>. It computes the slopes; it doesn’t change any weight.</p><p>We traced one setting and one weight. Training often averages slopes over a batch of examples. An optimizer, such as gradient descent from the language-model chain, then uses them to update the trainable weights. Networks trained this way use the sigmoid, ReLU or similar bends, because the hard cut has slope 0 everywhere except at the jump.</p><p>With sigmoids, the two hidden neurons keep their weights but no longer compute exactly OR and AND. The names just say where they came from.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide">Back to all chains →</a>
+            <a class="back" href="/ml-field-guide/activation-functions">← Why do hidden layers need a bend?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Why does a network need layers?">
+        <p class="trackname">Neural networks</p>
+        <h2>Why does a network need layers?</h2>
+        <p class="meta">6 films · 9 min</p>
+        <ol><li><a href="/ml-field-guide/artificial-neuron" class="done">
+          <span class="n">1</span><span><b>How can a few numbers decide AND?</b>
+          <small>Artificial neuron · 2 min</small></span></a></li><li><a href="/ml-field-guide/decision-boundary" class="done">
+          <span class="n">2</span><span><b>What does one neuron draw?</b>
+          <small>Decision boundary · 1 min</small></span></a></li><li><a href="/ml-field-guide/xor" class="done">
+          <span class="n">3</span><span><b>Can one neuron do “either, but not both”?</b>
+          <small>XOR (not linearly separable) · 1 min</small></span></a></li><li><a href="/ml-field-guide/hidden-layers" class="done">
+          <span class="n">4</span><span><b>What if neurons feed other neurons?</b>
+          <small>Hidden layer (multi-layer perceptron) · 2 min</small></span></a></li><li><a href="/ml-field-guide/activation-functions" class="done">
+          <span class="n">5</span><span><b>Why do hidden layers need a bend?</b>
+          <small>Activation function · 1 min</small></span></a></li><li><a href="/ml-field-guide/backpropagation" aria-current="step" class="">
+          <span class="n">6</span><span><b>How does a weight in the middle learn?</b>
+          <small>Backpropagation · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

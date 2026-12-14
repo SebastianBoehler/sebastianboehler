@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpolation in latent space | ML Field Guide</title>
+<meta name="description" content="Move along a line between two encoded pictures and decode the points in between. See how the reconstructed image changes.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/latent-space-interpolation">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Interpolation in latent space | ML Field Guide">
+<meta property="og:description" content="Move along a line between two encoded pictures and decode the points in between. See how the reconstructed image changes.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/latent-space-interpolation">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Interpolation in latent space · What lies between two points on the map?","description":"Move along a line between two encoded pictures and decode the points in between. See how the reconstructed image changes.","url":"https://www.sebastian-boehler.com/ml-field-guide/latent-space-interpolation","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Interpolation in latent space","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Can a picture be squeezed into two numbers?">
+          <span class="chainname">Autoencoders</span>
+          <a href="/ml-field-guide/dimensionality-reduction" class="done">
+            <span>1</span><b>25 → 2</b></a><a href="/ml-field-guide/encoder" class="done">
+            <span>2</span><b>a 2-number code</b></a><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+            <span>3</span><b>a trained autoencoder</b></a><a href="/ml-field-guide/latent-space" class="done">
+            <span>4</span><b>a map of codes</b></a><a href="/ml-field-guide/latent-space-interpolation" aria-current="step" class="">
+            <span>5</span><b>in-between pictures</b></a><a href="/ml-field-guide/variational-autoencoders" class="">
+            <span>6</span><b>new pictures</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">What lies between two points on the map?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/latent-space" aria-label="Previous film: Where does each picture land?" title="Where does each picture land?">←</a>
+            <a class="go" href="/ml-field-guide/variational-autoencoders" title="Can a random point become a new picture?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Interpolation in latent space</h2><p>Decoding points along a line between two codes is called <b>interpolation</b> in latent space. Interpolation can give believable pictures, but nearby codes alone don’t guarantee it.</p><p>Our decoder only does weighted sums, so a straight walk always blends the two end pictures. A deep decoder can bend, so its in-betweens can look more natural, but nothing guarantees that every point between codes decodes to a believable picture.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/variational-autoencoders" data-play="">Next: Can a random point become a new picture? →</a>
+              <small>The map and the decoder carry over.</small>
+            <a class="back" href="/ml-field-guide/latent-space">← Where does each picture land?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Can a picture be squeezed into two numbers?">
+        <p class="trackname">Generative models</p>
+        <h2>Can a picture be squeezed into two numbers?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/dimensionality-reduction" class="done">
+          <span class="n">1</span><span><b>How many numbers does a picture need?</b>
+          <small>Dimensionality reduction · 1 min</small></span></a></li><li><a href="/ml-field-guide/encoder" class="done">
+          <span class="n">2</span><span><b>How do 25 numbers become 2?</b>
+          <small>Encoder and code · 54 s</small></span></a></li><li><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+          <span class="n">3</span><span><b>Can two numbers rebuild the picture?</b>
+          <small>Decoder, reconstruction loss and the autoencoder · 2 min</small></span></a></li><li><a href="/ml-field-guide/latent-space" class="done">
+          <span class="n">4</span><span><b>Where does each picture land?</b>
+          <small>Latent space (the code map) · 1 min</small></span></a></li><li><a href="/ml-field-guide/latent-space-interpolation" aria-current="step" class="">
+          <span class="n">5</span><span><b>What lies between two points on the map?</b>
+          <small>Interpolation in latent space · 1 min</small></span></a></li><li><a href="/ml-field-guide/variational-autoencoders" class="">
+          <span class="n">6</span><span><b>Can a random point become a new picture?</b>
+          <small>Variational autoencoder (VAE) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

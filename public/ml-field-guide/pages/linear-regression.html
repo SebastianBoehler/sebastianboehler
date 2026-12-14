@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linear regression with house prices | ML Field Guide</title>
+<meta name="description" content="Predict a flat’s sale price from its size. Follow the weight and bias in a linear model to see how they set the slope and intercept.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/linear-regression">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linear regression with house prices | ML Field Guide">
+<meta property="og:description" content="Predict a flat’s sale price from its size. Follow the weight and bias in a linear model to see how they set the slope and intercept.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/linear-regression">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Linear model (weight and bias) · Can a straight line guess a price?","description":"Predict a flat’s sale price from its size. Follow the weight and bias in a linear model to see how they set the slope and intercept.","url":"https://www.sebastian-boehler.com/ml-field-guide/linear-regression","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Linear model (weight and bias)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="What is this flat worth?">
+          <span class="chainname">Linear regression</span>
+          <a href="/ml-field-guide/features-and-labels" class="done">
+            <span>1</span><b>4 dots</b></a><a href="/ml-field-guide/linear-regression" aria-current="step" class="">
+            <span>2</span><b>w 1 · b 0</b></a><a href="/ml-field-guide/mean-squared-error" class="">
+            <span>3</span><b>error 0.625</b></a><a href="/ml-field-guide/partial-derivatives" class="">
+            <span>4</span><b>slopes 3.75, 0</b></a><a href="/ml-field-guide/gradient-descent" class="">
+            <span>5</span><b>w 0.7 · b 1.65</b></a><a href="/ml-field-guide/overfitting" class="">
+            <span>6</span><b>test €15k off</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Can a straight line guess a price?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/features-and-labels" aria-label="Previous film: What did similar flats sell for?" title="What did similar flats sell for?">←</a>
+            <a class="go" href="/ml-field-guide/mean-squared-error" title="How wrong is the line?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Linear model (weight and bias)</h2><p>A rule of the form price = w × size + b is a <b>linear model</b>. w is called a <b>weight</b> and b a <b>bias</b> (or intercept). Together they are the model’s <b>parameters</b>.</p><p>No flat has size 0, so b is not a real price; it just slides the line up or down. With more features, each gets its own weight: price = w₁ × size + w₂ × rooms + … + b.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/mean-squared-error" data-play="">Next: How wrong is the line? →</a>
+              <small>The line, its knobs w = 1 and b = 0, and its four guesses carry over.</small>
+            <a class="back" href="/ml-field-guide/features-and-labels">← What did similar flats sell for?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in What is this flat worth?">
+        <p class="trackname">Classic machine learning</p>
+        <h2>What is this flat worth?</h2>
+        <p class="meta">6 films · 9 min</p>
+        <ol><li><a href="/ml-field-guide/features-and-labels" class="done">
+          <span class="n">1</span><span><b>What did similar flats sell for?</b>
+          <small>Features and labels (training data) · 1 min</small></span></a></li><li><a href="/ml-field-guide/linear-regression" aria-current="step" class="">
+          <span class="n">2</span><span><b>Can a straight line guess a price?</b>
+          <small>Linear model (weight and bias) · 1 min</small></span></a></li><li><a href="/ml-field-guide/mean-squared-error" class="">
+          <span class="n">3</span><span><b>How wrong is the line?</b>
+          <small>Mean squared error · 1 min</small></span></a></li><li><a href="/ml-field-guide/partial-derivatives" class="">
+          <span class="n">4</span><span><b>Which way should each knob turn?</b>
+          <small>Gradient (slopes) · 2 min</small></span></a></li><li><a href="/ml-field-guide/gradient-descent" class="">
+          <span class="n">5</span><span><b>What happens if we keep stepping?</b>
+          <small>Gradient descent (training loop) · 2 min</small></span></a></li><li><a href="/ml-field-guide/overfitting" class="">
+          <span class="n">6</span><span><b>Does it work on a flat it has never seen?</b>
+          <small>Overfitting (train/test split) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

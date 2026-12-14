@@ -19,7 +19,7 @@
   const minutes = s => s < 60 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min'
   const href = (chain, id, extra = '') => `#/${chain}/${id}${extra}`
 
-  let player = null
+  let player = null, site
   const TRACKS = [
     { id: 'llm', name: 'Language models', blurb: 'From one word to an assistant' },
     { id: 'nn', name: 'Neural networks', blurb: 'Neurons, layers, filters, memory' },
@@ -75,7 +75,7 @@
     page().querySelectorAll('[data-thumb]').forEach(n => Engine.still(n, lessons[n.dataset.thumb]))
   }
 
-  function lessonPage(chainId, id) {
+  function lessonPage(chainId, id, play) {
     const chain = chainById(chainId), l = lessons[id]
     const steps = stepsOf(chain)
     const i = steps.findIndex(s => s.id === id)
@@ -100,7 +100,7 @@
         </div>
         <div id="film"></div>
         <section class="after">
-          <dl class="named"><dt>The name for what you just saw</dt><dd>${l.term}</dd>${(l.notes || []).map(n => `<p>${n}</p>`).join('')}</dl>
+          <div class="named"><small>The name for what you just saw</small><h2>${l.term}</h2>${(l.notes || []).map(n => `<p>${n}</p>`).join('')}</div>
           <div class="next">
             ${next ? `<a class="go" href="${nextHref}">Next: ${lessons[next.id].title} →</a>
               <small>${lessons[id].handoff || ''}</small>`
@@ -131,7 +131,10 @@
     if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - 120
     const item = page().querySelector('.playlist [aria-current]'), list = page().querySelector('.playlist')
     if (item && item.offsetTop + item.offsetHeight > list.clientHeight) list.scrollTop = item.offsetTop - list.clientHeight / 3
-    if (params.has('play') || location.hash.includes('?play')) setTimeout(() => player.play(), 350)
+    if (play) {
+      const current = player
+      setTimeout(() => { if (player === current) current.play() }, 350)
+    }
   }
 
   // When a film ends, the next one starts by itself after a short countdown.
@@ -146,7 +149,11 @@
       <p><span>Up next in <b>${left}</b></span>${up.title}</p>
       <div><button class="now">${playIcon} Play now</button><button class="cancel">Cancel</button></div></div>`)
     const card = stage.querySelector('.upnext')
-    const go = () => { stopCountdown(); location.hash = up.href.slice(1) }
+    const go = () => {
+      stopCountdown()
+      if (site) site.navigate(up.href)
+      else location.hash = up.href.slice(1)
+    }
     card.querySelector('.now').onclick = e => { e.stopPropagation(); go() }
     card.querySelector('.cancel').onclick = e => { e.stopPropagation(); stopCountdown() }
     card.addEventListener('click', e => e.stopPropagation())
@@ -160,21 +167,28 @@
   addEventListener('pointerdown', e => { if (timer && !e.target.closest('.upnext')) stopCountdown() }, true)
   addEventListener('keydown', () => timer && stopCountdown(), true)
 
-  function render() {
+  function render(hash) {
     stopCountdown()
-    const [path] = location.hash.slice(1).split('?')
+    const [path] = hash.slice(1).split('?')
     const [, a, b] = path.split('/')
+    const lesson = Object.hasOwn(lessons, b) && lessons[b]
+    const valid = lesson && (a === 'l' || a === lesson.chain)
     window.scrollTo(0, 0)
-    document.body.dataset.view = a && b ? 'lesson' : 'home'
-    if (a && b && lessons[b] && chainById(a)) return lessonPage(a, b)
-    if (a === 'l' && lessons[b]) return lessonPage(lessons[b].chain, b)
-    if (player) { player.destroy(); player = null }
-    home()
+    document.body.dataset.view = valid ? 'lesson' : 'home'
+    if (valid) lessonPage(lesson.chain, b, params.has('play') || hash.includes('?play'))
+    else {
+      if (player) { player.destroy(); player = null }
+      home()
+    }
+    if (site) site.update(valid ? lesson : null)
   }
 
   const playIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
-  Guide.start = () => {
-    addEventListener('hashchange', render)
-    document.fonts.ready.then(render)
+  Guide.start = routes => {
+    site = routes
+    if (site) return site.start(render)
+    const show = () => render(location.hash)
+    addEventListener('hashchange', show)
+    document.fonts.ready.then(show)
   }
 })()

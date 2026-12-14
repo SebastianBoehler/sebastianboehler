@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a convolutional neural network reads digits | ML Field Guide</title>
+<meta name="description" content="Follow a handwritten digit through filters, ReLU and pooling. See how a small convolutional neural network combines strokes into a prediction.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/convolutional-neural-networks">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How a convolutional neural network reads digits | ML Field Guide">
+<meta property="og:description" content="Follow a handwritten digit through filters, ReLU and pooling. See how a small convolutional neural network combines strokes into a prediction.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/convolutional-neural-networks">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Convolutional neural network (CNN) · How do strokes become a guess?","description":"Follow a handwritten digit through filters, ReLU and pooling. See how a small convolutional neural network combines strokes into a prediction.","url":"https://www.sebastian-boehler.com/ml-field-guide/convolutional-neural-networks","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Convolutional neural network (CNN)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Is it a 1 or a 7?">
+          <span class="chainname">Reading digits</span>
+          <a href="/ml-field-guide/pixels" class="done">
+            <span>1</span><b>25 pixels</b></a><a href="/ml-field-guide/template-matching" class="done">
+            <span>2</span><b>a score</b></a><a href="/ml-field-guide/linear-classifier" class="done">
+            <span>3</span><b>two templates</b></a><a href="/ml-field-guide/position-sensitivity" class="done">
+            <span>4</span><b>a shifted 1</b></a><a href="/ml-field-guide/convolution-and-max-pooling" class="done">
+            <span>5</span><b>best match</b></a><a href="/ml-field-guide/convolutional-neural-networks" aria-current="step" class="">
+            <span>6</span><b>a guess</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">How do strokes become a guess?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/convolution-and-max-pooling" aria-label="Previous film: Can we find a stroke anywhere?" title="Can we find a stroke anywhere?">←</a>
+            <a class="go" href="/ml-field-guide">All chains →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Convolutional neural network (CNN)</h2><p>Our tiny <b>convolutional neural network</b> uses two directions. After the first filters we subtract 2 (a bias), then ReLU turns negative results into 0. On these binary pictures that leaves 1 only for a full stroke. The next filters add adjacent marks along each direction. We only use windows that fit.</p><p>We chose the filters, the bias of −2 and the final weights to make the arithmetic visible. In practice, CNNs learn all of them from many examples. Later filters can also combine different maps. These chances describe this model, not measured accuracy.</p><p>Real CNNs are only roughly shift-tolerant. Strided steps and edges mean a small shift can still change the answer.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide">Back to all chains →</a>
+            <a class="back" href="/ml-field-guide/convolution-and-max-pooling">← Can we find a stroke anywhere?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Is it a 1 or a 7?">
+        <p class="trackname">Neural networks</p>
+        <h2>Is it a 1 or a 7?</h2>
+        <p class="meta">6 films · 8 min</p>
+        <ol><li><a href="/ml-field-guide/pixels" class="done">
+          <span class="n">1</span><span><b>What does a picture look like to a computer?</b>
+          <small>Pixels · 59 s</small></span></a></li><li><a href="/ml-field-guide/template-matching" class="done">
+          <span class="n">2</span><span><b>How much does this look like a 7?</b>
+          <small>Template matching and the dot product · 1 min</small></span></a></li><li><a href="/ml-field-guide/linear-classifier" class="done">
+          <span class="n">3</span><span><b>Can the computer draw its own templates?</b>
+          <small>Learning a linear classifier · 2 min</small></span></a></li><li><a href="/ml-field-guide/position-sensitivity" class="done">
+          <span class="n">4</span><span><b>What if the ink moves one square?</b>
+          <small>Sensitivity to position · 1 min</small></span></a></li><li><a href="/ml-field-guide/convolution-and-max-pooling" class="done">
+          <span class="n">5</span><span><b>Can we find a stroke anywhere?</b>
+          <small>Convolution and max pooling · 1 min</small></span></a></li><li><a href="/ml-field-guide/convolutional-neural-networks" aria-current="step" class="">
+          <span class="n">6</span><span><b>How do strokes become a guess?</b>
+          <small>Convolutional neural network (CNN) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

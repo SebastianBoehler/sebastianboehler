@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partial derivatives in linear regression | ML Field Guide</title>
+<meta name="description" content="Change the weight while holding the bias fixed, then reverse the roles. See how the two partial derivatives form the gradient.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/partial-derivatives">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Partial derivatives in linear regression | ML Field Guide">
+<meta property="og:description" content="Change the weight while holding the bias fixed, then reverse the roles. See how the two partial derivatives form the gradient.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/partial-derivatives">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Gradient (slopes) · Which way should each knob turn?","description":"Change the weight while holding the bias fixed, then reverse the roles. See how the two partial derivatives form the gradient.","url":"https://www.sebastian-boehler.com/ml-field-guide/partial-derivatives","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Gradient (slopes)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="What is this flat worth?">
+          <span class="chainname">Linear regression</span>
+          <a href="/ml-field-guide/features-and-labels" class="done">
+            <span>1</span><b>4 dots</b></a><a href="/ml-field-guide/linear-regression" class="done">
+            <span>2</span><b>w 1 · b 0</b></a><a href="/ml-field-guide/mean-squared-error" class="done">
+            <span>3</span><b>error 0.625</b></a><a href="/ml-field-guide/partial-derivatives" aria-current="step" class="">
+            <span>4</span><b>slopes 3.75, 0</b></a><a href="/ml-field-guide/gradient-descent" class="">
+            <span>5</span><b>w 0.7 · b 1.65</b></a><a href="/ml-field-guide/overfitting" class="">
+            <span>6</span><b>test €15k off</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Which way should each knob turn?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/mean-squared-error" aria-label="Previous film: How wrong is the line?" title="How wrong is the line?">←</a>
+            <a class="go" href="/ml-field-guide/gradient-descent" title="What happens if we keep stepping?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Gradient (slopes)</h2><p>How fast the error changes when one knob turns, with the others held still, is that knob’s slope (its <b>partial derivative</b>). All the slopes together are the <b>gradient</b>.</p><p>The exact formulas come from calculus: raising w by a tiny amount changes each guess by size × that amount, and raising b changes every guess by that amount. Neural networks usually compute these slopes in one backward pass, without nudging each weight separately.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/gradient-descent" data-play="">Next: What happens if we keep stepping? →</a>
+              <small>The slopes 3.75 for w and 0 for b carry over.</small>
+            <a class="back" href="/ml-field-guide/mean-squared-error">← How wrong is the line?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in What is this flat worth?">
+        <p class="trackname">Classic machine learning</p>
+        <h2>What is this flat worth?</h2>
+        <p class="meta">6 films · 9 min</p>
+        <ol><li><a href="/ml-field-guide/features-and-labels" class="done">
+          <span class="n">1</span><span><b>What did similar flats sell for?</b>
+          <small>Features and labels (training data) · 1 min</small></span></a></li><li><a href="/ml-field-guide/linear-regression" class="done">
+          <span class="n">2</span><span><b>Can a straight line guess a price?</b>
+          <small>Linear model (weight and bias) · 1 min</small></span></a></li><li><a href="/ml-field-guide/mean-squared-error" class="done">
+          <span class="n">3</span><span><b>How wrong is the line?</b>
+          <small>Mean squared error · 1 min</small></span></a></li><li><a href="/ml-field-guide/partial-derivatives" aria-current="step" class="">
+          <span class="n">4</span><span><b>Which way should each knob turn?</b>
+          <small>Gradient (slopes) · 2 min</small></span></a></li><li><a href="/ml-field-guide/gradient-descent" class="">
+          <span class="n">5</span><span><b>What happens if we keep stepping?</b>
+          <small>Gradient descent (training loop) · 2 min</small></span></a></li><li><a href="/ml-field-guide/overfitting" class="">
+          <span class="n">6</span><span><b>Does it work on a flat it has never seen?</b>
+          <small>Overfitting (train/test split) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

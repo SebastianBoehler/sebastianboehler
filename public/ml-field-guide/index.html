@@ -1,22 +1,220 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ML Field Guide</title>
-<meta name="description" content="Explore machine learning through short narrated films. Follow a worked example, pause to make a prediction and change the numbers to see what happens.">
+<title>ML Field Guide | Interactive Machine Learning Lessons</title>
+<meta name="description" content="Explore machine learning through short, narrated lessons on language models, neural networks, diffusion and classic algorithms. Pause and try the examples.">
 <link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ML Field Guide | Interactive Machine Learning Lessons">
+<meta property="og:description" content="Explore machine learning through short, narrated lessons on language models, neural networks, diffusion and classic algorithms. Pause and try the examples.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"ML Field Guide","description":"Explore machine learning through short, narrated lessons on language models, neural networks, diffusion and classic algorithms. Pause and try the examples.","url":"https://www.sebastian-boehler.com/ml-field-guide","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"}}</script>
 <style>
-body:not([data-view=lesson]) header nav a[href="#/"],
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
 body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
 </style>
 </head>
-<body>
+<body data-view="home">
 <header class="top">
-  <a href="#/" class="brand"><strong>ML</strong> Field Guide</a>
-  <nav><a href="/#projects">Sebastian Böhler</a><a href="#/">All chains</a></nav>
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
 </header>
-<main id="page"></main>
+<main id="page"><div class="home">
+      <section class="hero">
+        <div>
+          <h1>Machine learning, one small step at a time.</h1>
+          <p>Follow a worked example through short narrated films. Pause to make a prediction or tap an underlined number to see where it came from.</p>
+          <a class="start" href="/ml-field-guide/tokenization" data-play=""><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg> Start with “What comes after “b”?”</a>
+        </div>
+        <a class="poster" href="/ml-field-guide/tokenization" aria-label="Play the first film" data-play="">
+          <span class="frame"><svg viewBox="0 0 960 540" aria-hidden="true"><g class="back"></g><g class="front"><g data-id="L0" transform="translate(290 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="38" cy="-54" r="7" class="notch"></circle><circle cx="38" cy="54" r="7" class="notch"></circle><path d="M38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">b</text></g><g data-id="L1" transform="translate(366 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="-38" cy="-54" r="7" class="notch"></circle><circle cx="-38" cy="54" r="7" class="notch"></circle><path d="M-38 -44V44" class="dash"></path><circle cx="38" cy="-54" r="7" class="notch"></circle><circle cx="38" cy="54" r="7" class="notch"></circle><path d="M38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">a</text></g><g data-id="L2" transform="translate(442 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="-38" cy="-54" r="7" class="notch"></circle><circle cx="-38" cy="54" r="7" class="notch"></circle><path d="M-38 -44V44" class="dash"></path><circle cx="38" cy="-54" r="7" class="notch"></circle><circle cx="38" cy="54" r="7" class="notch"></circle><path d="M38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">n</text></g><g data-id="L3" transform="translate(518 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="-38" cy="-54" r="7" class="notch"></circle><circle cx="-38" cy="54" r="7" class="notch"></circle><path d="M-38 -44V44" class="dash"></path><circle cx="38" cy="-54" r="7" class="notch"></circle><circle cx="38" cy="54" r="7" class="notch"></circle><path d="M38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">a</text></g><g data-id="L4" transform="translate(594 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="-38" cy="-54" r="7" class="notch"></circle><circle cx="-38" cy="54" r="7" class="notch"></circle><path d="M-38 -44V44" class="dash"></path><circle cx="38" cy="-54" r="7" class="notch"></circle><circle cx="38" cy="54" r="7" class="notch"></circle><path d="M38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">n</text></g><g data-id="L5" transform="translate(670 200) rotate(0) scale(1)" style="opacity: 1;"><rect x="-38" y="-54" width="76" height="108" style="fill: rgb(170, 203, 255);"></rect><g class="perf" style="opacity: 0;"><circle cx="-38" cy="-54" r="7" class="notch"></circle><circle cx="-38" cy="54" r="7" class="notch"></circle><path d="M-38 -44V44" class="dash"></path></g><text class="label" text-anchor="middle" dominant-baseline="central" font-size="80" font-weight="760" style="fill: rgb(19, 43, 81); opacity: 1;">a</text></g><g data-id="A0" transform="translate(236 276) rotate(0) scale(1)" style="opacity: 1;"><path class="shaft" fill="none" d="M0 0Q0 0 0 0" style="stroke: rgb(23, 75, 178); stroke-width: 2.5;"></path><path class="head" d="M0 0L-13 -7L-13 7Z" transform="translate(0 0) rotate(0)" style="fill: rgb(23, 75, 178); opacity: 0;"></path></g><g data-id="A1" transform="translate(336 276) rotate(0) scale(1)" style="opacity: 1;"><path class="shaft" fill="none" d="M0 0Q0 0 0 0" style="stroke: rgb(23, 75, 178); stroke-width: 2.5;"></path><path class="head" d="M0 0L-13 -7L-13 7Z" transform="translate(0 0) rotate(0)" style="fill: rgb(23, 75, 178); opacity: 0;"></path></g><g data-id="A2" transform="translate(436 276) rotate(0) scale(1)" style="opacity: 1;"><path class="shaft" fill="none" d="M0 0Q0 0 0 0" style="stroke: rgb(23, 75, 178); stroke-width: 2.5;"></path><path class="head" d="M0 0L-13 -7L-13 7Z" transform="translate(0 0) rotate(0)" style="fill: rgb(23, 75, 178); opacity: 0;"></path></g><g data-id="A3" transform="translate(536 276) rotate(0) scale(1)" style="opacity: 1;"><path class="shaft" fill="none" d="M0 0Q0 0 0 0" style="stroke: rgb(23, 75, 178); stroke-width: 2.5;"></path><path class="head" d="M0 0L-13 -7L-13 7Z" transform="translate(0 0) rotate(0)" style="fill: rgb(23, 75, 178); opacity: 0;"></path></g><g data-id="A4" transform="translate(636 276) rotate(0) scale(1)" style="opacity: 1;"><path class="shaft" fill="none" d="M0 0Q0 0 0 0" style="stroke: rgb(23, 75, 178); stroke-width: 2.5;"></path><path class="head" d="M0 0L-13 -7L-13 7Z" transform="translate(0 0) rotate(0)" style="fill: rgb(23, 75, 178); opacity: 0;"></path></g><g data-id="n" style="display: none;"></g></g></svg></span><span class="playmark"><i><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"></path></svg></i>Where do we cut “banana”?</span>
+        </a>
+      </section>
+      <section class="track" id="llm"><h2 class="section">Language models<span>From one word to an assistant</span></h2>
+        <article class="chain">
+            <div><h3><a href="/ml-field-guide/tokenization">What comes after “b”?</a></h3>
+              <p class="meta"><b>10 films</b> · 14 min</p><p class="meta">Cut a word into tokens, turn them into numbers, guess the next one, and learn from the mistake.</p></div>
+            <div class="strip"><a href="/ml-field-guide/tokenization" class="">
+              <span class="thumb" data-thumb="split"></span>Where do we cut “banana”?
+              <small>1 · Tokenization</small></a><a href="/ml-field-guide/byte-pair-encoding" class="">
+              <span class="thumb" data-thumb="merge"></span>Which letters belong together?
+              <small>2 · Byte-pair encoding</small></a><a href="/ml-field-guide/one-hot-encoding" class="">
+              <span class="thumb" data-thumb="address"></span>How does a model point at “b”?
+              <small>3 · One-hot encoding</small></a><a href="/ml-field-guide/bigram-table" class="">
+              <span class="thumb" data-thumb="count"></span>What usually comes after “b”?
+              <small>4 · Counting pairs (a bigram table)</small></a><a href="/ml-field-guide/model-weights" class="">
+              <span class="thumb" data-thumb="scores"></span>What does a learning model start with?
+              <small>5 · Weights (parameters)</small></a><a href="/ml-field-guide/softmax" class="">
+              <span class="thumb" data-thumb="softmax"></span>How do scores become chances?
+              <small>6 · Softmax</small></a><a href="/ml-field-guide/cross-entropy-loss" class="">
+              <span class="thumb" data-thumb="loss"></span>How wrong was the guess?
+              <small>7 · Log loss (cross-entropy)</small></a><a href="/ml-field-guide/gradient" class="">
+              <span class="thumb" data-thumb="slope"></span>Which way should we turn the knob?
+              <small>8 · Gradient (slope)</small></a><a href="/ml-field-guide/learning-rate" class="">
+              <span class="thumb" data-thumb="step"></span>How far should we turn it?
+              <small>9 · Gradient descent (learning rate)</small></a><a href="/ml-field-guide/training-loop" class="">
+              <span class="thumb" data-thumb="train"></span>What happens if we keep going?
+              <small>10 · Training loop</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/word-embeddings">What does “it” mean?</a></h3>
+              <p class="meta"><b>6 films</b> · 7 min</p><p class="meta">Put words on a map and watch “it” move towards the cat as it borrows information from the sentence.</p></div>
+            <div class="strip"><a href="/ml-field-guide/word-embeddings" class="">
+              <span class="thumb" data-thumb="att-map"></span>Can numbers show what a word is like?
+              <small>1 · Embeddings</small></a><a href="/ml-field-guide/dot-product" class="">
+              <span class="thumb" data-thumb="att-dot"></span>How can we score a match?
+              <small>2 · Dot product</small></a><a href="/ml-field-guide/context-in-attention" class="">
+              <span class="thumb" data-thumb="att-it"></span>Who does “it” stand for?
+              <small>3 · Context</small></a><a href="/ml-field-guide/self-attention" class="">
+              <span class="thumb" data-thumb="att-mix"></span>How much should each word contribute?
+              <small>4 · Self-attention</small></a><a href="/ml-field-guide/queries-keys-and-values" class="">
+              <span class="thumb" data-thumb="att-qkv"></span>Does one pair have to do every job?
+              <small>5 · Queries, keys and values</small></a><a href="/ml-field-guide/transformer-block" class="">
+              <span class="thumb" data-thumb="att-block"></span>What comes after “it”?
+              <small>6 · Transformer block</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/pretraining">How does a next-word guesser become an assistant?</a></h3>
+              <p class="meta"><b>6 films</b> · 8 min</p><p class="meta">Follow one fact about Paris from a missing word to a helpful answer, then use the same model for other jobs.</p></div>
+            <div class="strip"><a href="/ml-field-guide/pretraining" class="">
+              <span class="thumb" data-thumb="fm-scale"></span>How does a model learn a capital city?
+              <small>1 · Pretraining</small></a><a href="/ml-field-guide/sampling-and-temperature" class="">
+              <span class="thumb" data-thumb="fm-generate"></span>How does one guess turn into a sentence?
+              <small>2 · Sampling and temperature</small></a><a href="/ml-field-guide/text-completion" class="">
+              <span class="thumb" data-thumb="fm-continue"></span>Why might a question get another question?
+              <small>3 · Text completion</small></a><a href="/ml-field-guide/supervised-fine-tuning" class="">
+              <span class="thumb" data-thumb="fm-tune"></span>How can we teach it to answer?
+              <small>4 · Supervised fine-tuning</small></a><a href="/ml-field-guide/preference-tuning" class="">
+              <span class="thumb" data-thumb="fm-prefer"></span>What if a person picks the better reply?
+              <small>5 · Preference tuning</small></a><a href="/ml-field-guide/foundation-models" class="">
+              <span class="thumb" data-thumb="fm-reuse"></span>Can the same model do other jobs?
+              <small>6 · Foundation models</small></a></div>
+          </article></section><section class="track" id="nn"><h2 class="section">Neural networks<span>Neurons, layers, filters, memory</span></h2>
+        <article class="chain">
+            <div><h3><a href="/ml-field-guide/artificial-neuron">Why does a network need layers?</a></h3>
+              <p class="meta"><b>6 films</b> · 9 min</p><p class="meta">Combine straight cuts to solve XOR. Then work backwards to see how one weight affects the penalty.</p></div>
+            <div class="strip"><a href="/ml-field-guide/artificial-neuron" class="">
+              <span class="thumb" data-thumb="hid-neuron"></span>How can a few numbers decide AND?
+              <small>1 · Artificial neuron</small></a><a href="/ml-field-guide/decision-boundary" class="">
+              <span class="thumb" data-thumb="hid-cut"></span>What does one neuron draw?
+              <small>2 · Decision boundary</small></a><a href="/ml-field-guide/xor" class="">
+              <span class="thumb" data-thumb="hid-xor"></span>Can one neuron do “either, but not both”?
+              <small>3 · XOR (not linearly separable)</small></a><a href="/ml-field-guide/hidden-layers" class="">
+              <span class="thumb" data-thumb="hid-layer"></span>What if neurons feed other neurons?
+              <small>4 · Hidden layer (multi-layer perceptron)</small></a><a href="/ml-field-guide/activation-functions" class="">
+              <span class="thumb" data-thumb="hid-bend"></span>Why do hidden layers need a bend?
+              <small>5 · Activation function</small></a><a href="/ml-field-guide/backpropagation" class="">
+              <span class="thumb" data-thumb="hid-backprop"></span>How does a weight in the middle learn?
+              <small>6 · Backpropagation</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/pixels">Is it a 1 or a 7?</a></h3>
+              <p class="meta"><b>6 films</b> · 8 min</p><p class="meta">Turn ink into numbers, learn two templates and see why moving a single stroke changes the guess.</p></div>
+            <div class="strip"><a href="/ml-field-guide/pixels" class="">
+              <span class="thumb" data-thumb="dig-pixels"></span>What does a picture look like to a computer?
+              <small>1 · Pixels</small></a><a href="/ml-field-guide/template-matching" class="">
+              <span class="thumb" data-thumb="dig-template"></span>How much does this look like a 7?
+              <small>2 · Template matching and the dot product</small></a><a href="/ml-field-guide/linear-classifier" class="">
+              <span class="thumb" data-thumb="dig-learn"></span>Can the computer draw its own templates?
+              <small>3 · Learning a linear classifier</small></a><a href="/ml-field-guide/position-sensitivity" class="">
+              <span class="thumb" data-thumb="dig-shift"></span>What if the ink moves one square?
+              <small>4 · Sensitivity to position</small></a><a href="/ml-field-guide/convolution-and-max-pooling" class="">
+              <span class="thumb" data-thumb="dig-scan"></span>Can we find a stroke anywhere?
+              <small>5 · Convolution and max pooling</small></a><a href="/ml-field-guide/convolutional-neural-networks" class="">
+              <span class="thumb" data-thumb="dig-network"></span>How do strokes become a guess?
+              <small>6 · Convolutional neural network (CNN)</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/context-in-sequences">How does a network remember?</a></h3>
+              <p class="meta"><b>6 films</b> · 7 min</p><p class="meta">Read “banana” one piece at a time. Carry a number along to break a tie, then watch a distant clue fade.</p></div>
+            <div class="strip"><a href="/ml-field-guide/context-in-sequences" class="">
+              <span class="thumb" data-thumb="rnn-tie"></span>What comes after the second “an”?
+              <small>1 · Context</small></a><a href="/ml-field-guide/hidden-state" class="">
+              <span class="thumb" data-thumb="rnn-state"></span>Can one number keep a clue?
+              <small>2 · Hidden state</small></a><a href="/ml-field-guide/recurrent-neural-networks" class="">
+              <span class="thumb" data-thumb="rnn-unroll"></span>Do we need a new network for each ticket?
+              <small>3 · Recurrent neural network</small></a><a href="/ml-field-guide/output-layer" class="">
+              <span class="thumb" data-thumb="rnn-guess"></span>Can the same ticket lead to two guesses?
+              <small>4 · Output layer</small></a><a href="/ml-field-guide/backpropagation-through-time" class="">
+              <span class="thumb" data-thumb="rnn-back"></span>Can the last guess teach the first step?
+              <small>5 · Backpropagation through time</small></a><a href="/ml-field-guide/vanishing-gradients" class="">
+              <span class="thumb" data-thumb="rnn-fade"></span>How far can a clue travel?
+              <small>6 · Vanishing gradient</small></a></div>
+          </article></section><section class="track" id="gen"><h2 class="section">Generative models<span>Making new pictures</span></h2>
+        <article class="chain">
+            <div><h3><a href="/ml-field-guide/dimensionality-reduction">Can a picture be squeezed into two numbers?</a></h3>
+              <p class="meta"><b>6 films</b> · 7 min</p><p class="meta">Squeeze tiny pictures into two numbers, rebuild them, walk the map of codes, and see why a VAE adds clouds.</p></div>
+            <div class="strip"><a href="/ml-field-guide/dimensionality-reduction" class="">
+              <span class="thumb" data-thumb="ae-pixels"></span>How many numbers does a picture need?
+              <small>1 · Dimensionality reduction</small></a><a href="/ml-field-guide/encoder" class="">
+              <span class="thumb" data-thumb="ae-encode"></span>How do 25 numbers become 2?
+              <small>2 · Encoder and code</small></a><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="">
+              <span class="thumb" data-thumb="ae-decode"></span>Can two numbers rebuild the picture?
+              <small>3 · Decoder, reconstruction loss and the autoencoder</small></a><a href="/ml-field-guide/latent-space" class="">
+              <span class="thumb" data-thumb="ae-map"></span>Where does each picture land?
+              <small>4 · Latent space (the code map)</small></a><a href="/ml-field-guide/latent-space-interpolation" class="">
+              <span class="thumb" data-thumb="ae-walk"></span>What lies between two points on the map?
+              <small>5 · Interpolation in latent space</small></a><a href="/ml-field-guide/variational-autoencoders" class="">
+              <span class="thumb" data-thumb="ae-vae"></span>Can a random point become a new picture?
+              <small>6 · Variational autoencoder (VAE)</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/forward-diffusion">How does noise become a picture?</a></h3>
+              <p class="meta"><b>6 films</b> · 8 min</p><p class="meta">Dissolve a cross into noise, build a ring from scratch and see how a word steers each step.</p></div>
+            <div class="strip"><a href="/ml-field-guide/forward-diffusion" class="">
+              <span class="thumb" data-thumb="dif-mix"></span>How do we hide a picture?
+              <small>1 · Forward diffusion</small></a><a href="/ml-field-guide/noise-prediction" class="">
+              <span class="thumb" data-thumb="dif-guess"></span>What can we teach it to guess?
+              <small>2 · Noise prediction</small></a><a href="/ml-field-guide/ddim-sampling" class="">
+              <span class="thumb" data-thumb="dif-sample"></span>Can we start with just noise?
+              <small>3 · Deterministic DDIM sampling</small></a><a href="/ml-field-guide/conditional-mean" class="">
+              <span class="thumb" data-thumb="dif-jump"></span>Why not do it all at once?
+              <small>4 · Conditional mean</small></a><a href="/ml-field-guide/optimal-denoiser" class="">
+              <span class="thumb" data-thumb="dif-map"></span>Which way should a noisy dot move?
+              <small>5 · Optimal denoiser</small></a><a href="/ml-field-guide/text-conditioning" class="">
+              <span class="thumb" data-thumb="dif-prompt"></span>What changes if we ask for a ring?
+              <small>6 · Text conditioning</small></a></div>
+          </article></section><section class="track" id="classic"><h2 class="section">Classic machine learning<span>No neural network needed</span></h2>
+        <article class="chain">
+            <div><h3><a href="/ml-field-guide/features-and-labels">What is this flat worth?</a></h3>
+              <p class="meta"><b>6 films</b> · 9 min</p><p class="meta">Fit a straight line to four sales: measure its error, find the slopes, step, and test it on a flat it has never seen.</p></div>
+            <div class="strip"><a href="/ml-field-guide/features-and-labels" class="">
+              <span class="thumb" data-thumb="flat-data"></span>What did similar flats sell for?
+              <small>1 · Features and labels (training data)</small></a><a href="/ml-field-guide/linear-regression" class="">
+              <span class="thumb" data-thumb="flat-line"></span>Can a straight line guess a price?
+              <small>2 · Linear model (weight and bias)</small></a><a href="/ml-field-guide/mean-squared-error" class="">
+              <span class="thumb" data-thumb="flat-error"></span>How wrong is the line?
+              <small>3 · Mean squared error</small></a><a href="/ml-field-guide/partial-derivatives" class="">
+              <span class="thumb" data-thumb="flat-slope"></span>Which way should each knob turn?
+              <small>4 · Gradient (slopes)</small></a><a href="/ml-field-guide/gradient-descent" class="">
+              <span class="thumb" data-thumb="flat-fit"></span>What happens if we keep stepping?
+              <small>5 · Gradient descent (training loop)</small></a><a href="/ml-field-guide/overfitting" class="">
+              <span class="thumb" data-thumb="flat-test"></span>Does it work on a flat it has never seen?
+              <small>6 · Overfitting (train/test split)</small></a></div>
+          </article><article class="chain">
+            <div><h3><a href="/ml-field-guide/labelled-data">Is this message spam?</a></h3>
+              <p class="meta"><b>6 films</b> · 7 min</p><p class="meta">Count the words in marked messages, turn counts into chances, and weigh up a new message.</p></div>
+            <div class="strip"><a href="/ml-field-guide/labelled-data" class="">
+              <span class="thumb" data-thumb="spam-words"></span>What do the messages say?
+              <small>1 · Labelled examples and word tokens</small></a><a href="/ml-field-guide/bag-of-words" class="">
+              <span class="thumb" data-thumb="spam-count"></span>Which words show up in spam?
+              <small>2 · Word counts per label (bag of words)</small></a><a href="/ml-field-guide/laplace-smoothing" class="">
+              <span class="thumb" data-thumb="spam-chance"></span>How likely is each word in spam?
+              <small>3 · Word chances and add-one smoothing</small></a><a href="/ml-field-guide/prior-probability" class="">
+              <span class="thumb" data-thumb="spam-prior"></span>How often is a message spam at all?
+              <small>4 · Prior</small></a><a href="/ml-field-guide/naive-bayes" class="">
+              <span class="thumb" data-thumb="spam-score"></span>Is “Big cash now!” spam?
+              <small>5 · Naive Bayes</small></a><a href="/ml-field-guide/decision-threshold" class="">
+              <span class="thumb" data-thumb="spam-decide"></span>When should we hide a message?
+              <small>6 · Decision threshold</small></a></div>
+          </article></section>
+      <section class="concepts"><h2 class="section">Every concept<span>A–Z, each one opens its film</span></h2><ul>
+        <li><a href="/ml-field-guide/activation-functions"><b>Activation function</b><span>1 min</span></a></li><li><a href="/ml-field-guide/artificial-neuron"><b>Artificial neuron</b><span>2 min</span></a></li><li><a href="/ml-field-guide/backpropagation"><b>Backpropagation</b><span>2 min</span></a></li><li><a href="/ml-field-guide/backpropagation-through-time"><b>Backpropagation through time</b><span>2 min</span></a></li><li><a href="/ml-field-guide/byte-pair-encoding"><b>Byte-pair encoding</b><span>1 min</span></a></li><li><a href="/ml-field-guide/conditional-mean"><b>Conditional mean</b><span>56 s</span></a></li><li><a href="/ml-field-guide/context-in-attention"><b>Context <em>in Attention</em></b><span>53 s</span></a></li><li><a href="/ml-field-guide/context-in-sequences"><b>Context <em>in Memory</em></b><span>52 s</span></a></li><li><a href="/ml-field-guide/convolution-and-max-pooling"><b>Convolution and max pooling</b><span>1 min</span></a></li><li><a href="/ml-field-guide/convolutional-neural-networks"><b>Convolutional neural network (CNN)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/bigram-table"><b>Counting pairs (a bigram table)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/decision-boundary"><b>Decision boundary</b><span>1 min</span></a></li><li><a href="/ml-field-guide/decision-threshold"><b>Decision threshold</b><span>1 min</span></a></li><li><a href="/ml-field-guide/autoencoder-reconstruction-loss"><b>Decoder, reconstruction loss and the autoencoder</b><span>2 min</span></a></li><li><a href="/ml-field-guide/ddim-sampling"><b>Deterministic DDIM sampling</b><span>1 min</span></a></li><li><a href="/ml-field-guide/dimensionality-reduction"><b>Dimensionality reduction</b><span>1 min</span></a></li><li><a href="/ml-field-guide/dot-product"><b>Dot product</b><span>57 s</span></a></li><li><a href="/ml-field-guide/word-embeddings"><b>Embeddings</b><span>1 min</span></a></li><li><a href="/ml-field-guide/encoder"><b>Encoder and code</b><span>54 s</span></a></li><li><a href="/ml-field-guide/features-and-labels"><b>Features and labels (training data)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/forward-diffusion"><b>Forward diffusion</b><span>1 min</span></a></li><li><a href="/ml-field-guide/foundation-models"><b>Foundation models</b><span>1 min</span></a></li><li><a href="/ml-field-guide/gradient"><b>Gradient (slope)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/partial-derivatives"><b>Gradient (slopes)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/learning-rate"><b>Gradient descent (learning rate)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/gradient-descent"><b>Gradient descent (training loop)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/hidden-layers"><b>Hidden layer (multi-layer perceptron)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/hidden-state"><b>Hidden state</b><span>1 min</span></a></li><li><a href="/ml-field-guide/latent-space-interpolation"><b>Interpolation in latent space</b><span>1 min</span></a></li><li><a href="/ml-field-guide/labelled-data"><b>Labelled examples and word tokens</b><span>55 s</span></a></li><li><a href="/ml-field-guide/latent-space"><b>Latent space (the code map)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/linear-classifier"><b>Learning a linear classifier</b><span>2 min</span></a></li><li><a href="/ml-field-guide/linear-regression"><b>Linear model (weight and bias)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/cross-entropy-loss"><b>Log loss (cross-entropy)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/mean-squared-error"><b>Mean squared error</b><span>1 min</span></a></li><li><a href="/ml-field-guide/naive-bayes"><b>Naive Bayes</b><span>2 min</span></a></li><li><a href="/ml-field-guide/noise-prediction"><b>Noise prediction</b><span>1 min</span></a></li><li><a href="/ml-field-guide/one-hot-encoding"><b>One-hot encoding</b><span>2 min</span></a></li><li><a href="/ml-field-guide/optimal-denoiser"><b>Optimal denoiser</b><span>2 min</span></a></li><li><a href="/ml-field-guide/output-layer"><b>Output layer</b><span>1 min</span></a></li><li><a href="/ml-field-guide/overfitting"><b>Overfitting (train/test split)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/pixels"><b>Pixels</b><span>59 s</span></a></li><li><a href="/ml-field-guide/preference-tuning"><b>Preference tuning</b><span>1 min</span></a></li><li><a href="/ml-field-guide/pretraining"><b>Pretraining</b><span>1 min</span></a></li><li><a href="/ml-field-guide/prior-probability"><b>Prior</b><span>49 s</span></a></li><li><a href="/ml-field-guide/queries-keys-and-values"><b>Queries, keys and values</b><span>1 min</span></a></li><li><a href="/ml-field-guide/recurrent-neural-networks"><b>Recurrent neural network</b><span>55 s</span></a></li><li><a href="/ml-field-guide/sampling-and-temperature"><b>Sampling and temperature</b><span>2 min</span></a></li><li><a href="/ml-field-guide/self-attention"><b>Self-attention</b><span>1 min</span></a></li><li><a href="/ml-field-guide/position-sensitivity"><b>Sensitivity to position</b><span>1 min</span></a></li><li><a href="/ml-field-guide/softmax"><b>Softmax</b><span>2 min</span></a></li><li><a href="/ml-field-guide/supervised-fine-tuning"><b>Supervised fine-tuning</b><span>1 min</span></a></li><li><a href="/ml-field-guide/template-matching"><b>Template matching and the dot product</b><span>1 min</span></a></li><li><a href="/ml-field-guide/text-completion"><b>Text completion</b><span>1 min</span></a></li><li><a href="/ml-field-guide/text-conditioning"><b>Text conditioning</b><span>1 min</span></a></li><li><a href="/ml-field-guide/tokenization"><b>Tokenization</b><span>1 min</span></a></li><li><a href="/ml-field-guide/training-loop"><b>Training loop</b><span>2 min</span></a></li><li><a href="/ml-field-guide/transformer-block"><b>Transformer block</b><span>2 min</span></a></li><li><a href="/ml-field-guide/vanishing-gradients"><b>Vanishing gradient</b><span>1 min</span></a></li><li><a href="/ml-field-guide/variational-autoencoders"><b>Variational autoencoder (VAE)</b><span>2 min</span></a></li><li><a href="/ml-field-guide/model-weights"><b>Weights (parameters)</b><span>50 s</span></a></li><li><a href="/ml-field-guide/laplace-smoothing"><b>Word chances and add-one smoothing</b><span>1 min</span></a></li><li><a href="/ml-field-guide/bag-of-words"><b>Word counts per label (bag of words)</b><span>1 min</span></a></li><li><a href="/ml-field-guide/xor"><b>XOR (not linearly separable)</b><span>1 min</span></a></li>
+      </ul></section>
+    </div></main>
 <script src="/ml-field-guide/js/engine.js"></script>
 <script src="/ml-field-guide/js/app.js"></script>
 <script src="/ml-field-guide/js/kit.js"></script>
@@ -41,6 +239,9 @@ body[data-view=lesson] header nav a[href="/#projects"]{display:none}
 <script src="/ml-field-guide/js/narration/diffusion.js"></script>
 <script src="/ml-field-guide/js/narration/flat.js"></script>
 <script src="/ml-field-guide/js/narration/spam.js"></script>
-<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start()</script>
-</body>
-</html>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

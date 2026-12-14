@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autoencoders and reconstruction loss | ML Field Guide</title>
+<meta name="description" content="Rebuild a 25-pixel picture from two numbers. Compare each output pixel with the original and calculate the reconstruction loss.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/autoencoder-reconstruction-loss">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autoencoders and reconstruction loss | ML Field Guide">
+<meta property="og:description" content="Rebuild a 25-pixel picture from two numbers. Compare each output pixel with the original and calculate the reconstruction loss.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/autoencoder-reconstruction-loss">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Decoder, reconstruction loss and the autoencoder · Can two numbers rebuild the picture?","description":"Rebuild a 25-pixel picture from two numbers. Compare each output pixel with the original and calculate the reconstruction loss.","url":"https://www.sebastian-boehler.com/ml-field-guide/autoencoder-reconstruction-loss","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Decoder, reconstruction loss and the autoencoder","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Can a picture be squeezed into two numbers?">
+          <span class="chainname">Autoencoders</span>
+          <a href="/ml-field-guide/dimensionality-reduction" class="done">
+            <span>1</span><b>25 → 2</b></a><a href="/ml-field-guide/encoder" class="done">
+            <span>2</span><b>a 2-number code</b></a><a href="/ml-field-guide/autoencoder-reconstruction-loss" aria-current="step" class="">
+            <span>3</span><b>a trained autoencoder</b></a><a href="/ml-field-guide/latent-space" class="">
+            <span>4</span><b>a map of codes</b></a><a href="/ml-field-guide/latent-space-interpolation" class="">
+            <span>5</span><b>in-between pictures</b></a><a href="/ml-field-guide/variational-autoencoders" class="">
+            <span>6</span><b>new pictures</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Can two numbers rebuild the picture?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/encoder" aria-label="Previous film: How do 25 numbers become 2?" title="How do 25 numbers become 2?">←</a>
+            <a class="go" href="/ml-field-guide/latent-space" title="Where does each picture land?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Decoder, reconstruction loss and the autoencoder</h2><p>The half that rebuilds is the <b>decoder</b>. The penalty, the average squared difference between input and output, is the <b>reconstruction loss</b> (mean squared error). An encoder and decoder trained together to copy their input through a small code form an <b>autoencoder</b>.</p><p>We train both halves with plain gradient descent on all five pictures at once: step size 1, 200 passes, starting from the random weights you saw. Many image autoencoders train on large collections, a small batch at a time. With squared error and learned starting amounts (offsets), our decoder nearly fits the flat slice of the data that principal component analysis (PCA) finds.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/latent-space" data-play="">Next: Where does each picture land? →</a>
+              <small>The trained encoder and its codes carry over.</small>
+            <a class="back" href="/ml-field-guide/encoder">← How do 25 numbers become 2?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Can a picture be squeezed into two numbers?">
+        <p class="trackname">Generative models</p>
+        <h2>Can a picture be squeezed into two numbers?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/dimensionality-reduction" class="done">
+          <span class="n">1</span><span><b>How many numbers does a picture need?</b>
+          <small>Dimensionality reduction · 1 min</small></span></a></li><li><a href="/ml-field-guide/encoder" class="done">
+          <span class="n">2</span><span><b>How do 25 numbers become 2?</b>
+          <small>Encoder and code · 54 s</small></span></a></li><li><a href="/ml-field-guide/autoencoder-reconstruction-loss" aria-current="step" class="">
+          <span class="n">3</span><span><b>Can two numbers rebuild the picture?</b>
+          <small>Decoder, reconstruction loss and the autoencoder · 2 min</small></span></a></li><li><a href="/ml-field-guide/latent-space" class="">
+          <span class="n">4</span><span><b>Where does each picture land?</b>
+          <small>Latent space (the code map) · 1 min</small></span></a></li><li><a href="/ml-field-guide/latent-space-interpolation" class="">
+          <span class="n">5</span><span><b>What lies between two points on the map?</b>
+          <small>Interpolation in latent space · 1 min</small></span></a></li><li><a href="/ml-field-guide/variational-autoencoders" class="">
+          <span class="n">6</span><span><b>Can a random point become a new picture?</b>
+          <small>Variational autoencoder (VAE) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

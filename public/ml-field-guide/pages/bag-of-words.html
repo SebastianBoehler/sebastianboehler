@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bag of words for spam classification | ML Field Guide</title>
+<meta name="description" content="Count how often each word appears in spam and ordinary messages. See what information a bag-of-words model loses when it ignores order.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/bag-of-words">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bag of words for spam classification | ML Field Guide">
+<meta property="og:description" content="Count how often each word appears in spam and ordinary messages. See what information a bag-of-words model loses when it ignores order.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/bag-of-words">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Word counts per label (bag of words) · Which words show up in spam?","description":"Count how often each word appears in spam and ordinary messages. See what information a bag-of-words model loses when it ignores order.","url":"https://www.sebastian-boehler.com/ml-field-guide/bag-of-words","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Word counts per label (bag of words)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Is this message spam?">
+          <span class="chainname">Spam filter</span>
+          <a href="/ml-field-guide/labelled-data" class="done">
+            <span>1</span><b>5 messages</b></a><a href="/ml-field-guide/bag-of-words" aria-current="step" class="">
+            <span>2</span><b>word tallies</b></a><a href="/ml-field-guide/laplace-smoothing" class="">
+            <span>3</span><b>word chances</b></a><a href="/ml-field-guide/prior-probability" class="">
+            <span>4</span><b>40% spam</b></a><a href="/ml-field-guide/naive-bayes" class="">
+            <span>5</span><b>83.1% spam</b></a><a href="/ml-field-guide/decision-threshold" class="">
+            <span>6</span><b>line at 80%</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Which words show up in spam?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/labelled-data" aria-label="Previous film: What do the messages say?" title="What do the messages say?">←</a>
+            <a class="go" href="/ml-field-guide/laplace-smoothing" title="How likely is each word in spam?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Word counts per label (bag of words)</h2><p>Counting words while ignoring their order is called a <b>bag of words</b>: shake the message up, and the counts stay the same.</p><p>It’s the same kind of table as the counting table in the language model. There, rows were “the piece now” and columns “the piece next”. Here, rows are words and columns are labels.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/laplace-smoothing" data-play="">Next: How likely is each word in spam? →</a>
+              <small>The table of word counts carries over.</small>
+            <a class="back" href="/ml-field-guide/labelled-data">← What do the messages say?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Is this message spam?">
+        <p class="trackname">Classic machine learning</p>
+        <h2>Is this message spam?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/labelled-data" class="done">
+          <span class="n">1</span><span><b>What do the messages say?</b>
+          <small>Labelled examples and word tokens · 55 s</small></span></a></li><li><a href="/ml-field-guide/bag-of-words" aria-current="step" class="">
+          <span class="n">2</span><span><b>Which words show up in spam?</b>
+          <small>Word counts per label (bag of words) · 1 min</small></span></a></li><li><a href="/ml-field-guide/laplace-smoothing" class="">
+          <span class="n">3</span><span><b>How likely is each word in spam?</b>
+          <small>Word chances and add-one smoothing · 1 min</small></span></a></li><li><a href="/ml-field-guide/prior-probability" class="">
+          <span class="n">4</span><span><b>How often is a message spam at all?</b>
+          <small>Prior · 49 s</small></span></a></li><li><a href="/ml-field-guide/naive-bayes" class="">
+          <span class="n">5</span><span><b>Is “Big cash now!” spam?</b>
+          <small>Naive Bayes · 2 min</small></span></a></li><li><a href="/ml-field-guide/decision-threshold" class="">
+          <span class="n">6</span><span><b>When should we hide a message?</b>
+          <small>Decision threshold · 1 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

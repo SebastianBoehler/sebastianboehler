@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Language model pretraining | ML Field Guide</title>
+<meta name="description" content="How can a language model learn the capital of a country? Follow the next-token predictions that connect a place name with its context.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/pretraining">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Language model pretraining | ML Field Guide">
+<meta property="og:description" content="How can a language model learn the capital of a country? Follow the next-token predictions that connect a place name with its context.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/pretraining">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Pretraining · How does a model learn a capital city?","description":"How can a language model learn the capital of a country? Follow the next-token predictions that connect a place name with its context.","url":"https://www.sebastian-boehler.com/ml-field-guide/pretraining","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Pretraining","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="How does a next-word guesser become an assistant?">
+          <span class="chainname">From text to chat</span>
+          <a href="/ml-field-guide/pretraining" aria-current="step" class="">
+            <span>1</span><b>Paris</b></a><a href="/ml-field-guide/sampling-and-temperature" class="">
+            <span>2</span><b>Paris.</b></a><a href="/ml-field-guide/text-completion" class="">
+            <span>3</span><b>What…</b></a><a href="/ml-field-guide/supervised-fine-tuning" class="">
+            <span>4</span><b>an answer</b></a><a href="/ml-field-guide/preference-tuning" class="">
+            <span>5</span><b>a preference</b></a><a href="/ml-field-guide/foundation-models" class="">
+            <span>6</span><b>one base</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">How does a model learn a capital city?</h1>
+          <div class="hop">
+
+            <a class="go" href="/ml-field-guide/sampling-and-temperature" title="How does one guess turn into a sentence?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Pretraining</h2><p>Learning from the next pieces in a large collection of text is <b>pretraining</b>. A large language model can learn facts and patterns of language together. It can also learn mistakes.</p><p>We treat whole words as tokens and adjust just the Paris score. Real networks change shared weights and can split words. We invent starting scores and calculate the bars over only the three pieces shown. We round for display. A full update would also lower Lyon and What, since their slopes are their chances.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/sampling-and-temperature" data-play="">Next: How does one guess turn into a sentence? →</a>
+              <small>Take the three scores and use them to write the next piece.</small>
+
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in How does a next-word guesser become an assistant?">
+        <p class="trackname">Language models</p>
+        <h2>How does a next-word guesser become an assistant?</h2>
+        <p class="meta">6 films · 8 min</p>
+        <ol><li><a href="/ml-field-guide/pretraining" aria-current="step" class="">
+          <span class="n">1</span><span><b>How does a model learn a capital city?</b>
+          <small>Pretraining · 1 min</small></span></a></li><li><a href="/ml-field-guide/sampling-and-temperature" class="">
+          <span class="n">2</span><span><b>How does one guess turn into a sentence?</b>
+          <small>Sampling and temperature · 2 min</small></span></a></li><li><a href="/ml-field-guide/text-completion" class="">
+          <span class="n">3</span><span><b>Why might a question get another question?</b>
+          <small>Text completion · 1 min</small></span></a></li><li><a href="/ml-field-guide/supervised-fine-tuning" class="">
+          <span class="n">4</span><span><b>How can we teach it to answer?</b>
+          <small>Supervised fine-tuning · 1 min</small></span></a></li><li><a href="/ml-field-guide/preference-tuning" class="">
+          <span class="n">5</span><span><b>What if a person picks the better reply?</b>
+          <small>Preference tuning · 1 min</small></span></a></li><li><a href="/ml-field-guide/foundation-models" class="">
+          <span class="n">6</span><span><b>Can the same model do other jobs?</b>
+          <small>Foundation models · 1 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

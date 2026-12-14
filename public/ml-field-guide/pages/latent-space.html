@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latent space in an autoencoder | ML Field Guide</title>
+<meta name="description" content="Plot each picture as a point using the encoder’s two output numbers. Explore what nearby positions mean in the learned latent space.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/latent-space">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Latent space in an autoencoder | ML Field Guide">
+<meta property="og:description" content="Plot each picture as a point using the encoder’s two output numbers. Explore what nearby positions mean in the learned latent space.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/latent-space">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Latent space (the code map) · Where does each picture land?","description":"Plot each picture as a point using the encoder’s two output numbers. Explore what nearby positions mean in the learned latent space.","url":"https://www.sebastian-boehler.com/ml-field-guide/latent-space","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Latent space (the code map)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Can a picture be squeezed into two numbers?">
+          <span class="chainname">Autoencoders</span>
+          <a href="/ml-field-guide/dimensionality-reduction" class="done">
+            <span>1</span><b>25 → 2</b></a><a href="/ml-field-guide/encoder" class="done">
+            <span>2</span><b>a 2-number code</b></a><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+            <span>3</span><b>a trained autoencoder</b></a><a href="/ml-field-guide/latent-space" aria-current="step" class="">
+            <span>4</span><b>a map of codes</b></a><a href="/ml-field-guide/latent-space-interpolation" class="">
+            <span>5</span><b>in-between pictures</b></a><a href="/ml-field-guide/variational-autoencoders" class="">
+            <span>6</span><b>new pictures</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Where does each picture land?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/autoencoder-reconstruction-loss" aria-label="Previous film: Can two numbers rebuild the picture?" title="Can two numbers rebuild the picture?">←</a>
+            <a class="go" href="/ml-field-guide/latent-space-interpolation" title="What lies between two points on the map?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Latent space (the code map)</h2><p>The space of all possible codes is called the <b>latent space</b>. “Latent” means hidden: nobody labels these numbers, the network invents them. Distances on it have no fixed scale: stretch one axis, shrink the matching decoder weights, and every rebuilt picture stays the same.</p><p>Our two numbers aren’t “left ink” and “middle ink” from the first film. At (near) zero penalty, a weighted-sum autoencoder can only find a tilted, stretched (maybe flipped) version of such a description, so the map has the same bent shape. Real codes usually have many more than two numbers, so to draw such a map people squeeze them further, for example with t-SNE or UMAP.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/latent-space-interpolation" data-play="">Next: What lies between two points on the map? →</a>
+              <small>The map and its five points carry over.</small>
+            <a class="back" href="/ml-field-guide/autoencoder-reconstruction-loss">← Can two numbers rebuild the picture?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Can a picture be squeezed into two numbers?">
+        <p class="trackname">Generative models</p>
+        <h2>Can a picture be squeezed into two numbers?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/dimensionality-reduction" class="done">
+          <span class="n">1</span><span><b>How many numbers does a picture need?</b>
+          <small>Dimensionality reduction · 1 min</small></span></a></li><li><a href="/ml-field-guide/encoder" class="done">
+          <span class="n">2</span><span><b>How do 25 numbers become 2?</b>
+          <small>Encoder and code · 54 s</small></span></a></li><li><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+          <span class="n">3</span><span><b>Can two numbers rebuild the picture?</b>
+          <small>Decoder, reconstruction loss and the autoencoder · 2 min</small></span></a></li><li><a href="/ml-field-guide/latent-space" aria-current="step" class="">
+          <span class="n">4</span><span><b>Where does each picture land?</b>
+          <small>Latent space (the code map) · 1 min</small></span></a></li><li><a href="/ml-field-guide/latent-space-interpolation" class="">
+          <span class="n">5</span><span><b>What lies between two points on the map?</b>
+          <small>Interpolation in latent space · 1 min</small></span></a></li><li><a href="/ml-field-guide/variational-autoencoders" class="">
+          <span class="n">6</span><span><b>Can a random point become a new picture?</b>
+          <small>Variational autoencoder (VAE) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

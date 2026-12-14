@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noise prediction in diffusion models | ML Field Guide</title>
+<meta name="description" content="Track the noise added to one pixel and compare it with a trial prediction. See which number the diffusion model learns to estimate.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/noise-prediction">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Noise prediction in diffusion models | ML Field Guide">
+<meta property="og:description" content="Track the noise added to one pixel and compare it with a trial prediction. See which number the diffusion model learns to estimate.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/noise-prediction">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Noise prediction · What can we teach it to guess?","description":"Track the noise added to one pixel and compare it with a trial prediction. See which number the diffusion model learns to estimate.","url":"https://www.sebastian-boehler.com/ml-field-guide/noise-prediction","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Noise prediction","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="How does noise become a picture?">
+          <span class="chainname">Diffusion</span>
+          <a href="/ml-field-guide/forward-diffusion" class="done">
+            <span>1</span><b>noisy picture</b></a><a href="/ml-field-guide/noise-prediction" aria-current="step" class="">
+            <span>2</span><b>noise guess</b></a><a href="/ml-field-guide/ddim-sampling" class="">
+            <span>3</span><b>a picture</b></a><a href="/ml-field-guide/conditional-mean" class="">
+            <span>4</span><b>average</b></a><a href="/ml-field-guide/optimal-denoiser" class="">
+            <span>5</span><b>arrows</b></a><a href="/ml-field-guide/text-conditioning" class="">
+            <span>6</span><b>a prompt</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">What can we teach it to guess?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/forward-diffusion" aria-label="Previous film: How do we hide a picture?" title="How do we hide a picture?">←</a>
+            <a class="go" href="/ml-field-guide/ddim-sampling" title="Can we start with just noise?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Noise prediction</h2><p>We show one pixel of one training example and choose a trial guess. The target is the original noise draw before scaling. We round for display only.</p><p>A neural network takes the noisy grid and step number. Training adjusts its weights to reduce the mean squared error over pixels, pictures, steps and fresh noise draws. We show the penalty without training a network here. Some models predict the clean picture or a blend (v) instead. Given the mix, each converts to the others.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/ddim-sampling" data-play="">Next: Can we start with just noise? →</a>
+              <small>A noise guess lets us take a step toward a cleaner picture.</small>
+            <a class="back" href="/ml-field-guide/forward-diffusion">← How do we hide a picture?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in How does noise become a picture?">
+        <p class="trackname">Generative models</p>
+        <h2>How does noise become a picture?</h2>
+        <p class="meta">6 films · 8 min</p>
+        <ol><li><a href="/ml-field-guide/forward-diffusion" class="done">
+          <span class="n">1</span><span><b>How do we hide a picture?</b>
+          <small>Forward diffusion · 1 min</small></span></a></li><li><a href="/ml-field-guide/noise-prediction" aria-current="step" class="">
+          <span class="n">2</span><span><b>What can we teach it to guess?</b>
+          <small>Noise prediction · 1 min</small></span></a></li><li><a href="/ml-field-guide/ddim-sampling" class="">
+          <span class="n">3</span><span><b>Can we start with just noise?</b>
+          <small>Deterministic DDIM sampling · 1 min</small></span></a></li><li><a href="/ml-field-guide/conditional-mean" class="">
+          <span class="n">4</span><span><b>Why not do it all at once?</b>
+          <small>Conditional mean · 56 s</small></span></a></li><li><a href="/ml-field-guide/optimal-denoiser" class="">
+          <span class="n">5</span><span><b>Which way should a noisy dot move?</b>
+          <small>Optimal denoiser · 2 min</small></span></a></li><li><a href="/ml-field-guide/text-conditioning" class="">
+          <span class="n">6</span><span><b>What changes if we ask for a ring?</b>
+          <small>Text conditioning · 1 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

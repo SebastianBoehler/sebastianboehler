@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How context changes word meaning | ML Field Guide</title>
+<meta name="description" content="Which word does “it” refer to? Compare a fixed word embedding with the information available from the rest of the sentence.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/context-in-attention">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How context changes word meaning | ML Field Guide">
+<meta property="og:description" content="Which word does “it” refer to? Compare a fixed word embedding with the information available from the rest of the sentence.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/context-in-attention">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Context · Who does “it” stand for?","description":"Which word does “it” refer to? Compare a fixed word embedding with the information available from the rest of the sentence.","url":"https://www.sebastian-boehler.com/ml-field-guide/context-in-attention","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Context","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="What does “it” mean?">
+          <span class="chainname">Attention</span>
+          <a href="/ml-field-guide/word-embeddings" class="done">
+            <span>1</span><b>word points</b></a><a href="/ml-field-guide/dot-product" class="done">
+            <span>2</span><b>match score</b></a><a href="/ml-field-guide/context-in-attention" aria-current="step" class="">
+            <span>3</span><b>it in context</b></a><a href="/ml-field-guide/self-attention" class="">
+            <span>4</span><b>a new “it”</b></a><a href="/ml-field-guide/queries-keys-and-values" class="">
+            <span>5</span><b>three jobs</b></a><a href="/ml-field-guide/transformer-block" class="">
+            <span>6</span><b>next word</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Who does “it” stand for?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/dot-product" aria-label="Previous film: How can we score a match?" title="How can we score a match?">←</a>
+            <a class="go" href="/ml-field-guide/self-attention" title="How much should each word contribute?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Context</h2><p>The words around a token are its <b>context</b>. A fixed embedding for “it” has to serve every sentence.</p><p>A model predicting the next word can only use the text so far. We’ll stop reading at “it”.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/self-attention" data-play="">Next: How much should each word contribute? →</a>
+              <small>“it” needs information from the earlier words.</small>
+            <a class="back" href="/ml-field-guide/dot-product">← How can we score a match?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in What does “it” mean?">
+        <p class="trackname">Language models</p>
+        <h2>What does “it” mean?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/word-embeddings" class="done">
+          <span class="n">1</span><span><b>Can numbers show what a word is like?</b>
+          <small>Embeddings · 1 min</small></span></a></li><li><a href="/ml-field-guide/dot-product" class="done">
+          <span class="n">2</span><span><b>How can we score a match?</b>
+          <small>Dot product · 57 s</small></span></a></li><li><a href="/ml-field-guide/context-in-attention" aria-current="step" class="">
+          <span class="n">3</span><span><b>Who does “it” stand for?</b>
+          <small>Context · 53 s</small></span></a></li><li><a href="/ml-field-guide/self-attention" class="">
+          <span class="n">4</span><span><b>How much should each word contribute?</b>
+          <small>Self-attention · 1 min</small></span></a></li><li><a href="/ml-field-guide/queries-keys-and-values" class="">
+          <span class="n">5</span><span><b>Does one pair have to do every job?</b>
+          <small>Queries, keys and values · 1 min</small></span></a></li><li><a href="/ml-field-guide/transformer-block" class="">
+          <span class="n">6</span><span><b>What comes after “it”?</b>
+          <small>Transformer block · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

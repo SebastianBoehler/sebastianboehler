@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unrolling a recurrent neural network | ML Field Guide</title>
+<meta name="description" content="Draw one step for each token in “banana”. See how a recurrent neural network reuses the same weights as its hidden state changes.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/recurrent-neural-networks">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unrolling a recurrent neural network | ML Field Guide">
+<meta property="og:description" content="Draw one step for each token in “banana”. See how a recurrent neural network reuses the same weights as its hidden state changes.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/recurrent-neural-networks">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Recurrent neural network · Do we need a new network for each ticket?","description":"Draw one step for each token in “banana”. See how a recurrent neural network reuses the same weights as its hidden state changes.","url":"https://www.sebastian-boehler.com/ml-field-guide/recurrent-neural-networks","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Recurrent neural network","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="How does a network remember?">
+          <span class="chainname">Memory</span>
+          <a href="/ml-field-guide/context-in-sequences" class="done">
+            <span>1</span><b>a tie</b></a><a href="/ml-field-guide/hidden-state" class="done">
+            <span>2</span><b>memory</b></a><a href="/ml-field-guide/recurrent-neural-networks" aria-current="step" class="">
+            <span>3</span><b>shared rule</b></a><a href="/ml-field-guide/output-layer" class="">
+            <span>4</span><b>next chances</b></a><a href="/ml-field-guide/backpropagation-through-time" class="">
+            <span>5</span><b>slopes</b></a><a href="/ml-field-guide/vanishing-gradients" class="">
+            <span>6</span><b>fading clue</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Do we need a new network for each ticket?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/hidden-state" aria-label="Previous film: Can one number keep a clue?" title="Can one number keep a clue?">←</a>
+            <a class="go" href="/ml-field-guide/output-layer" title="Can the same ticket lead to two guesses?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Recurrent neural network</h2><p>A <b>recurrent neural network</b> (RNN) feeds its state into the next step. Drawing each use separately is called <b>unrolling</b>.</p><p>These are snapshots of one unit. All steps share the same weight table, carry weight and bias. Different tickets can select different entries. Sharing lets one small set of weights read a sequence of any length.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/output-layer" data-play="">Next: Can the same ticket lead to two guesses? →</a>
+              <small>Use each memory to guess the next piece.</small>
+            <a class="back" href="/ml-field-guide/hidden-state">← Can one number keep a clue?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in How does a network remember?">
+        <p class="trackname">Neural networks</p>
+        <h2>How does a network remember?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/context-in-sequences" class="done">
+          <span class="n">1</span><span><b>What comes after the second “an”?</b>
+          <small>Context · 52 s</small></span></a></li><li><a href="/ml-field-guide/hidden-state" class="done">
+          <span class="n">2</span><span><b>Can one number keep a clue?</b>
+          <small>Hidden state · 1 min</small></span></a></li><li><a href="/ml-field-guide/recurrent-neural-networks" aria-current="step" class="">
+          <span class="n">3</span><span><b>Do we need a new network for each ticket?</b>
+          <small>Recurrent neural network · 55 s</small></span></a></li><li><a href="/ml-field-guide/output-layer" class="">
+          <span class="n">4</span><span><b>Can the same ticket lead to two guesses?</b>
+          <small>Output layer · 1 min</small></span></a></li><li><a href="/ml-field-guide/backpropagation-through-time" class="">
+          <span class="n">5</span><span><b>Can the last guess teach the first step?</b>
+          <small>Backpropagation through time · 2 min</small></span></a></li><li><a href="/ml-field-guide/vanishing-gradients" class="">
+          <span class="n">6</span><span><b>How far can a clue travel?</b>
+          <small>Vanishing gradient · 1 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

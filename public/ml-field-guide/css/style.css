@@ -162,8 +162,8 @@ body[data-view=lesson] header.top{max-width:calc(var(--fit) + var(--side) + 44px
 /* after the film */
 .after{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start;margin-top:20px;padding-top:22px;border-top:1.5px solid var(--ink)}
 .named{font-size:17px;max-width:var(--read);text-wrap:pretty}
-.named dt{font-size:14px;color:var(--muted);font-weight:560}
-.named dd{margin:2px 0 14px;font-size:clamp(19px,2vw,22px);font-weight:600;letter-spacing:-.02em}
+.named small{display:block;font-size:14px;color:var(--muted);font-weight:560}
+.named h2{margin:2px 0 14px;font-size:clamp(19px,2vw,22px);font-weight:600;letter-spacing:-.02em}
 .named p{color:var(--muted)}
 .named p+p{margin-top:10px}
 .named p b{color:var(--ink);font-weight:600}

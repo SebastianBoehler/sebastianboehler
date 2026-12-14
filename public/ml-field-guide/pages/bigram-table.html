@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bigram models and token counts | ML Field Guide</title>
+<meta name="description" content="Build a bigram table for “banana” by counting neighbouring tokens. Read a row to find out which token came next and how often.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/bigram-table">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bigram models and token counts | ML Field Guide">
+<meta property="og:description" content="Build a bigram table for “banana” by counting neighbouring tokens. Read a row to find out which token came next and how often.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/bigram-table">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Counting pairs (a bigram table) · What usually comes after “b”?","description":"Build a bigram table for “banana” by counting neighbouring tokens. Read a row to find out which token came next and how often.","url":"https://www.sebastian-boehler.com/ml-field-guide/bigram-table","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Counting pairs (a bigram table)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="What comes after “b”?">
+          <span class="chainname">Tiny language model</span>
+          <a href="/ml-field-guide/tokenization" class="done">
+            <span>1</span><b>b a n a n a</b></a><a href="/ml-field-guide/byte-pair-encoding" class="done">
+            <span>2</span><b>b | an | an | a</b></a><a href="/ml-field-guide/one-hot-encoding" class="done">
+            <span>3</span><b>b → 1 0 0</b></a><a href="/ml-field-guide/bigram-table" aria-current="step" class="">
+            <span>4</span><b>tallies</b></a><a href="/ml-field-guide/model-weights" class="">
+            <span>5</span><b>knobs 0 0 0</b></a><a href="/ml-field-guide/softmax" class="">
+            <span>6</span><b>⅓ each</b></a><a href="/ml-field-guide/cross-entropy-loss" class="">
+            <span>7</span><b>penalty 1.10</b></a><a href="/ml-field-guide/gradient" class="">
+            <span>8</span><b>slope −⅔</b></a><a href="/ml-field-guide/learning-rate" class="">
+            <span>9</span><b>knob 0.6</b></a><a href="/ml-field-guide/training-loop" class="">
+            <span>10</span><b>≈ tally shares</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">What usually comes after “b”?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/one-hot-encoding" aria-label="Previous film: How does a model point at “b”?" title="How does a model point at “b”?">←</a>
+            <a class="go" href="/ml-field-guide/model-weights" title="What does a learning model start with?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Counting pairs (a bigram table)</h2><p>A table of “what follows what” counts is called a <b>bigram</b> table: bi = two pieces at a time.</p><p>Reading a row of a table with a one-hot row is the same as just picking that row. Big models pick a row too, and then do much more with it.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/model-weights" data-play="">Next: What does a learning model start with? →</a>
+              <small>The table of tallies carries over.</small>
+            <a class="back" href="/ml-field-guide/one-hot-encoding">← How does a model point at “b”?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in What comes after “b”?">
+        <p class="trackname">Language models</p>
+        <h2>What comes after “b”?</h2>
+        <p class="meta">10 films · 14 min</p>
+        <ol><li><a href="/ml-field-guide/tokenization" class="done">
+          <span class="n">1</span><span><b>Where do we cut “banana”?</b>
+          <small>Tokenization · 1 min</small></span></a></li><li><a href="/ml-field-guide/byte-pair-encoding" class="done">
+          <span class="n">2</span><span><b>Which letters belong together?</b>
+          <small>Byte-pair encoding · 1 min</small></span></a></li><li><a href="/ml-field-guide/one-hot-encoding" class="done">
+          <span class="n">3</span><span><b>How does a model point at “b”?</b>
+          <small>One-hot encoding · 2 min</small></span></a></li><li><a href="/ml-field-guide/bigram-table" aria-current="step" class="">
+          <span class="n">4</span><span><b>What usually comes after “b”?</b>
+          <small>Counting pairs (a bigram table) · 2 min</small></span></a></li><li><a href="/ml-field-guide/model-weights" class="">
+          <span class="n">5</span><span><b>What does a learning model start with?</b>
+          <small>Weights (parameters) · 50 s</small></span></a></li><li><a href="/ml-field-guide/softmax" class="">
+          <span class="n">6</span><span><b>How do scores become chances?</b>
+          <small>Softmax · 2 min</small></span></a></li><li><a href="/ml-field-guide/cross-entropy-loss" class="">
+          <span class="n">7</span><span><b>How wrong was the guess?</b>
+          <small>Log loss (cross-entropy) · 1 min</small></span></a></li><li><a href="/ml-field-guide/gradient" class="">
+          <span class="n">8</span><span><b>Which way should we turn the knob?</b>
+          <small>Gradient (slope) · 1 min</small></span></a></li><li><a href="/ml-field-guide/learning-rate" class="">
+          <span class="n">9</span><span><b>How far should we turn it?</b>
+          <small>Gradient descent (learning rate) · 1 min</small></span></a></li><li><a href="/ml-field-guide/training-loop" class="">
+          <span class="n">10</span><span><b>What happens if we keep going?</b>
+          <small>Training loop · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

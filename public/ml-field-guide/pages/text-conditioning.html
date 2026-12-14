@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text conditioning in diffusion models | ML Field Guide</title>
+<meta name="description" content="Ask for a ring instead of a cross. See how a text label changes which original image is possible and steers each denoising step.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/text-conditioning">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Text conditioning in diffusion models | ML Field Guide">
+<meta property="og:description" content="Ask for a ring instead of a cross. See how a text label changes which original image is possible and steers each denoising step.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/text-conditioning">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Text conditioning · What changes if we ask for a ring?","description":"Ask for a ring instead of a cross. See how a text label changes which original image is possible and steers each denoising step.","url":"https://www.sebastian-boehler.com/ml-field-guide/text-conditioning","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Text conditioning","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="How does noise become a picture?">
+          <span class="chainname">Diffusion</span>
+          <a href="/ml-field-guide/forward-diffusion" class="done">
+            <span>1</span><b>noisy picture</b></a><a href="/ml-field-guide/noise-prediction" class="done">
+            <span>2</span><b>noise guess</b></a><a href="/ml-field-guide/ddim-sampling" class="done">
+            <span>3</span><b>a picture</b></a><a href="/ml-field-guide/conditional-mean" class="done">
+            <span>4</span><b>average</b></a><a href="/ml-field-guide/optimal-denoiser" class="done">
+            <span>5</span><b>arrows</b></a><a href="/ml-field-guide/text-conditioning" aria-current="step" class="">
+            <span>6</span><b>a prompt</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">What changes if we ask for a ring?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/optimal-denoiser" aria-label="Previous film: Which way should a noisy dot move?" title="Which way should a noisy dot move?">←</a>
+            <a class="go" href="/ml-field-guide">All chains →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Text conditioning</h2><p>We give each picture a unique label, so the matching example is the only possible original. Real text prompts can fit many pictures. A network learns from images paired with text and uses a numerical representation of the prompt.</p><p>Many image models denoise an autoencoder’s compressed code and decode it into pixels. This is <b>latent diffusion</b>. Most text-to-image models also use <b>classifier-free guidance</b>: they push the prediction past the prompted one, away from the unprompted one. We show conditioning alone.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide">Back to all chains →</a>
+            <a class="back" href="/ml-field-guide/optimal-denoiser">← Which way should a noisy dot move?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in How does noise become a picture?">
+        <p class="trackname">Generative models</p>
+        <h2>How does noise become a picture?</h2>
+        <p class="meta">6 films · 8 min</p>
+        <ol><li><a href="/ml-field-guide/forward-diffusion" class="done">
+          <span class="n">1</span><span><b>How do we hide a picture?</b>
+          <small>Forward diffusion · 1 min</small></span></a></li><li><a href="/ml-field-guide/noise-prediction" class="done">
+          <span class="n">2</span><span><b>What can we teach it to guess?</b>
+          <small>Noise prediction · 1 min</small></span></a></li><li><a href="/ml-field-guide/ddim-sampling" class="done">
+          <span class="n">3</span><span><b>Can we start with just noise?</b>
+          <small>Deterministic DDIM sampling · 1 min</small></span></a></li><li><a href="/ml-field-guide/conditional-mean" class="done">
+          <span class="n">4</span><span><b>Why not do it all at once?</b>
+          <small>Conditional mean · 56 s</small></span></a></li><li><a href="/ml-field-guide/optimal-denoiser" class="done">
+          <span class="n">5</span><span><b>Which way should a noisy dot move?</b>
+          <small>Optimal denoiser · 2 min</small></span></a></li><li><a href="/ml-field-guide/text-conditioning" aria-current="step" class="">
+          <span class="n">6</span><span><b>What changes if we ask for a ring?</b>
+          <small>Text conditioning · 1 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

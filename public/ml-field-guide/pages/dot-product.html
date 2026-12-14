@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The dot product in attention | ML Field Guide</title>
+<meta name="description" content="Multiply matching entries in two vectors and add the products. Work through the numbers to see how attention scores a match.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/dot-product">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The dot product in attention | ML Field Guide">
+<meta property="og:description" content="Multiply matching entries in two vectors and add the products. Work through the numbers to see how attention scores a match.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/dot-product">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Dot product · How can we score a match?","description":"Multiply matching entries in two vectors and add the products. Work through the numbers to see how attention scores a match.","url":"https://www.sebastian-boehler.com/ml-field-guide/dot-product","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Dot product","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="What does “it” mean?">
+          <span class="chainname">Attention</span>
+          <a href="/ml-field-guide/word-embeddings" class="done">
+            <span>1</span><b>word points</b></a><a href="/ml-field-guide/dot-product" aria-current="step" class="">
+            <span>2</span><b>match score</b></a><a href="/ml-field-guide/context-in-attention" class="">
+            <span>3</span><b>it in context</b></a><a href="/ml-field-guide/self-attention" class="">
+            <span>4</span><b>a new “it”</b></a><a href="/ml-field-guide/queries-keys-and-values" class="">
+            <span>5</span><b>three jobs</b></a><a href="/ml-field-guide/transformer-block" class="">
+            <span>6</span><b>next word</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">How can we score a match?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/word-embeddings" aria-label="Previous film: Can numbers show what a word is like?" title="Can numbers show what a word is like?">←</a>
+            <a class="go" href="/ml-field-guide/context-in-attention" title="Who does “it” stand for?" data-play="">Next film →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Dot product</h2><p>Multiply matching entries and add the products. The result is a single number called the <b>dot product</b>.</p><p>It rewards vectors that point in similar directions. Length matters too. The highest score needn’t belong to the closest point.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide/context-in-attention" data-play="">Next: Who does “it” stand for? →</a>
+              <small>The same calculation will let “it” compare words.</small>
+            <a class="back" href="/ml-field-guide/word-embeddings">← Can numbers show what a word is like?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in What does “it” mean?">
+        <p class="trackname">Language models</p>
+        <h2>What does “it” mean?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/word-embeddings" class="done">
+          <span class="n">1</span><span><b>Can numbers show what a word is like?</b>
+          <small>Embeddings · 1 min</small></span></a></li><li><a href="/ml-field-guide/dot-product" aria-current="step" class="">
+          <span class="n">2</span><span><b>How can we score a match?</b>
+          <small>Dot product · 57 s</small></span></a></li><li><a href="/ml-field-guide/context-in-attention" class="">
+          <span class="n">3</span><span><b>Who does “it” stand for?</b>
+          <small>Context · 53 s</small></span></a></li><li><a href="/ml-field-guide/self-attention" class="">
+          <span class="n">4</span><span><b>How much should each word contribute?</b>
+          <small>Self-attention · 1 min</small></span></a></li><li><a href="/ml-field-guide/queries-keys-and-values" class="">
+          <span class="n">5</span><span><b>Does one pair have to do every job?</b>
+          <small>Queries, keys and values · 1 min</small></span></a></li><li><a href="/ml-field-guide/transformer-block" class="">
+          <span class="n">6</span><span><b>What comes after “it”?</b>
+          <small>Transformer block · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

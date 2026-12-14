@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Variational autoencoders (VAEs) | ML Field Guide</title>
+<meta name="description" content="Replace a single code with a distribution. See how a variational autoencoder uses a centre and spread to sample a code for a new image.">
+<link rel="stylesheet" href="/ml-field-guide/css/style.css">
+<link rel="canonical" href="https://www.sebastian-boehler.com/ml-field-guide/variational-autoencoders">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Variational autoencoders (VAEs) | ML Field Guide">
+<meta property="og:description" content="Replace a single code with a distribution. See how a variational autoencoder uses a centre and spread to sample a code for a new image.">
+<meta property="og:url" content="https://www.sebastian-boehler.com/ml-field-guide/variational-autoencoders">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Variational autoencoder (VAE) · Can a random point become a new picture?","description":"Replace a single code with a distribution. See how a variational autoencoder uses a centre and spread to sample a code for a new image.","url":"https://www.sebastian-boehler.com/ml-field-guide/variational-autoencoders","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","name":"Sebastian Böhler","url":"https://www.sebastian-boehler.com/"},"learningResourceType":"Interactive lesson","teaches":"Variational autoencoder (VAE)","isPartOf":{"@type":"CollectionPage","name":"ML Field Guide","url":"https://www.sebastian-boehler.com/ml-field-guide"}}</script>
+<style>
+body:not([data-view=lesson]) header nav a[href="/ml-field-guide"],
+body[data-view=lesson] header nav a[href="/#projects"]{display:none}
+@media (scripting:enabled){
+  .strip .thumb:empty{aspect-ratio:16/9}
+  #film:empty{padding-top:calc(56.25% + 154px)}
+  @media(max-width:760px){#film:empty{padding-top:calc(69.23% + 182px)}}
+}
+</style>
+</head>
+<body data-view="lesson">
+<header class="top">
+  <a href="/ml-field-guide" class="brand"><strong>ML</strong> Field Guide</a>
+  <nav><a href="/#projects">Sebastian Böhler</a><a href="/ml-field-guide">All chains</a></nav>
+</header>
+<main id="page"><div class="lesson">
+      <div class="main">
+        <nav class="ribbon" aria-label="Can a picture be squeezed into two numbers?">
+          <span class="chainname">Autoencoders</span>
+          <a href="/ml-field-guide/dimensionality-reduction" class="done">
+            <span>1</span><b>25 → 2</b></a><a href="/ml-field-guide/encoder" class="done">
+            <span>2</span><b>a 2-number code</b></a><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+            <span>3</span><b>a trained autoencoder</b></a><a href="/ml-field-guide/latent-space" class="done">
+            <span>4</span><b>a map of codes</b></a><a href="/ml-field-guide/latent-space-interpolation" class="done">
+            <span>5</span><b>in-between pictures</b></a><a href="/ml-field-guide/variational-autoencoders" aria-current="step" class="">
+            <span>6</span><b>new pictures</b></a>
+        </nav>
+        <div class="titlerow">
+          <h1 tabindex="-1">Can a random point become a new picture?</h1>
+          <div class="hop">
+            <a class="back" href="/ml-field-guide/latent-space-interpolation" aria-label="Previous film: What lies between two points on the map?" title="What lies between two points on the map?">←</a>
+            <a class="go" href="/ml-field-guide">All chains →</a>
+          </div>
+        </div>
+        <div id="film" class="player"></div>
+        <section class="after">
+          <div class="named"><small>The name for what you just saw</small><h2>Variational autoencoder (VAE)</h2><p>A <b>variational autoencoder</b> (VAE) has its encoder predict a centre and a spread for each code number: a cloud of likely codes, not one point. Samples can fall outside the circles drawn here. Training decodes a sampled code and adds a penalty, the <b>KL divergence</b>, that pulls each cloud towards a standard bell curve (centre 0, spread 1); it penalises clouds that are much too narrow or too broad. To generate, draw a code from that bell curve and decode it.</p><p>The clouds in this film are a sketch, not computed: we trained only the plain autoencoder, without clouds or the KL penalty, so we show no pictures a VAE would generate. Many image VAEs use deep networks, and their samples can look blurry. Stable Diffusion runs its diffusion process inside the compressed code of a trained autoencoder, and that autoencoder’s decoder turns the final code into the image.</p></div>
+          <div class="next">
+            <a class="go" href="/ml-field-guide">Back to all chains →</a>
+            <a class="back" href="/ml-field-guide/latent-space-interpolation">← What lies between two points on the map?</a>
+          </div>
+        </section>
+      </div>
+      <aside class="playlist" aria-label="Films in Can a picture be squeezed into two numbers?">
+        <p class="trackname">Generative models</p>
+        <h2>Can a picture be squeezed into two numbers?</h2>
+        <p class="meta">6 films · 7 min</p>
+        <ol><li><a href="/ml-field-guide/dimensionality-reduction" class="done">
+          <span class="n">1</span><span><b>How many numbers does a picture need?</b>
+          <small>Dimensionality reduction · 1 min</small></span></a></li><li><a href="/ml-field-guide/encoder" class="done">
+          <span class="n">2</span><span><b>How do 25 numbers become 2?</b>
+          <small>Encoder and code · 54 s</small></span></a></li><li><a href="/ml-field-guide/autoencoder-reconstruction-loss" class="done">
+          <span class="n">3</span><span><b>Can two numbers rebuild the picture?</b>
+          <small>Decoder, reconstruction loss and the autoencoder · 2 min</small></span></a></li><li><a href="/ml-field-guide/latent-space" class="done">
+          <span class="n">4</span><span><b>Where does each picture land?</b>
+          <small>Latent space (the code map) · 1 min</small></span></a></li><li><a href="/ml-field-guide/latent-space-interpolation" class="done">
+          <span class="n">5</span><span><b>What lies between two points on the map?</b>
+          <small>Interpolation in latent space · 1 min</small></span></a></li><li><a href="/ml-field-guide/variational-autoencoders" aria-current="step" class="">
+          <span class="n">6</span><span><b>Can a random point become a new picture?</b>
+          <small>Variational autoencoder (VAE) · 2 min</small></span></a></li></ol>
+      </aside>
+    </div></main>
+<script src="/ml-field-guide/js/engine.js"></script>
+<script src="/ml-field-guide/js/app.js"></script>
+<script src="/ml-field-guide/js/kit.js"></script>
+<script src="/ml-field-guide/js/lessons/banana.js"></script>
+<script src="/ml-field-guide/js/lessons/attention.js"></script>
+<script src="/ml-field-guide/js/lessons/foundation.js"></script>
+<script src="/ml-field-guide/js/lessons/hidden.js"></script>
+<script src="/ml-field-guide/js/lessons/digits.js"></script>
+<script src="/ml-field-guide/js/lessons/rnn.js"></script>
+<script src="/ml-field-guide/js/lessons/autoencoder.js"></script>
+<script src="/ml-field-guide/js/lessons/diffusion.js"></script>
+<script src="/ml-field-guide/js/lessons/flat.js"></script>
+<script src="/ml-field-guide/js/lessons/spam.js"></script>
+<script src="/ml-field-guide/js/narration/clips.js"></script>
+<script src="/ml-field-guide/js/narration/banana.js"></script>
+<script src="/ml-field-guide/js/narration/attention.js"></script>
+<script src="/ml-field-guide/js/narration/foundation.js"></script>
+<script src="/ml-field-guide/js/narration/hidden.js"></script>
+<script src="/ml-field-guide/js/narration/digits.js"></script>
+<script src="/ml-field-guide/js/narration/rnn.js"></script>
+<script src="/ml-field-guide/js/narration/autoencoder.js"></script>
+<script src="/ml-field-guide/js/narration/diffusion.js"></script>
+<script src="/ml-field-guide/js/narration/flat.js"></script>
+<script src="/ml-field-guide/js/narration/spam.js"></script>
+<script src="/ml-field-guide/js/topics.js"></script>
+<script src="/ml-field-guide/js/site.js"></script>
+<script>Engine.voice.dir = "/ml-field-guide/audio/"; Guide.start(GuideSite)</script>
+
+
+</body></html>

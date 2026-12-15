@@ -1,306 +1,94 @@
 ---
 title: "XGBoost and the Map of Machine Learning Approaches"
-description: "A practical guide to linear models, trees, random forests, gradient boosting, XGBoost, neural networks, and when each family is worth trying."
+description: "Fit a line, a tree, a forest and a boosted model to the same noisy points. Where does each one go wrong, and when should you stop adding trees?"
 date: "2026-06-24"
 tags: ["Machine Learning", "XGBoost", "Model Selection"]
 ---
 
-Machine learning can look like a zoo of unrelated names: linear regression,
-logistic regression, random forests, support vector machines, XGBoost, neural
-networks, transformers, clustering, dimensionality reduction, reinforcement
-learning.
+Suppose you want to predict whether a customer will leave. You know how long they’ve had an account, how often they use it and when they last logged in.
 
-The useful view is simpler. Most methods are different answers to the same
-question:
+A week without a login might worry you if the customer used to log in every day. For someone who checks once a month, a week tells you very little.
 
-**What kind of pattern should the model be allowed to learn?**
+I like this example because you can already say something about the model you need. The effect of one feature depends on another. You can write that interaction down yourself or use a model that can discover it. That’s a good place to start thinking about XGBoost.
 
-A linear model says the pattern is mostly additive: each feature pushes the
-prediction along a straight line, and the pushes add up. A decision tree
-says the pattern can be split into rules. A random forest says many noisy trees
-can vote. Gradient boosting says each new tree should fix the mistakes left by
-the previous trees. XGBoost is a fast, regularized, production-strength version
-of that boosted-tree idea.
+## What does one example look like?
 
-So XGBoost is not a separate kind of intelligence. It is one strong point on a
-map.
+Predicting whether a customer leaves is classification. Predicting how many days they’ll stay is regression. Deciding which ten customers to call first could be a ranking problem. Boosted trees can do all three.
+
+There are other questions you could ask of the same data. Clustering might help you find groups of customers with similar habits. Dimensionality reduction might let you see structure in hundreds of usage measurements. If each call changes what happens next and you want to learn a sequence of decisions from rewards, you’ve moved towards reinforcement learning.
+
+For now I’ll stick to supervised prediction. Try changing the input from a table to raw text, or make it a requirement that someone can inspect each decision. The suggestions are how I’d choose a first experiment, before seeing any scores.
 
 [[visual:model-selection-map]]
 
-## Start with the prediction problem
+Even the same underlying data can lead you to different starting points. You could hand a model the full sequence of login events. Or you could calculate a few columns first, like the average gap between visits and how far the latest gap is above that average. In the second version you’ve already done some of the work for the model.
 
-Before choosing an algorithm, name the task.
+## What a straight line can tell you
 
-- **Regression** predicts a number: price, demand, risk, temperature, latency.
-- **Classification** predicts a category: fraud or not fraud, churn or stay,
-  spam or not spam, image class, diagnosis class.
-- **Ranking** predicts an order: which search result, product, document, or
-  candidate should come first.
-- **Clustering** groups examples without labels: customer segments, document
-  groups, behavior patterns.
-- **Dimensionality reduction** compresses data so structure is easier to see or
-  model.
-- **Reinforcement learning** learns actions from rewards over time instead of
-  independent labels.
+A linear model multiplies each feature by a coefficient and adds up the results, plus an intercept. In logistic regression that sum gives the log odds of the event. With just the original two usage features, each extra day away has the same effect on the log odds for a daily visitor as for a monthly one.
 
-XGBoost mostly lives in the first three: regression, classification, and
-ranking on structured data.
+That’s a fairly strong assumption. It’s also easy to test. Add a feature that compares the current absence with the customer’s usual gap. If that closes most of the performance gap to a more complex model, you’ve learnt something useful about the problem.
 
-Structured data means rows and columns. Think tables: user attributes,
-transactions, lab measurements, financial indicators, sensor aggregates,
-business metrics, engineered features. If your data naturally fits in a
-spreadsheet, boosted trees are often a serious baseline.
+I’d keep this baseline around. It trains quickly, the coefficients are easy to inspect and it gives you something concrete to beat.
 
-## Linear models: the first honest baseline
+## A tree can ask a follow-up question
 
-A linear model learns a weighted sum of features. If income, age, region, and
-usage frequency are inputs, the model learns how much each one moves the
-prediction up or down.
+A decision tree might first split customers by how often they usually visit. For daily visitors, it can ask whether the last login was more than seven days ago. In the other branch it can use a different threshold or ignore that feature altogether.
 
-That sounds too simple, but simple is useful.
+Each split partitions the examples. At the end of a branch, a leaf supplies the prediction. A small tree makes the interaction easy to see. It can also be surprisingly fragile. Change a few examples, get a different first split and every decision below it may change.
 
-Linear models are fast. They are easy to debug. They give you coefficients you
-can inspect. They behave well when the signal is broad and roughly additive.
-They are also a good test of whether your features contain useful information
-at all.
+A random forest tackles that problem by training many trees. Each typically sees a bootstrap sample of the rows and a random subset of candidate features at each split. For regression you average predictions. For classification you can combine votes or class probabilities. The less correlated the trees’ mistakes are, the more averaging helps reduce variance.
 
-Their weakness is shape. A plain linear model cannot naturally say, "age only
-matters after usage drops," or "this feature is useful for small companies but
-harmful for large companies." You can add interaction features by hand, but the
-model will not discover all of them automatically.
+Boosting uses the next tree for a different job. It asks what the trees you already have still get wrong.
 
-Use a linear model when you need a transparent baseline, when the data is not
-huge, when interpretability matters, or when the relationship is mostly smooth.
+## What does the next tree learn?
 
-## Decision trees: rules learned from data
+Say the target is 10 and the current prediction is 7. The residual is 3. If the new tree predicts a correction of 3 for that example and the learning rate is 0.2, the ensemble moves from 7 to 7.6. The next round sees a residual of 2.4.
 
-A decision tree asks a sequence of questions.
+That’s where the gradient comes in. For the loss **½(y − F(x))²**, the negative derivative with respect to the prediction F(x) is exactly y − F(x). A tree fitted to the residuals approximates a step downhill in prediction space. For a different loss, such as classification log loss, you work out the corresponding negative gradient. You’ll often see it called a pseudo-residual.
 
-- Is account age less than 30 days?
-- Is transaction size greater than the user's usual amount?
-- Is the country different from the previous login?
-
-Each split partitions the data. At the leaves, the model makes a prediction.
-
-Trees are appealing because they learn interactions naturally. A feature can
-matter in one branch and be irrelevant in another. They also handle mixed
-feature types and nonlinear thresholds without much ceremony.
-
-The problem is instability. A single tree can overfit. It may learn brittle
-rules that look good on training data and fail on new data. Small changes in
-the dataset can produce a different tree.
-
-So trees are usually more useful as building blocks than as final models.
-
-## Random forests: many trees voting
-
-A random forest trains many trees with randomness injected into the data and
-feature choices. Each tree sees a slightly different view of the problem. For
-classification, the trees vote. For regression, their predictions are averaged.
-
-This reduces the brittleness of a single tree. One overfit tree is noisy. Many
-diverse trees averaged together are usually calmer.
-
-Random forests are a strong default when you want a robust nonlinear model with
-little tuning. They are less sensitive than boosted trees, and they are often a
-good "does tree structure help?" test.
-
-Their weakness is that they do not usually push as hard for the last bit of
-accuracy. Each tree is trained independently. The forest averages many guesses,
-but it does not train the next tree specifically to repair the current model's
-errors.
-
-That repair idea is where boosting starts.
-
-## Gradient boosting: learn the residual mistakes
-
-Gradient boosting builds a model in stages.
-
-Start with a weak prediction. Then ask: where is it wrong? Train a small tree to
-correct those errors. Add that tree to the model. Then ask again: what errors
-remain? Train the next tree to correct those. Repeat.
-
-The final model is an additive ensemble:
-
-- first tree gives a rough answer,
-- second tree adjusts the rough answer,
-- third tree adjusts the remaining error,
-- many later trees make smaller corrections, if the learning rate is small.
-
-Where does the word "gradient" come from? For squared error, the residual y −
-F(x) is exactly the negative gradient of the loss with respect to the current
-prediction, so "fit the residuals" and "step along the negative gradient" are
-the same move. For other losses, such as log loss for classification, each new
-tree is fit to the negative gradient (a "pseudo-residual") rather than to a
-literal difference. In a bias-variance sense boosting is also the mirror image
-of a random forest: a forest averages deep, noisy trees to cut variance, while
-boosting adds shallow trees one at a time to cut bias.
-
-This is why boosted trees can be very accurate on tabular data. They discover
-thresholds, interactions, missing-value patterns, and nonlinear effects while
-focusing each stage on what the current model still gets wrong.
-
-The risk is overfitting. If you keep adding trees, make them too deep, or let
-each tree contribute too much, the model can chase noise. Good boosting is
-controlled boosting.
+Try starting at zero rounds. The vertical lines show how far each training point is from the current prediction. Add a few trees and watch those gaps shrink. Then switch to **Error by round** and keep going past the best validation round.
 
 [[visual:boosting-playground]]
 
-## XGBoost: boosted trees engineered seriously
+The filled dots are 70 training observations. The hollow ones are 70 separate validation observations. I used a sine wave with a linear trend and a jump of 0.5 when x exceeds 6.5, then added Gaussian noise. All four models see the same sample until you ask for a new one. With only one feature, the forest gets its diversity from resampling rows.
 
-XGBoost stands for extreme gradient boosting. The core idea is still gradient
-boosted trees, but the implementation adds the practical machinery that made it
-famous: regularization, efficient split finding, sparse-data handling,
-parallelism, and careful systems design.
+The errors are root mean square errors, so a large miss matters more than a small one. Training and validation errors compare predictions with noisy observations. Inside and outside the training range I can also compare predictions with the underlying curve, because here we know what generated the data.
 
-The original XGBoost paper by Tianqi Chen and Carlos Guestrin describes it as a
-scalable tree boosting system. The official documentation describes XGBoost as
-an optimized distributed gradient boosting library. Those two words matter: **optimized** and **distributed**.
+Two things are worth trying.
 
-What separates XGBoost from plain gradient boosting is mostly the objective and
-the engineering. It uses both the gradient and the curvature (second derivative)
-of the loss to score splits and set leaf values, it penalizes the number of
-leaves and the size of the leaf weights, and it learns a default direction at
-each split for missing values. Its systems contributions, a weighted quantile
-sketch for approximate splits and a cache-aware column-block layout, are what
-made it fast. Shrinkage and column subsampling, by contrast, were borrowed from
-earlier boosting and random-forest work.
+- Increase depth and noise. The model can get closer to the training points as it gets worse on new ones. Look for the round where the validation curve starts to turn.
+- Look beyond x = 10. Every tree sends all larger values to its rightmost leaf. Add or average as many of those trees as you like and the prediction stays flat out there. The linear model keeps going. Whether that helps depends on what the real curve does next.
 
-From a modeling perspective, XGBoost is useful because it lets you control the
-complexity of the ensemble:
+## What XGBoost adds
 
-- tree depth limits how specific each correction can become,
-- learning rate controls how strongly each tree moves the prediction,
-- number of trees controls how many correction steps you take,
-- subsampling makes trees less correlated,
-- regularization discourages overly complicated trees,
-- early stopping can halt training when validation performance stops improving.
+The small example uses squared-error gradient boosting with regularised leaf values. XGBoost, short for extreme gradient boosting, goes further. Chen and Guestrin describe how to use both the slope and curvature of the loss to score potential splits and set leaf values.
 
-That combination is why XGBoost became a standard tool for structured machine
-learning problems. It is strong enough to win benchmarks, but still concrete
-enough to inspect with feature importance, validation curves, and partial
-dependence style analysis.
+For a leaf, add up the first derivatives to get G and the second derivatives to get H. With an L2 penalty λ, the optimal correction under the quadratic approximation is **−G / (H + λ)**. For our squared loss, H is the number of examples in the leaf.
 
-## Why XGBoost often beats neural networks on tables
+That makes the penalty quite intuitive. Set λ to 3. A leaf with three observations gets half its unregularised correction. A leaf with twenty keeps about 87%. The small leaf has less evidence, so the same penalty changes its prediction much more.
 
-Neural networks shine when the raw input has rich structure: text, images,
-audio, video, code, long sequences, or multimodal data. In those settings, the
-model can learn internal representations that would be hard to engineer by
-hand.
+You can also penalise adding leaves, cap the depth, sample rows and columns, or shrink each tree’s contribution with the learning rate. Early stopping uses validation performance to decide when to stop adding trees.
 
-Tabular data is different. The columns are often already human-defined
-features. The dataset may be small or medium sized. The signal may be a mix of
-thresholds, missingness, ratios, and local interactions.
+A lot of what made XGBoost useful was systems work. It can learn which branch to take when a value is missing. The original paper describes a weighted quantile sketch for finding approximate split candidates and a column layout designed to use the CPU cache efficiently. Searching for splits can use parallel hardware even though successive boosting rounds depend on one another. Those are things the one-dimensional example leaves out.
 
-Boosted trees are well matched to that shape. They do not need smooth numeric
-relationships. They can split on thresholds. They can ignore irrelevant
-features. They can use different features in different branches. They often work well without the huge data appetite of deep networks.
+## Would I still start with trees?
 
-Grinsztajn, Oyallon and Varoquaux (2022) tested this on 45 medium-sized datasets
-(up to about 10,000 training samples) and gave three reasons: neural networks
-are biased toward overly smooth functions, they are hurt more by uninformative
-features, and tabular data is not rotation invariant, which is something an MLP
-implicitly assumes.
+For a table of measurements and engineered features, yes. Grinsztajn, Oyallon and Varoquaux compared models on 45 medium-sized datasets, with up to about 10,000 training examples. They point to three challenges for the neural networks they tested. Those models tended to learn smoother functions, suffered more from irrelevant features and had difficulty exploiting the particular orientation of the columns.
 
-This is not a law. Neural networks can work on tables, especially with lots of
-data or learned embeddings. But for ordinary structured prediction, XGBoost, LightGBM, CatBoost, random
-forests, and regularized linear models are usually the first models worth
-comparing.
+Think about rotating the two axes in the login example. A split on “days since last visit” suddenly requires a combination of both rotated coordinates. The original feature names carry information about where a useful boundary might be.
 
-This is also a claim with an expiry date. Since 2025, pretrained tabular
-foundation models such as TabPFN v2 (Nature, January 2025) and TabICL have been
-reported to match or beat tuned gradient-boosted trees on small and medium
-datasets without per-dataset training. The TabArena benchmark describes
-foundation models as dominant on small data and boosted trees as still strong
-contenders, particularly on cost and latency and on large tables. So treat
-XGBoost as the baseline to beat, not as the model that is guaranteed to win.
+I’d be careful about turning a 2022 benchmark into a permanent rule. TabPFN v2 and TabICL are pretrained models for tables. On some small and medium datasets they’ve matched or beaten tuned boosted trees without a separate training run for each dataset. TabArena reports especially strong results for foundation models on small tables. Trees remain competitive on larger ones and when cost and latency matter.
 
-## How to choose in practice
+For raw images, long text or audio, I’d usually try a network that can learn a representation. If I already have useful embeddings or summary features, I can put those in a table and compare again.
 
-The practical workflow is not "pick the fanciest algorithm." It is a sequence
-of increasingly flexible baselines.
+## The split I’d check first
 
-- Start with the metric. Accuracy, F1, AUC, log loss, mean absolute error, and
-  ranking metrics reward different behavior.
-- Build a simple baseline. A majority-class classifier or mean predictor tells
-  you what "doing nothing smart" achieves.
-- Try a linear model. If it works well, the problem may not need more
-  complexity.
-- Try a random forest or simple boosted-tree model. This tests whether
-  nonlinear rules and interactions help.
-- Try XGBoost when tabular predictive performance matters and you can validate
-  carefully.
-- Try neural networks when the input is unstructured, representation learning
-  matters, or you have enough data to justify them.
-- Keep a held-out validation set or cross-validation loop. Without honest
-  evaluation, model choice becomes storytelling.
+Go back to the customer who hasn’t logged in for a week. Pick the day you’d make the prediction. Can you calculate every feature using only information available on that day? Did you accidentally include the cancellation request, or calculate the customer’s usual login frequency using the following month?
 
-The best model is not the one with the most impressive name. It is the one that
-generalizes best under the real constraints: data size, latency, interpretability,
-maintenance, fairness, monitoring, and cost.
+I’d settle that before tuning anything. Then I’d keep the split fixed, compare a constant predictor, a regularised linear model, a forest and a boosted model, and choose a metric that matches the decision. If the team can only make ten calls, I want to know who appears in the top ten. If someone uses the probabilities to plan staffing, I’d check calibration too.
 
-## What XGBoost is good at
-
-XGBoost is especially useful when:
-
-- the data is tabular,
-- features are mixed numeric and categorical encodings,
-- the relationship is nonlinear,
-- interactions matter,
-- missingness itself may carry signal,
-- you need strong performance without building a deep-learning pipeline,
-- training speed and deployment simplicity matter.
-
-Common examples include credit risk, fraud detection, churn prediction, demand
-forecasting from engineered features, medical risk scoring, lead scoring,
-pricing, ranking, and many Kaggle-style structured-data tasks.
-
-The word "style" matters. A production system is not a Kaggle notebook. In
-production, calibration, drift, monitoring, latency, privacy, and explainability
-can matter as much as leaderboard score.
-
-## What XGBoost is not good at
-
-XGBoost is not the right first tool for every problem.
-
-It is usually not the natural choice for raw images, raw audio, long text,
-large-scale language modeling, or tasks where the model must learn a rich
-representation directly from unstructured input. It can use features extracted
-from those inputs, but it is not itself a vision or language foundation model.
-
-It can also be awkward when extrapolation is essential. Trees split the observed
-feature space into regions. They are good at interpolation inside patterns they
-have seen. They are not naturally good at saying, "the trend should continue linearly far outside the training range." A tree
-predicts a constant in every region, so outside the data it just repeats the
-value of its outermost leaf; the playground above shows this as flat lines past
-the shaded edges. Whether that is worse than a linear model's straight line
-depends on whether the real trend is actually linear.
-
-And like any flexible model, XGBoost can overfit. A high validation score can
-still hide leakage, bad splits, target contamination, or a train-test mismatch.
-
-## The mental model
-
-Here is the compact map:
-
-- Linear models learn one straight-line effect per feature and add them up.
-- Single trees learn readable rules but overfit easily.
-- Random forests average many noisy trees to get robust nonlinear predictions.
-- Gradient boosting builds trees sequentially so each one fixes remaining
-  mistakes.
-- XGBoost is gradient boosting with strong regularization and systems
-  engineering.
-- Neural networks learn representations, which is most valuable when the raw
-  input is complex.
-
-If your data is a table and your goal is prediction, XGBoost is often one of
-the first serious models to try. If your data is language, images, audio, or
-long sequences, neural networks usually move closer to the center. If your
-problem needs explanation, speed, or a low-risk baseline, linear models and
-random forests still deserve respect.
-
-Good machine learning is not allegiance to one model family. It is matching the
-assumptions of the model to the shape of the data.
+After choosing the model on validation data, I’d test it once on a separate period. A small gain has to be worth the extra latency, maintenance and monitoring. If the simple feature about the customer’s usual routine does most of the work, I’d be quite happy to find that out.
 
 ## References
 

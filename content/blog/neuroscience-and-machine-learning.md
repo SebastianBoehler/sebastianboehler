@@ -1,207 +1,73 @@
 ---
 title: "Neuroscience and Machine Learning"
-description: "A grounded guide to synapses, myelin, credit assignment, reinforcement learning, and what brain-inspired machine learning can and cannot claim."
+description: "Two inputs can make a neuron fire if they arrive close enough together. Change their timing and the spike disappears, even when both connections stay just as strong."
 date: "2026-06-14"
 tags: ["Machine Learning", "Neuroscience", "Brain-Inspired AI"]
 visual: "neuro-inspired-learning"
 ---
 
-Machine learning borrowed words from neuroscience: neuron, network, activation,
-weight, learning. That makes the comparison tempting. A brain learns by changing
-connections. A neural network learns by changing weights. So are they basically
-doing the same thing?
+Take two inputs to a neuron. Neither is strong enough to make it fire on its own. Together they might be. What would you change to make that happen more often?
 
-The honest answer is: partly, but not literally.
+If you’re coming from machine learning, you might turn up the weights. There’s another option. Get the signals to arrive closer together.
 
-The useful bridge is this: both systems become better by changing which
-pathways are easier to activate next time. The unsafe shortcut is to say that a
-deep network learns the way a human brain learns. Brains use spikes, synapses,
-neuromodulators, glial cells, myelin, sleep, attention, hormones, embodiment,
-and a living environment. Backpropagation uses a precisely computed error
-signal through a mathematical graph.
+That second answer is why I like the comparison with neuroscience. A simple neural network diagram leaves out something that can decide the entire outcome of this experiment. It leaves out how long the arrows take.
 
-So this article keeps the analogy narrow.
+## Two signals, four milliseconds apart
 
-## Step 1: a neuron is not just a node
+An artificial neuron in a basic feedforward network multiplies its inputs by weights, adds them up and applies a function. In a biological neuron, signals arrive at different locations on the dendrites and cell body. Their effects depend on what happened there a moment earlier.
 
-In a simple neural network diagram, a neuron receives numbers, multiplies them
-by weights, adds them up, applies a function, and sends a number forward.
+We can already see why timing matters in a very simple model. Let the membrane voltage start at −70 millivolts. When it reaches −55 millivolts, the neuron fires and we reset it. Between inputs, the voltage drifts back towards rest with a time constant of 15 milliseconds. This is a leaky integrate-and-fire neuron.
 
-A biological neuron is messier. It receives chemical and electrical signals
-through synapses, integrates them across dendrites and the cell body, and may
-send spikes down an axon. The timing, location, and history of those signals
-matter.
+Give it two inputs of 9 millivolts each. The first arrives at 10 milliseconds, the second at 14. By then the first contributes about 9 × exp(−4/15), or 6.9 millivolts. Together they add about 15.9 millivolts. Just enough.
 
-The comparison still helps if we keep it abstract:
-
-- A pathway can become easier or harder to activate.
-- Signals can be amplified, damped, delayed, or coordinated.
-- Learning changes the system so future activity follows different routes.
-
-That is the first bridge to ML.
-
-## Step 2: synapses are the closest weight analogy
-
-A common intuition is that learning makes certain paths more likely. In the
-brain, that idea is closest to synaptic plasticity.
-
-A synapse is a connection where one neuron influences another. Synaptic
-plasticity means that influence can change. Long-term potentiation can make a
-synapse more effective. Long-term depression can make it less effective. This
-is one biological basis for learning and memory, although it is not the whole
-story.
-
-In ML language, this is the closest match to a weight update. A weight says how
-strongly one unit influences another. Training changes that influence. After
-many updates, some paths through the model become easier to use than others.
-
-The analogy is useful, but limited. A neural-network weight is a clean number in
-memory. A synapse is a living biochemical structure with timing, location,
-receptors, cell types, and local history.
+Try it under **Synapse**. Then switch to **Myelin**, where the strengths stay fixed, and change how fast the second signal travels.
 
 [[visual:neuro-inspired-learning]]
 
-## Step 3: myelin is not the weight, but it matters
+The numbers are illustrative. The model lets us separate three things that are much harder to prise apart in a living circuit. How large was the input? When did it arrive? If the outcome mattered, which connection should change next time?
 
-Myelin is the "material that grows around connections" in the loose sense: it
-wraps axons, the long output fibres of neurons, not the synapses where cells
-meet.
+## What a weight leaves out
 
-Myelin is an insulating sheath around many axons. It helps signals travel faster
-and more reliably. It also helps coordinate timing across circuits. Recent
-research supports the idea that myelin is not just fixed wiring from childhood.
-Activity and learning can influence myelination, especially in motor learning
-and circuit adaptation.
+A synapse is where one cell influences another. Long-term potentiation can increase the effectiveness of that connection. Long-term depression can decrease it. This is the comparison with an artificial weight that I’d keep. After learning, the same input can have a different effect on the next unit.
 
-This is where the analogy needs care.
+The analogy gets harder once you ask how to store that change. A weight in a network is a number. At a synapse, the receptors, cell types, location and recent activity all matter. Even the order in which the two cells fire can affect what changes.
 
-If synaptic plasticity is like changing the strength of a connection, myelin is
-more like improving the quality of a communication channel. It can make a used
-route faster, more reliable, and better timed. It does not by itself decide what the answer should be, but timing is not
-neutral. Whether two inputs arrive close enough together to push a downstream
-neuron over threshold can depend on conduction delays alone, with every synaptic
-strength unchanged; the figure above has a myelin tab that shows exactly this.
-Faster is not simply better either: what matters is the relative arrival time.
+Myelin wraps the axon, the long fibre that carries a spike away from the cell body. It helps signals travel quickly and reliably. Activity can influence myelination, and research on motor learning points to a role in coordinating when signals reach their targets.
 
-For machine learning, the closest analogy is not "increase this weight." It is
-more like changing routing efficiency, latency, stability, or bandwidth in a
-system. A model parameter can change the output directly. Myelin often changes
-how well and when activity arrives.
+In the example, both axons are 15 millimetres long and both cells fire at the same time. Signal A travels at 5 metres per second and arrives after 3 milliseconds. At 1 metre per second, B takes 15 milliseconds. By the time B arrives, most of A’s contribution has gone.
 
-## Step 4: learning needs credit assignment
+Speed B up to match A and the two arrive together. Keep increasing the speed and B starts arriving **before** A. What matters to the cell downstream is the gap. The speed control isolates that effect. It leaves out the biology of how a sheath develops.
 
-Here is the hard question for both brains and ML:
+## Which connection deserves credit?
 
-Which part of the system deserves the update?
+Now put the two inputs a few seconds apart. Somewhere downstream an action succeeds, and a reward signal arrives. How could a synapse that was active earlier know that it should change?
 
-In a neural network, backpropagation answers this with math. It compares the
-output to a target, computes gradients, and updates each weight according to how
-it contributed to the error.
+Machine learning has a particularly good answer for a differentiable computation. Backpropagation applies the chain rule to calculate how sensitive the loss is to each weight. The optimizer uses those gradients to update the weights.
 
-The brain does not seem to run ordinary backpropagation exactly as implemented
-in deep learning libraries. The obstacles are well known. Backpropagation sends
-error back through the same connections used going forward, with symmetric
-weights (the weight transport problem); it needs signed, precisely scaled error
-signals at every layer; and in the brain, feedback changes neural activity as
-well as synapses. Alternatives such as feedback alignment and target propagation
-relax these requirements, but none has matched backpropagation at scale. But the brain still has to solve some version of
-credit assignment. If an action leads to reward, pain, surprise, or correction,
-which synapses should change?
+To implement ordinary backpropagation in a brain, the backward calculation would need access to the forward weights in transposed form. This is the weight transport problem. There’s also the question of how a circuit would convey a signed error of the right magnitude to each layer. Feedback in a brain can change the activity of the cells doing the computation itself. Feedback alignment and target propagation explore ways to relax some of these requirements. How biological circuits assign credit remains an open question.
 
-Neuroscience points to a mixture of local and global signals. Local activity
-matters because a synapse can only directly "know" nearby events. Global
-signals, including neuromodulators such as dopamine, can broadcast information
-about reward, salience, or error. Timing matters too: the system has to connect what happened earlier with what
-happened later.
+One idea I find particularly interesting is a **three-factor learning rule**. Activity on either side of a synapse leaves a temporary mark, called an eligibility trace. It fades over hundreds of milliseconds to seconds. A third signal, such as a burst of dopamine, can turn a surviving trace into a longer-lasting change.
 
-A common model of how that works is a three-factor rule. Activity at a synapse
-leaves a temporary eligibility trace that decays over hundreds of milliseconds
-to a few seconds. A global neuromodulatory signal such as dopamine that arrives
-while the trace is still alive converts it into a lasting weight change. The
-reward tells every synapse that something good happened, and only the eligible
-ones change; the credit-signal tab of the figure above lets you move the reward
-and watch which synapses pick it up. Note that this credits recency, not
-causation, and it is far less informative than the per-weight gradient that
-backpropagation computes.
+Go back to **Credit** in the figure. A is active at zero seconds, B at two seconds and C never becomes active. Move the reward to three seconds. With a one-second time constant, A has about 5% of its original trace left. B has about 37%. Without a trace, the model only counts activity within a 50-millisecond window, so neither gets credit at three seconds.
 
-This is why reinforcement learning feels brain-like. In RL, an agent tries
-actions, receives reward, and changes future behavior. Dopamine reward
-prediction error is one of the strongest bridges between neuroscience and RL.
-But even here, the brain is richer than the algorithm.
+There’s an obvious problem. What if A caused the reward and B just happened to be active more recently? A trace gives the circuit a memory of recent activity. It can still reward the wrong connection.
 
-## Step 5: brain-inspired ML is real, but specific
+## What does “brain-inspired” buy us?
 
-Neuroscience influences machine learning in concrete ways:
+Reinforcement learning has a similar problem when an agent takes a series of actions and only sees the outcome at the end. Some dopamine responses resemble a reward prediction error, the difference between what happened and what the agent expected. That’s a much more specific connection than saying that both brains and agents learn from rewards.
 
-- Hebbian learning: strengthen connections that are active together.
-- Spiking neural networks: model communication with discrete spikes.
-- Neuromodulated learning: use global reward or context signals to gate updates.
-- Replay and consolidation: revisit experience to stabilize learning.
-- Predictive coding: learn by reducing prediction error across levels.
-- Recurrence and feedback connections: let later activity influence earlier processing, not just one forward pass.
-- Attention: select which inputs matter. Transformer self-attention borrows the word, but within one pass it is a feedforward weighting, not neural feedback.
+I’d want the same level of detail for other ideas we borrow.
 
-These ideas are not all equally mature. Backpropagation remains the workhorse of
-modern deep learning because it is efficient and scales. Many biologically
-plausible alternatives are scientifically interesting but not yet general
-replacements.
+- **Hebbian learning** uses the activity of connected units to decide how their connection changes. Neuromodulation can determine when to apply that change.
+- **Spiking networks** let the timing of discrete events carry information. You can ask whether the result survives a change in conduction delay.
+- **Replay and consolidation** revisit earlier experience. One question is whether that helps a system keep an old skill while it learns a new one.
+- **Predictive coding** uses discrepancies between predictions and incoming signals at different levels. Recurrent connections let later activity influence earlier processing.
 
-So the best way to read "brain-inspired" is not "this is how the brain does it."
-It is "this design borrows one constraint or principle from neuroscience."
+Even a familiar term like attention needs care. Transformer self-attention computes a weighted combination of values in a forward pass. Calling that operation attention tells you very little about feedback in a biological circuit.
 
-## Step 6: the useful comparison
+For me the useful test is whether borrowing the idea changes the experiment I’d run. With those two inputs, I’d have started by varying the weights. Now I’d also freeze both weights and vary the delay.
 
-The clean comparison is:
-
-- **Synaptic plasticity**: change how strongly one activity pattern influences
-  another.
-- **Myelin plasticity**: change the speed, reliability, and timing of a pathway.
-- **Neuromodulation**: change which updates matter under reward, attention, or
-  surprise.
-- **Backpropagation**: a machine-learning solution to credit assignment in a
-  differentiable graph.
-- **Reinforcement learning**: a machine-learning frame for trial, outcome,
-  reward, and policy change.
-
-Imagine learning as a path becoming easier to travel. Synapses are the gates,
-myelin is the road quality, neuromodulators are traffic signals, and credit
-assignment is deciding which part of the route should be repaired.
-
-That picture is simple, but it is closer than saying "the brain updates weights"
-or "myelin makes the connection stronger."
-
-## Step 7: where the analogy breaks
-
-There are several places to be careful:
-
-- Biological neurons are not artificial neurons.
-- Synapses are not single scalar weights.
-- Myelin changes timing and reliability more than semantic preference.
-- The brain learns continuously, locally, and under metabolic constraints.
-- Deep networks usually train in separated phases: train, then deploy.
-- Backpropagation is exact in software, while biological credit assignment is
-  still an active research question.
-
-This does not make the analogy useless. It makes it more useful. The goal is
-not to force the brain into ML language. The goal is to ask better questions:
-what changes, where is the signal, how is credit assigned, what gets stabilized,
-and what becomes easier to activate next time?
-
-## Step 8: what to remember
-
-The most accurate simple version is:
-
-Learning changes future activity.
-
-In brains, that can happen through synaptic plasticity, myelin changes,
-neuromodulators, structural change, and circuit reorganization. In artificial
-neural networks, it mostly happens through parameter updates computed by an
-optimizer. The two systems are not the same, but they share a useful abstract
-idea: repeated useful patterns become easier to produce again.
-
-That is the bridge worth keeping.
-
-## Sources behind the model
+## Sources
 
 - [The synaptic plasticity and memory hypothesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3843897/)
 - [Long-term potentiation: 50 years on](https://royalsocietypublishing.org/doi/10.1098/rstb.2023.0218)

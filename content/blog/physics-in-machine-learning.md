@@ -1,301 +1,94 @@
 ---
 title: "How Physics Shows Up in Machine Learning"
-description: "A plain-language guide to SGD noise, states, flows, energy landscapes, constraints, symmetries, conservation laws, and physics-informed machine learning."
+description: "A noisy optimizer and a spring with missing measurements show two different ways to use physics. One helps explain training. The other changes what the model learns."
 date: "2026-06-12"
 tags: ["Machine Learning", "Physics", "PIML"]
 visual: "physics-informed"
 ---
 
-Physics and machine learning meet in a few different ways. Sometimes the model
-is literally learning a physical system, like weather, fluids, molecules, or a
-pendulum. Sometimes physics is used as a source of structure: conservation
-laws, symmetries, differential equations, energy, flow, and stable states.
-Sometimes physics is only a metaphor that helps us reason about a high
-dimensional model.
+Imagine watching a spring oscillate for three and a half seconds. The sensor cuts out. Can you draw the next six and a half?
 
-Those three cases are easy to mix up, so this post keeps them separate.
+You could fit a curve through the measurements. If the readings are noisy, quite a few curves will do. Some keep oscillating, some flatten out and some go wildly off scale as soon as the measurements stop. If you know how the spring moves, you have a reason to prefer one curve over another.
 
-The short version is this: physics helps machine learning by saying, "not every
-function is equally plausible." A pure data model can fit many patterns. A
-physics-guided model is pushed toward patterns that obey a law, preserve a
-quantity, move smoothly through time, or respect a symmetry.
+That’s one way physics enters machine learning. There’s another that I think is just as interesting. Even if the data has nothing to do with a spring, the training process itself can look like a physical system.
 
-## Step 1: machine learning starts too open
+## Why the weights keep moving
 
-A neural network is a flexible function. Give it enough parameters and data, and
-it can approximate many relationships. That flexibility is useful, but it is
-also the problem. If the data is noisy, sparse, or outside the training range,
-there are many curves that fit what you have seen and disagree everywhere else.
+Take a regression problem with two weights. That’s small enough to draw the entire loss surface as a contour map. Pick a point and calculate the gradient using every training example. You now know which direction decreases the loss most quickly for a sufficiently small step.
 
-Physics gives the model a smaller search space.
+Stochastic gradient descent, or SGD, estimates that direction from a batch of examples. Early on, most batches agree roughly on which way to go. Near the minimum, the average gradient gets small. The individual examples can still disagree quite strongly.
 
-Instead of asking only, "what curve fits the points?", we can ask, "what curve
-fits the points and also behaves like a physical system?" That second question
-is much more constrained.
-
-This is one reason physics-informed methods can be valuable when data is
-expensive. In many physical domains, you do not have billions of examples. You
-have a few sensors, a simulator, or an equation that is partly known.
-
-## Step 2: training is drift plus shake
-
-The clean picture of learning is a ball rolling smoothly downhill. That picture
-is useful, but it hides the part that makes modern training work.
-
-Full-batch gradient descent asks every training example where downhill is. That
-is expensive. Stochastic gradient descent uses a small mini-batch instead. The
-mini-batch direction is cheaper and usually points roughly downhill, but it is
-also noisy. The model lurches, not glides.
-
-That noise is not only a mistake. Early in training the average downhill pull is
-large compared with the noise, so the model improves quickly. Later, once the
-average pull has shrunk near a minimum, the noise dominates the updates and the
-parameters jitter around the bottom instead of settling. Whether that jitter is
-useful is a separate, empirical question: in deep networks it is argued to bias
-training toward flatter minima that generalize better, but in a simple convex
-problem it only sets a floor above the minimum, as the figure below shows.
+The figure runs the same problem 40 times, changing which examples land in each batch. Choose **Close up** and move the batch size from 4 to 256. At 256 each update uses the entire dataset.
 
 [[visual:training-dynamics]]
 
-This is where the physics language becomes more than decoration. The gradient acts like drift or gravity. Mini-batch noise acts like heat, with a
-temperature that scales roughly like the learning rate divided by the batch
-size: halve the batch and you need to halve the learning rate to keep the same
-noise level. Decaying the learning rate lowers the temperature, which is why
-practical schedules end with a small rate. Momentum acts roughly like a larger
-effective learning rate, so it raises the noise rather than damping it. The
-analogy has limits: SGD noise is not isotropic thermal noise. Its shape is set
-by how the per-example gradients disagree, so it is stretched or squeezed along
-different directions of the loss.
+In the full-batch run, all the paths coincide. With small batches and a constant learning rate, you can end up with a little cloud of final positions. The whole dataset is as well fitted as it can be at the minimum, but any particular batch might still pull you away from it.
 
-## Step 3: a state is the system right now
+That’s the part that reminds me of heat. The average gradient gives you a drift. The disagreement between examples keeps shaking the parameters around. For small steps and batches well below the dataset size, the scale of the stationary covariance depends roughly on the learning rate divided by the batch size. Halve both and you can get a similar spread, provided you give the optimizer enough steps to settle.
 
-Physics often starts with a state. For a pendulum, the state might be angle and
-velocity. For a fluid, it might be velocity, pressure, and density at many
-locations. For a model conversation, the "state" is not physical, but we can
-still loosely talk about the current internal context or representation.
+## How far can you push the analogy?
 
-The important move is this: once you describe the state, you can ask how it
-changes.
+The cloud usually stretches more in one direction than another. You can describe that with an approximation near a quadratic minimum. Without momentum, in the small-step limit, the stationary covariance S approximately solves
 
-That creates a trajectory. The system is here now, then here next, then here
-after that. In physics, that trajectory may be governed by differential
-equations. In machine learning, a model can learn either the state itself, the
-next state, or the rule that moves the state forward.
+**HS + SH = (η/B)C**
 
-Neural ordinary differential equations are one clean example. Instead of viewing
-a network as a fixed stack of discrete layers, they learn a continuous change
-rule and use an ODE solver to move the hidden state forward.
+H describes the curvature of the loss. C describes how the gradients of individual examples vary at the optimum. The learning rate η sets the step size and B counts the examples per batch. The left side describes how the slope pulls the parameters back. The right side describes the noise driving them away.
 
-## Step 4: flow means "how the state moves"
+The figure goes step by step, so its prediction also includes how far the average run still has to travel. It accounts for sampling without replacement. The dashed ellipse shows two standard deviations along the predicted principal axes. The calculation assumes the noise looks like it does at the minimum. With large steps and very small batches, that approximation can be poor.
 
-A flow field tells you the direction a system wants to move at each point. Put a
-particle here, and the arrows tell you where it goes next.
+Try a cosine schedule. As the learning rate falls, the updates get smaller. Now add momentum. It carries part of each update into the next one, which can increase the spread even when the path looks smoother. The figure drops the prediction here because the calculation assumes zero momentum.
 
-This is a useful mental model for machine learning:
+Switch to **Loss** to see how much that motion costs. In this convex example there’s only one minimum. Noise can keep us above it. Whether SGD noise helps a deep network find flatter regions that generalise better is a different empirical question. This experiment can’t settle it.
 
-- In a dynamical-system model, the flow may be literal.
-- In a neural ODE, the learned derivative is the flow.
-- In a diffusion model, generation can be described as a learned path from noise
-  toward data.
-- In an LLM, "flow" is only an analogy: each token changes the context and
-  therefore changes the next probability distribution.
+## Back to the missing measurements
 
-The distinction matters. A language model is not automatically simulating
-physics. But physics gives us a vocabulary for thinking about states,
-directions, stability, and change.
+To predict the spring’s motion, I need to know where it is and how fast it’s moving. The same displacement could describe a spring moving left or right. Together, displacement and velocity give us a state. A differential equation tells us how that state changes.
 
-## Step 5: energy means "how compatible is this state?"
+For the simulated spring I used
 
-An energy landscape assigns a score to possible states. Lower energy usually
-means the state is more compatible with what the system wants. Higher energy
-means the state is less compatible.
+**u″ + 0.4u′ + 4u = 0**
 
-This is not just metaphor in all of ML. Hopfield networks, for example, can be
-described as systems that settle into stable low-energy memories. Energy-based
-models also explicitly learn an energy function where observed or plausible
-configurations should have lower energy than implausible ones.
+Here u is displacement, u′ is velocity and u″ is acceleration. The 0.4 controls damping and the 4 sets the stiffness for a unit mass. The spring starts at displacement 1 with zero velocity.
 
-The marble-in-a-bowl picture is useful:
+We can use the equation even after the sensor stops. Take a candidate curve, plug it into the left side and measure how far the result is from zero. Do that at 120 points over all ten seconds. The mean squared discrepancy gives us a penalty for violating the equation.
 
-- The marble's position is the current state.
-- A valley is a stable outcome.
-- A basin is the region that falls into that outcome.
-- A barrier is what separates one basin from another.
-
-The important idea is not only "go downhill." It is "go downhill inside the
-world you are allowed to move through." A reward-only learner may discover a
-shortcut to a low-loss state. If the shortcut breaks physics, it is not a real
-solution. Adding physics changes the shape of the search space: the same basin
-can still be the goal, but the path toward it bends around impossible or
-expensive states.
-
-For LLMs, be careful. During normal generation, the model is not training its
-weights and literally rolling downhill into a new minimum. The weights are
-fixed. But the analogy is still helpful if "low energy" means "more likely or
-more compatible with the current context."
-
-There is one place where the energy language is exact. A language model's
-softmax is a Boltzmann distribution: p(token) ∝ exp(−E / T), with energy E equal
-to the negative score (logit) and T the sampling temperature. Lowering T
-concentrates probability on the lowest-energy token and raising T spreads it
-out; [Prompt Trajectories in Latent Space](/blog/latent-space) shows this with
-real scores.
-
-That is why initial context matters. A prompt can place the model near one
-answer family instead of another. A skill, system prompt, example, or long
-conversation can narrow the likely region even more.
-
-## Step 6: constraints make bad answers expensive
-
-The most direct way to combine physics and ML is to add a constraint. The model
-still learns from data, but it is penalized when it violates a known rule.
-
-For example, imagine fitting a curve through noisy sensor readings. A data-only model may chase every noisy wiggle, and says nothing reliable
-between or beyond the sensors. A physics-guided model can be told, "fit the
-data, but also stay close to the differential equation, conservation law, or
-simulator behavior we expect."
+The fit minimises the mean squared error at the sensors plus **λ times the equation penalty**, with a small fixed regularisation term. At λ = 0 the equation has no influence. Increase it and watch what happens in the shaded region. Then tell the model the spring is 50% stiffer than it really is.
 
 [[visual:physics-informed]]
 
-Physics-informed neural networks are a concrete version of this idea. They
-train neural networks to solve supervised tasks while respecting physical laws,
-often written as partial differential equations. The loss is no longer only
-"match the observed data." It can also include "do not violate this equation at
-these points in space and time."
+The blue and orange curves use the same noisy observations and the same 36 Gaussian basis functions. Only the cost of violating the law changes. I used a linear combination of those functions so we can solve for the weights directly. That way a poor fit is easier to interpret. We don’t have to wonder whether a neural network needed another thousand training steps.
 
-That does not make the method magic. The law enters as a soft penalty, not a
-guarantee, so the fit is pulled toward solutions of the equation rather than
-forced onto them. If the equation is wrong, incomplete, or too expensive to
-enforce, the model can still fail, and a wrong law with a heavy weight can
-override good data. Real physics-informed networks are also often hard to
-optimize because the data and equation terms compete. But it changes the game:
-the model is no longer free to fit any pattern that happens to match the data,
-and the help is largest where there are no sensors, because the law still
-constrains the shape there.
+The error shown below the plot is the root mean square difference from the true motion beyond 3.5 seconds. In **Error vs weight**, follow the three curves as λ grows. A wrong law can still beat a very bad extrapolation. Try 24 sensors with zero noise and see what you give up by insisting on the wrong equation.
 
-## Step 7: conservation laws reduce drift
+Physics-informed neural networks use a similar loss, often with partial differential equations. There the data and equation terms can be hard to balance during training. Even if you find a good minimum, you’ve only penalised violations where you checked. And of course you can be very good at solving the wrong equation.
 
-Some physical systems preserve quantities. Energy, momentum, mass, or charge may
-stay constant under the right assumptions.
+## What can we build into the model?
 
-Ordinary neural networks do not automatically know that. A model trained on a
-pendulum may look right for a short time and then slowly invent or destroy
-energy. That kind of drift is a warning sign: the model learned a pattern, but
-not the structure behind the pattern.
+For an ideal pendulum without friction, I’d worry if a model got the next few positions right but gradually added energy on every swing. A small error per step can turn into a completely different motion after a few hundred swings.
 
-Hamiltonian neural networks attack this by building Hamiltonian mechanics into
-the model. The network learns a single energy-like function H(q, p) and derives
-the motion from it, so H itself is conserved along the learned flow by
-construction. That is slightly weaker than conserving the true energy: the
-conserved quantity is the learned H, which is close to the true energy only if
-it was learned well, and numerical integration can still add drift. The goal is
-dynamics that respect a conservation law instead of merely matching the next few
-examples.
+A Hamiltonian neural network learns a function H(q, p) of position and momentum. It derives the motion from that function. Along the continuous flow, the learned H stays constant by construction. Two sources of error remain. The model might have learnt the wrong energy function, and the numerical solver can introduce drift as it steps through time. For the damped spring above, conserving mechanical energy would itself be a mistake.
 
-The broader lesson is simple: if a quantity should be conserved, encode that
-fact somehow. Put it in the architecture, the loss, the data generation process,
-or the simulator loop.
+Symmetry gives us another way to narrow the possibilities. Rotate a molecule and its energy should stay the same. A predicted force should rotate with the molecule. The first property is invariance, the second equivariance. Convolutions use the translation structure of images. Group-equivariant networks extend that idea to transformations such as rotations and reflections.
 
-## Step 8: symmetries tell the model what should not matter
+## Where does the simulator fit?
 
-Physics is full of symmetries. A law may not care where an object is translated.
-It may not care how the coordinate system is rotated. It may care about relative
-distances but not absolute labels.
+A simulator can supply training data when measurements are scarce. If it’s too slow to use on every step, you can train a faster approximation and check its rollouts against the original. Sometimes the useful thing to learn is just the discrepancy between the simulator and the real system.
 
-Machine learning can use the same idea. If a task has a symmetry, the model
-should not need to relearn the same pattern in every possible orientation or
-position. Convolutional networks exploit translation structure in images. Group
-equivariant networks generalize that idea to transformations like rotations and
-reflections.
+In reinforcement learning, the distinction I’d make is between the physics the agent experiences and the physics it gets to use. A simulated robot experiences gravity whatever its policy knows about it. Give the policy a dynamics model for planning, put torque limits on the actions, or reward stability, and you’ve changed the learning problem. DeepMimic uses reference motions to show the agent what successful movement looks like.
 
-This is another way physics helps: it tells the model which differences are
-real and which are just coordinate choices.
+Each choice rules out some behaviour or makes it less attractive. I’d still want to check what happens when friction, delays or contact dynamics differ on the real machine.
 
-## Step 9: simulators can teach or correct models
+## When is the landscape just a picture?
 
-Many physical domains already have simulators. They may be slow, imperfect, or
-expensive, but they contain knowledge.
+A neural ordinary differential equation learns a derivative and uses a solver to advance a hidden state. Diffusion models can describe generation as a path from noise towards data. In a Hopfield network, the dynamics can settle into a stored pattern at a local energy minimum. The states that converge there form its basin of attraction. Energy-based models more generally learn to assign lower energy to compatible configurations.
 
-Machine learning can use simulators in several ways:
+I also use a landscape to explain [Prompt Trajectories in Latent Space](/blog/latent-space). There it’s an illustration. Adding a token changes the context for the next prediction. The model’s weights stay fixed during ordinary generation.
 
-- Generate training data where real measurements are scarce.
-- Learn a fast surrogate that approximates a slow simulation.
-- Compare model predictions against simulated rollouts.
-- Use simulation inside reinforcement learning or planning.
-- Correct a data-driven model when it drifts into physically impossible states.
+There is one exact mathematical connection. Softmax has the form of a Boltzmann distribution, **p(token) ∝ exp(−E/T)**. Set E to the negative of a token’s score and T to the positive sampling temperature. Lower T and the highest-scoring tokens take more of the probability. That equation describes a distribution over the next token. It doesn’t imply the model rolls downhill through the conversation.
 
-The practical pattern is hybrid: let data handle what the law does not capture,
-and let the law or simulator keep the model from making physically absurd moves.
+The spring gives me a quick way to tell these uses of physics apart. If I remove the equation from the loss, the fitted curve changes. If I stop calling SGD noise heat, every update stays exactly the same.
 
-## Step 10: physics in reinforcement learning
-
-Reinforcement learning is a good place to see physics as an environment rather
-than as a penalty.
-An agent chooses actions, the environment responds, and the agent slowly learns
-which actions lead to reward.
-
-The simplest story is: "maximize reward." But the environment decides what
-actions are available, what happens after each action, and which shortcuts are
-allowed. Physics changes that environment. It does not necessarily change the
-goal. It changes the routes that are feasible on the way to the goal.
-
-In a physics simulator the physics is simply the environment: a simulated robot
-cannot ignore gravity, so actions that could never work just fail. What
-physics-informed reinforcement learning adds is knowledge handed to the learner.
-That can be a known dynamics model for planning, a reward shaped by energy or
-stability, limits on the action space such as torque limits and safe sets,
-reference motions such as the demonstrations in DeepMimic, or an architecture
-with built-in structure. The aim is sample efficiency and safety, and a smaller
-gap between the simulation and the real machine.
-
-Physics can enter the RL loop through the simulator, the reward, the action
-space, or the model architecture. The goal is not to remove learning. The goal
-is to make the agent spend more of its learning budget on plausible behavior.
-In the landscape picture, the agent may still settle into a good basin, but
-physics reshapes which slopes, ridges, and paths actually exist.
-
-## Step 11: how this connects back to latent space
-
-Latent space is not automatically a physical space. The axes are learned
-representations, not meters or seconds. Still, physics gives useful language for
-thinking about it.
-
-A representation can be thought of as a state. A prompt can move the starting
-state. A conversation can create a trajectory. A set of likely outputs can look
-like a basin. A model's uncertainty can look like spread around a path.
-
-The safe version of the analogy is:
-
-- **State**: the current representation or context.
-- **Flow**: how new input changes the next distribution.
-- **Basin**: a family of likely continuations.
-- **Energy**: compatibility, plausibility, or negative preference.
-- **Noise**: sampling variation, numerical variation, or real uncertainty.
-
-This language is useful as long as we remember which parts are literal and which
-parts are pictures.
-
-## Step 12: the practical takeaway
-
-Physics in machine learning is not one technique. It is a toolbox of ways to add
-structure:
-
-- States and flows describe change.
-- Energy landscapes describe stable outcomes.
-- Constraints make impossible behavior expensive.
-- Conservation laws reduce drift.
-- Symmetries reduce unnecessary learning.
-- Simulators provide structured experience.
-
-The common theme is inductive bias. Physics tells the model what kinds of
-solutions should be easier to learn before it sees all possible examples.
-
-That is the reason the physics analogy is powerful for understanding ML. It
-turns "the model found a pattern" into a more precise question: what state is it
-in, how does it move, what basins are nearby, what constraints shape the path,
-and what laws should it respect?
-
-## Papers behind the mental model
+## Sources
 
 - [Physics-informed machine learning](https://www.nature.com/articles/s42254-021-00314-5)
 - [Physics Informed Deep Learning (Part I)](https://arxiv.org/abs/1711.10561)

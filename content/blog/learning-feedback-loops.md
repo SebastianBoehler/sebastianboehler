@@ -1,242 +1,68 @@
 ---
 title: "Learning Is a Feedback Loop"
-description: "A first-principles guide to active recall, Socratic questioning, feedback, spacing, and neuroplasticity."
+description: "Two groups read the same passage. The group that remembers more after five minutes loses its lead two days later. What would you change about how you study?"
 date: "2026-06-14"
 tags: ["Learning", "Neuroplasticity", "Study Systems"]
 visual: "learning-feedback"
 ---
 
-Most studying feels like input. Read the chapter. Watch the lecture. Highlight
-the sentence. Copy the formula. The problem is that input can feel productive
-without changing much. Familiarity is easy to confuse with learning.
+There’s a point in a proof where I think it’s very easy to fool yourself. You read a line, look at the next one and think, sure, that follows. Now cover the next line. Could you have written it?
 
-Learning starts to work when it becomes a loop.
+Those are two quite different things to ask of your memory. And depending on when you check, you can come away with opposite conclusions about how to study.
 
-You try to produce an answer. You compare it with reality. You notice the gap.
-You adjust the model in your head. Then you return later, before the memory has
-fully disappeared, and try again.
+## Five minutes or a week?
 
-That loop is where study technique meets neuroplasticity, with one caution. The
-behavioral evidence for retrieval, feedback, and spacing is strong. The step
-from there to specific synaptic changes is an interpretation, not something
-those experiments measured. What the brain adapts to is plausibly shaped by
-activity, error, attention, and repetition, not by information merely passing in
-front of your eyes.
+In an experiment by Henry Roediger and Jeffrey Karpicke, students read a short passage. One group read it again. The other tried to write down as much as they could remember, without seeing the answers. Later, both groups took a recall test.
 
-## Step 1: learning begins with a prediction
-
-Before feedback can help, the learner needs something to correct. That means
-making a prediction: answer the question, solve the problem, explain the idea,
-draw the diagram, write the proof, say what should happen next.
-
-This matters because a prediction exposes your current model. If you only read,
-you can miss the fact that your model is vague. If you try to answer, the weak
-spot becomes visible.
-
-That is why active recall works better than passive review. In classic work on
-test-enhanced learning, Roediger and Karpicke found that testing was not only a
-way to measure memory. On delayed tests, prior retrieval produced better
-retention than repeated studying, even when students felt more confident after
-restudying.
+If you were designing a study app and measured success five minutes later, you’d pick rereading. Try changing the delay.
 
 [[visual:testing-effect]]
 
-The uncomfortable part is the useful part. Retrieval creates effort. Effort
-reveals the structure of what you know and what you do not know.
+The difference at a week was 14 percentage points. That’s especially interesting because the students who practised recalling the passage never got feedback on that attempt. Trying to retrieve the material changed what they could retrieve later.
+
+The numbers are the share of ideas recalled from a passage, with 30 students per condition in the first experiment. I wouldn’t take 14 points as a prediction for a maths exam. But I would be quite suspicious of a study method evaluated only at the end of the session.
+
+## Where did the proof go wrong?
+
+Say you’re trying to show that a continuous function has a maximum. You draw a curve on an interval, point at the highest point and stop. Someone tells you that you forgot an assumption. Which one?
+
+Try the function f(x) = x on the open interval (0, 1). Pick any point. Halfway between that point and 1 you’ll find a larger value. The function is continuous and bounded, yet it never reaches a maximum. Now put the endpoints back in. What changed?
+
+That’s the part of Socratic questioning I find useful. A small counterexample tells you exactly where to look. You can go back to the theorem, find the requirement that the interval be closed and bounded, and try to see where the proof uses it.
+
+Hattie and Timperley distinguish feedback on the task, the process and how you check your own work. “You forgot an assumption” helps with this answer. “Try removing one assumption at a time and look for a counterexample” gives you a way to check the next proof yourself. Praise tells you very little about either.
+
+The evidence for retrieval practice is stronger than the evidence for this particular tutoring style. Dunlosky and colleagues rate two related techniques, explaining a step to yourself and asking why a fact is true, as moderately useful. I’d use the questions to find the first mistake, then have the student redo that part.
+
+## When would you try again?
+
+If you can repeat the proof immediately, the last few lines may still be in working memory. Leave it for a while and you have to reconstruct them. Leave it too long and you might have no idea where to start.
+
+In a study with more than 1,350 participants, Cepeda and colleagues found that the best gap between study sessions grew with the time until the test. As a fraction of that time, it actually shrank. The gap was roughly 20 to 40% for a test a week away and 5 to 10% for a test a year away.
+
+Here’s how I’d put those decisions together for one proof. Change one choice and see what you’d learn about your own understanding.
 
 [[visual:learning-feedback]]
 
-## Step 2: feedback closes the gap
+You can do the same thing in biology by drawing a pathway from memory. Compare it with the original, then ask what would happen if one enzyme stopped working. In programming, start with a blank file, run the test and work out which assumption about the API the failing assertion contradicts. Come back later and implement it again.
 
-Feedback is not the same as praise. "Good job" may feel nice, but it often does
-not tell the brain what to change.
+## What changed in the brain?
 
-Useful feedback answers three questions:
+Neuroplasticity covers changes in connections, structure and activity in the nervous system. The tricky part is connecting an observation at that level to a particular study technique. Roediger and Karpicke counted ideas on a page. Their experiment can’t tell us which synapses changed.
 
-- Where am I trying to go?
-- How close am I right now?
-- What should I change next?
+Draganski and colleagues did look at the brain. They reported small structural changes in regions involved in visual motion after adults learnt to juggle. The changes receded when practice stopped. Thomas and Baker (2013) also point out how study design and statistical choices can produce apparent structural effects in training studies.
 
-Hattie and Timperley's review makes this distinction clear. Feedback can be
-powerful, but its effect depends on the type of feedback and how it is aimed.
-Task feedback can correct an answer. Process feedback can improve the strategy.
-Self-regulation feedback can improve how the learner checks their own work.
-Personal praise is usually the weakest because it pulls attention toward
-identity instead of the task.
+I go into that distinction in [Neuroscience and Machine Learning](/blog/neuroscience-and-machine-learning). For studying, there’s a more immediate problem. You can get very good at repeating a mistake. That’s why I’d want a way to check what I’m practising.
 
-So a good learning loop does not say only "wrong." It says:
+## What I’d ask an AI tutor
 
-- This step is wrong.
-- Here is why it is wrong.
-- Here is the smaller concept you need.
-- Try again from this point.
+“Ask me for the assumptions of the theorem. Wait for my answer. If I miss one, give me a function that breaks my version. Let me work out why. Then ask me to prove it for a different interval.”
 
-That last sentence matters. Feedback becomes stronger when it sends the learner
-back into action.
+The interesting test comes when you take the tutor away. In a field experiment with about 1,000 high-school maths students, Bastani and colleagues found that students with a plain GPT-4 interface performed 48% better during practice, then 17% worse on an exam without it, compared with the control group. A tutor designed to give hints and guide the student through the problem removed that observed penalty.
 
-## Step 3: Socratic learning is guided self-correction
+So if I want to know whether the tutor helped, I’d close the chat, wait a few days and hand the student a blank page.
 
-The Socratic method is often described as asking questions. That is too broad.
-Random questions are not enough. The useful version is a sequence of questions
-that makes the learner inspect their own assumptions.
-
-A Socratic tutor does not immediately replace your answer with the correct one.
-It asks:
-
-- What are you assuming?
-- Which part follows from the definition?
-- Can you test that with a simple example?
-- What would make this answer false?
-- Where did the reasoning first become uncertain?
-
-This style works because it keeps ownership inside the learner. The learner is
-not just receiving a finished explanation. They are debugging their own model.
-That builds metacognition: the ability to notice what you know, what you are
-guessing, and where your reasoning is fragile. The evidence here is thinner than
-for retrieval practice. The closest well-tested relatives are self-explanation
-and elaborative interrogation, which Dunlosky and colleagues rate as moderately
-useful, so treat Socratic questioning as a promising way to deliver feedback
-rather than a proven method on its own.
-
-The practical rule is simple: when stuck, ask the next question that reduces the
-search space. Do not ask for the whole solution immediately. Ask for the next
-diagnostic question.
-
-## Step 4: neuroplasticity is not magic
-
-Neuroplasticity means the nervous system can change its activity, structure, or
-connections in response to experience. It includes synaptic plasticity,
-functional reorganization, and other mechanisms. A simple version is: neurons
-and networks that are repeatedly useful become easier to activate later.
-
-For the deeper bridge between synapses, myelin, credit assignment, and machine
-learning, see [Neuroscience and Machine Learning](/blog/neuroscience-and-machine-learning).
-
-But "the brain rewires itself" can become misleading if we treat it like a
-motivational slogan. Plasticity is not automatically good. The brain can also
-learn distractions, fear, bad habits, shallow shortcuts, and wrong procedures.
-
-The direction of plasticity depends on the loop.
-
-If you repeatedly reread without testing yourself, you may train familiarity.
-If you repeatedly solve problems with immediate correction, you train the path
-from cue to action to repair. If you repeatedly explain a concept from memory,
-then compare it with the source, you train retrieval and error detection.
-
-Training studies also show that adult brains can change with practice. For
-example, the classic juggling study by Draganski and colleagues found
-experience-dependent structural changes in visual-motion related brain regions
-after adults learned to juggle. That does not mean every study session produces
-a visible MRI change. It means adult learning is compatible with measurable brain adaptation. Treat
-that evidence with care: the changes were small and transient, receding once
-practice stopped, and critics argue that design and statistical artifacts may
-explain many reported training-related structural effects (Thomas and Baker,
-2013).
-
-## Step 5: spacing gives the loop time
-
-If you repeat something ten times in a row, you can perform it while the answer
-is still warm in working memory. That is not the same as being able to retrieve
-it tomorrow.
-
-Spacing makes the loop harder in the right way. You leave enough time for some
-forgetting, then retrieve again. The next retrieval has to rebuild the path
-instead of copying the previous moment.
-
-This is why good studying often feels slower than bad studying. Rereading is
-smooth. Retrieval is bumpy. Spaced retrieval is even bumpier. But the bump is the signal. It tells the brain that this pattern must be
-recoverable, not merely recognizable.
-
-There is no single best gap. In a study of more than 1,350 people, Cepeda and
-colleagues found that the optimal gap grew with how long the material had to be
-remembered but shrank as a share of that interval: roughly 20 to 40% of the test
-delay at one week, falling to 5 to 10% at one year.
-
-## Step 6: the loop for a real study session
-
-Here is the whole loop in practical form:
-
-- Start with a question, not a highlight.
-- Answer from memory before looking.
-- Compare against the source.
-- Mark the exact gap: missing fact, wrong concept, weak step, or slow recall.
-- Ask one Socratic follow-up that targets the gap.
-- Repair the answer in your own words.
-- Schedule a later retrieval.
-
-For a math proof, the loop might be:
-
-- State the theorem from memory.
-- Try the first proof step.
-- Check where the definition is used.
-- Ask: what assumption makes this step legal?
-- Redo only the broken segment.
-- Reattempt the full proof tomorrow.
-
-For biology, it might be:
-
-- Draw the pathway from memory.
-- Compare it with the diagram.
-- Ask: what would happen if this enzyme failed?
-- Explain the consequence aloud.
-- Re-test next week.
-
-For programming, it might be:
-
-- Implement without looking.
-- Run the test.
-- Read the failing assertion.
-- Ask: what model of the API did I have wrong?
-- Fix the smallest wrong assumption.
-- Rebuild the solution later from a blank file.
-
-## Step 7: how to use AI as a learning loop
-
-AI is useful here if it behaves less like an answer machine and more like a
-feedback system.
-
-Bad use:
-
-- "Explain the whole chapter."
-- "Solve this for me."
-- "Give me notes."
-
-Better use:
-
-- "Ask me one question at a time."
-- "Do not give the answer until I try."
-- "When I answer, identify the first wrong assumption."
-- "Give me a smaller hint, not the full solution."
-- "After I fix it, ask a transfer question."
-
-That turns the model into a Socratic feedback loop. You retrieve, it compares,
-you repair, then it pushes transfer. The value is not that AI explains more words faster. The value is that it can
-keep the loop tight.
-
-There is early evidence that the difference matters. In a field experiment with
-about 1,000 high-school maths students, those who practiced with a plain GPT-4
-interface solved 48% more practice problems but scored 17% worse on a later exam
-without it, while a version prompted to give hints rather than answers removed
-that harm (Bastani and colleagues, PNAS 2025).
-
-## Step 8: what to remember
-
-Learning is not a download. It is controlled self-correction.
-
-The core mechanism is:
-
-- Attempt creates evidence.
-- Feedback identifies the gap.
-- Socratic questioning finds the faulty assumption.
-- Repetition and spacing stabilize the new path.
-- Neuroplasticity is the biological capacity that makes those changes possible.
-
-If a study method avoids effort, avoids feedback, and avoids later retrieval,
-it may feel good while producing weak learning. If it makes you predict,
-compare, repair, and return, it is probably closer to how durable learning
-actually works.
-
-## Sources behind the model
+## Sources
 
 - [Test-enhanced learning: taking memory tests improves long-term retention](https://doi.org/10.1111/j.1467-9280.2006.01693.x)
 - [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266)

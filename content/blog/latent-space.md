@@ -1,6 +1,6 @@
 ---
 title: "Prompt Trajectories in Latent Space"
-description: "A step-by-step visual explanation of how prompts become directions, how generations form clusters, and why model randomness is better understood as a run cloud."
+description: "Change two words in a sentence and the model’s favourite next token changes. Repeat the exact same prompt and the answer can change too. I wanted to see where the two effects come from."
 date: "2026-06-12"
 tags: ["Latent Space", "LLMs", "Visualization"]
 visual: "latent-space"
@@ -8,561 +8,158 @@ image: "/blog/latent-space-projection-clean.png"
 imageAlt: "Axis-free Matplotlib contour plot showing word clusters, prompt paths, and run clouds in a toy latent space."
 ---
 
-Large language models can feel mysterious because we talk to them with words,
-but they do not think in words. They compute with numbers. A prompt enters as
-text, gets split into tokens, and each token is converted into a vector: a list
-of numbers. The model then updates those vectors by looking at the surrounding
-text. So the vector for a word is not just "the word itself"; it is the word in
-this sentence, in this task, with this surrounding context.
+Finish this sentence.
 
-The first useful idea is simple: **meaning becomes a direction in number
-space**. Similar things often end up near each other. Different styles, tasks,
-and levels of detail push the model toward different regions before it starts
-answering.
+**I drove to work in my …**
 
-This is why latent space is useful as a mental model. It lets us stop thinking
-of language as a bag of strings and start thinking of it as geometry.
+I’d guess “car”. A small language model I tried gave it about a 71% chance. The part I found more interesting was the runner-up. It was “usual”.
 
-## Step 1: words become coordinates
+I was thinking of vehicles. The model could also continue with “my usual …” and put off choosing a vehicle for another token. It could even take the sentence somewhere else entirely.
 
-Imagine a map. On a normal map, north-south and east-west are enough to locate a
-city. In a model, there are far more directions. One direction might loosely
-track formality. Another might track whether the text is mathematical or
-metaphorical. Another might track whether the answer should be short or
-careful.
+That’s a small problem for the picture I often use to explain latent space. On a map of related words, I’d expect “truck” and “bicycle” to sit somewhere near “car”. Where would I put “usual”? And why should a map of which words mean similar things tell me how to finish a sentence in the first place?
 
-Start with individual words. "Cat", "kitten", and "pet" should be closer to
-each other than to "compiler" or "interest rate". Not because the model was
-given a dictionary, but because during training those words appeared in similar
-contexts. They were surrounded by related words, used in related sentences, and
-helped predict related continuations.
+## What’s a point on the map?
 
-So the model learns neighborhoods. Animal words form one rough neighborhood.
-Programming words form another. Finance words form another. These neighborhoods
-are not clean boxes. They overlap, stretch, and bend. "Mouse" can live near pets
-or computers depending on context. That is the important part: context can move
-the same word toward a different neighborhood.
+A tokenizer splits text into pieces. A token can be a whole word, part of a word, punctuation or even a space. Each token has an entry in an embedding table. Look it up and you get a vector, a list of numbers that you can think of as coordinates.
 
-## Step 2: similar words form clusters
+Training gives those coordinates some structure. “Kitten” and “cat” occur in many of the same contexts and help predict similar things. It’s quite useful for a model to represent some of what they have in common. The same goes for “gradient”, “loss” and “optimizer”.
 
-A cluster is just a region where related points are close together. In language,
-clusters happen because words and phrases that behave similarly get similar
-vectors. The model learns that "dog" and "puppy" can often appear in similar
-places. It also learns that "gradient", "loss", and "optimizer" belong to a
-different local region.
+Now consider “mouse”. The embedding lookup for the same token returns the same vector whether the text is about a pet or a broken laptop. A few layers into the model, the representations at those two positions can be quite different.
 
-The real model space has thousands of dimensions, so a literal map would be
-misleading. The notebook below keeps the geometry qualitative instead. Choose a
-prompt framing, then move from the learned map to the current contextual state,
-the likely continuation families, and repeated runs. The important comparison
-is what stays fixed and what changes; none of the labels are measured from a
-specific LLM.
+So if someone shows me a plot of a model’s latent space, the first thing I want to know is **what they plotted**. Was it the embedding from the lookup table? The state at a particular position, halfway through the model? An embedding of the entire answer from a second model? Those are different experiments.
+
+The map below is an illustration. I’ve drawn three ways to finish the request “Explain latent space”. Try switching between them with **State** selected. The surface stays fixed and the route changes.
 
 [[visual:latent-space]]
 
-## Step 3: a prompt becomes a path and a point
+The valleys stand for groups of answers that might fit the request. Their height has no measured unit. In particular, the model isn’t minimising a loss as it answers you. I drew the landscape to separate what training has already established from what a few more words can change.
 
-A prompt starts as a sequence. In a decoder-only transformer all prompt tokens are actually processed in one
-parallel pass, and each position is only allowed to look at earlier ones, so "in
-order" is a way of reading the prompt rather than the schedule of the
-computation. Reading it left to right still helps: each added token changes what
-the state at the final position can be. "Explain latent space" starts in one
-region. Adding "to a beginner" pushes the state toward simple language and
-examples. Adding "geometrically" pulls it toward derivation. Adding "as a
-metaphor" pulls it toward imagery.
+## Three different paths
 
-So there are two valid views:
+There are at least three things I could mean by a trajectory through a transformer.
 
-- As input, a prompt is a sequence of tokens.
-- After the model has processed that sequence, the current context can be
-  represented by a hidden state vector. For a specific layer and token position,
-  that vector is a point in representation space.
+- **Through the layers.** Pick one token position and record its hidden state after each layer. You can actually trace those changes in a model you have access to.
+- **Through a prompt.** Stop after “Explain”, then after “Explain latent space”, then after “Explain latent space geometrically”. At the same layer, look at the state of the last position each time. This is the path I’m trying to illustrate.
+- **Through an answer.** Pick a token, append it and ask for the next one. Each choice changes the input to the next prediction.
 
-That is why a useful mental model is a prompt as a **trajectory that ends in a
-state**. The trajectory is the sequence of internal updates caused by the
-tokens. The endpoint is the current context state from which the model predicts
-the next token.
+The second path can give a misleading impression of how much work the computer does. In a decoder-only transformer the positions of the input prompt can be processed in parallel within each layer. A causal mask limits each position to information from itself and earlier positions. We can reason about the prompt one prefix at a time without running the whole model separately for each prefix.
 
-This is not a measured physical path through one fixed map. It is a mental model
-for how each extra token changes the model's next guess. The exact "point" also
-depends on which layer and which token position you inspect, so there is not one
-universal prompt coordinate that all models expose.
-
-The word "trajectory" also hides three different paths. Inside one forward pass,
-a position's hidden state is updated layer by layer; that layer-wise path is the
-one interpretability researchers can actually trace. Across a prompt, the state
-at the final position changes as you append words, which is the path this post
-draws. Across generation, each sampled token extends the context and starts a
-new forward pass. Keep them apart when reading the figures.
-
-The trajectory is not locked inside the first cluster forever. Context usually
-anchors the model near a region, but a strong instruction can move the
-contextual state toward a different neighborhood. "Explain this simply" and
-"now derive it rigorously" can pull the same topic into different answer
-families. The base embedding map is not being retrained; the contextual state is
-being recomputed from the text in front of the model.
-
-## Step 4: a conversation keeps moving
-
-A conversation is a longer trajectory. In many chat systems, each turn is
-read together with the transcript so far. The next user message does not start
-from zero; it is evaluated in the context of the conversation that still fits
-inside the context window.
-
-That means a chat can drift. If the first turn asks for an intuitive
-explanation, later answers are more likely to use examples and plain language.
-If the second turn asks for equations, the likely answer shifts toward formal
-language. If the third turn asks for implementation details, it shifts again
-toward code and systems.
-
-Good conversations often work because each turn narrows the region. Bad
-conversations often fail because the path wanders: the model keeps carrying
-old context, ambiguous intent, or conflicting style pressure.
-
-So a conversation is a balance. It has inertia because earlier turns remain in
-context, but it is not a prison. Later turns can correct, narrow, or redirect
-the path if they are specific enough.
+A conversation adds another wrinkle. A message that barely makes sense on its own can be quite precise once you include the earlier turns. Here’s a short example. Select a request to see one possible reply at that point in the conversation.
 
 [[visual:conversation-drift]]
 
-## Step 5: attention decides what context matters now
+The word “that” is doing a lot of work. If the original explanation drops out of the context window, a later request to make “that” precise can lose its reference. Keeping the original explanation in view gives the model a chance to use it. How does it decide which part matters?
 
-There is one more mechanism between "the context is in the model" and "the
-model predicts the next token": attention.
+## What attention can carry forward
 
-A transformer does not simply average the whole prompt into one static point.
-It keeps a representation for each token position. In each attention layer, a
-token can look at other tokens and mix in information from them. Technically,
-the model makes queries, keys, and values. A query from the current position is
-compared with keys from earlier positions. That comparison produces attention
-weights. Those weights decide how much value information flows from those
-earlier tokens into the current token's representation.
+Imagine pasting in an article about cars, planes and ships. At the end you ask why a wing generates lift. Then you try the same article with a question about how a hull displaces water.
 
-So if the context contains an article about cars, planes, and ships, then the
-question you append matters a lot. A question like "Why do wings generate lift?"
-can make the current token states draw more from the plane-related parts. A
-question like "Why does a hull displace water?" can draw more from the
-ship-related parts. The full context is available, but the model does not use all of it equally for
-every next-token decision. Information only flows forward in a decoder-only
-model: the article's tokens never see the question that follows, so it is the
-question's positions that do the re-weighting.
+In a causal transformer the article comes first. Its token positions can’t see either question. The representations at those positions can therefore be identical in both runs. It’s the later positions that can use the article differently.
 
-This is why "where the whole input lies in latent space" is still too simple.
-The model is not only asking:
+In an attention head, the current position supplies a **query**. Each position it can see supplies a **key** and a **value**. Comparing the query with the keys gives a set of scores. After scaling and normalising those scores, the head uses them as weights in a sum of the values. That gives the current position a way to bring forward information from earlier in the text.
 
-- what is the general topic of the context?
+Different heads can pick up different relationships. Feedforward layers transform the result, and residual connections carry information from one layer to the next. By the end, the vector at the last position has been shaped by the whole sequence available to it.
 
-It is also asking:
+That’s the hidden state I’m interested in for the next token. A plot of attention weights alone can’t tell me why “usual” ended up second. For that I’d also need to account for what the values carried, how later layers used them and how the model scored the alternatives.
 
-- which earlier tokens matter for this exact next token?
-- which instruction is currently active?
-- which examples, definitions, or constraints should be copied into the current
-  state?
+## From a vector to a probability
 
-Attention is the mechanism that lets the prompt re-weight the context. The
-result is still a contextual state vector, but that state has been built by
-selectively routing information from the sequence, not by treating the entire
-article as one undifferentiated blob.
+The last part of the calculation is surprisingly easy to write down. Call the final state h and a candidate token’s output vector w. Ignoring a possible bias, its score is the dot product **w · h**. That score is called a logit.
 
-That contextual state is what this post means by **hidden state**. It is not
-the raw word embedding anymore. A raw embedding is closer to "what this token
-usually means." A hidden state is closer to "what this token or current
-position means after reading this whole context." It has already been shaped by
-attention, feed-forward layers, position information, and the surrounding
-tokens.
+A dot product depends on the lengths and alignment of the two vectors. It answers a different question from the distance between two words in the input embedding table. Even a perfect map of semantic similarity would be missing the current sentence.
 
-For next-token prediction, the most important hidden state is usually the state
-at the current final position: the place where the model has integrated the
-prompt and is ready to predict what comes next. You can think of that state as
-the endpoint of the context trajectory. It is a point in a model layer's
-representation space, but it is a point that was constructed from the whole
-sequence.
+To see the difference, compare these two prompts.
 
-This also explains why a long context does not control the next token only by
-its broad topic. If an article mentions cars, planes, and ships, the appended
-question changes the final hidden state by changing which earlier tokens become
-relevant. The continuation is controlled by the context as routed through
-attention, not by a single static "article location."
+- I **drove** to work **in** my …
+- I **rode** to work **on** my …
 
-Attention is also not a perfect human-style explanation of what the model
-"cares about." Different heads and layers track different patterns, and the
-final answer also depends on feed-forward layers and the output projection. But
-as a first mental model, attention explains why the appended question can steer
-which parts of a long context shape the next prediction.
-
-## Step 6: the model predicts a distribution
-
-The model does not choose one next word directly. It produces a probability
-distribution over possible next tokens. In plain language, it says: these next
-tokens are likely, these are unlikely, and these are almost impossible in this
-context.
-
-This is where the starting point matters. The prompt has already moved the
-model into a region before the first output token is sampled. A bare prompt like
-"explain latent space" leaves many directions open. A beginner prompt makes
-examples and analogies more likely. A coding prompt makes implementation details
-more likely. A poetic prompt makes metaphor more likely.
-
-But here is the subtle part: **nearby in representation space does not
-automatically mean high next-token probability**.
-
-Imagine the context is:
-
-> I drove to work in my
-
-The token "car" might be likely. Words like "bicycle", "motorbike", "truck",
-and "vehicle" may live near it in a rough semantic neighborhood because they
-are all transport words. But that neighborhood is not the whole decision. The
-model has just built a contextual state from the exact phrase "I drove to work
-in my". Attention has routed information from the relevant earlier tokens into
-that state: "drove", "to work", and especially the phrase "in my" matter for
-what can naturally come next.
-
-So "bicycle" can be semantically close to "car" and still be much less likely
-here, because the context usually wants "in my car" rather than "in my bicycle".
-If the sentence were "I rode to work on my", attention would build a different
-contextual state and "bicycle" would become much more compatible. The semantic
-cluster did not disappear; the prompt changed which parts of that cluster are
-usable for this exact continuation.
-
-So the visual should be read like this:
-
-- The starting context changes the hidden state.
-- Attention decides which earlier tokens matter for the current prediction.
-- That contextual state is compared against many possible next tokens.
-- Semantically nearby tokens often become plausible alternatives, but only if
-  they also fit the active context.
-- The actual probabilities also depend on syntax, phrasing, frequency, task
-  instruction, and the exact conversation so far.
-
-The model's final next-token probabilities are produced by a learned projection
-and softmax, not by simply choosing the geometrically nearest word on a 2D map.
-Geometry still matters, but it is a different geometry: a token's score is the
-dot product of the final hidden state with that token's output vector, so what
-counts is alignment with an output direction, not distance to a neighboring
-word. The map is useful because it shows neighborhoods of related meaning. It is
-misleading only if we pretend distance alone is the probability rule.
-
-One more step makes this clearer. After the prompt has been processed, the
-model has a contextual hidden state for "what should come next here?" That state
-is used to score many candidate tokens. You can loosely imagine each possible
-token having an output direction, and the current hidden state asking: "how
-compatible is this token with the context right now?"
-
-Those scores are called logits. The model then turns logits into probabilities
-with softmax. The highest score is not always the only reasonable continuation.
-Several tokens may be plausible for different reasons: meaning, grammar, style,
-frequency, task instruction, or the conversation so far. Sampling chooses one
-token from that probability distribution. Then the chosen token is appended to
-the context, the model recomputes the next hidden state, and the process repeats.
-
-So the continuation is not:
-
-- find the closest word in semantic space,
-- output that word,
-- move to the next closest word.
-
-It is closer to:
-
-- use attention and feed-forward layers to turn the whole sequence into a final
-  hidden state,
-- score every possible next token against that final state,
-- convert scores into a distribution,
-- sample or choose one token,
-- feed that token back into the context and continue.
-
-This is why "car" can beat "vehicle" after "I drove to work in my", even if
-both words live near each other semantically. The model is not asking only
-"which token is nearby?" It is asking "which token best continues this exact
-sentence, in this exact conversation, under this decoding setting?"
-
-If the settings are fixed, the weights are fixed, and the computer repeats the
-same calculation exactly, this landscape of possibilities is the fixed part.
-The model is not confused. It has assigned scores to the possible next tokens.
-
-The notebook below changes only the verb and preposition in one sentence. Its
-scores are real: they come from a small open model (Qwen2.5-0.5B-Instruct) run
-on both prompts. Move through the five stages to see the wording change shift
-the scores, the probabilities over the whole vocabulary, and the token that gets
-appended. At the probability stage you can also turn the temperature.
+I used Qwen2.5-0.5B-Instruct on a CPU with 32-bit floating point arithmetic, feeding it the raw text without a chat template. The next figure uses the scores from those runs. The table button opens the top 64 tokens. The rest of the vocabulary is stored as a histogram so the browser can approximate the probabilities as you change the temperature.
 
 [[visual:prompt-distribution]]
 
-## Step 7: reasoning can be text or hidden state
+At temperature 1, “car” gets 70.7% after “drove … in”. “Usual” gets about 4.2%, “truck” just under 1% and “bicycle” about 0.13%. Change the wording to “rode … on” and “bicycle” gets 43.2%, followed by “bike” at 29.3%.
 
-Chain-of-thought reasoning is the familiar version: the model writes
-intermediate steps as ordinary text before giving the final answer. This can
-help because each written step becomes part of the context. The model can look
-back at its own scratchpad, catch local mistakes, and decompose a problem into
-smaller moves.
+The scores explain how large a change that is. With the first wording, the gap between the two leading logits is 16.845 − 14.015 = 2.830. With the second, it’s 17.010 − 16.622 = 0.388.
 
-But a written chain of thought is also expensive. Every intermediate word has
-to be decoded, stored in the context, and then attended to later. Many tokens
-are there for human-readable grammar: "therefore", "next", "we can see", and so
-on. They make the reasoning inspectable, but they are not always the most
-compact form of the computation.
+For a positive temperature T, softmax gives each token a weight **exp(score / T)** and divides by the sum of those weights over the vocabulary. When you compare two tokens, that denominator cancels. Their probability ratio is just **exp(gap / T)**.
 
-Latent reasoning asks a different question: what if some intermediate reasoning
-steps stay in continuous hidden-state space instead of being converted into
-visible words? In a normal language model, a hidden state is usually projected
-into logits, decoded into a token, appended to the context, and then processed
-again. Latent-reasoning methods try to feed some hidden states or soft
-representations forward directly, using them like internal scratchpad states.
+At T = 1 the first pair is about 17 to 1. The second is about 1.47 to 1. You can work that out from two scores alone. To get the absolute probability of “car”, though, you need to know how much weight all the other tokens get.
 
-That can be more token-efficient because one vector can carry information that
-would take many words to spell out. It can also avoid committing too early to
-one exact sentence. A text chain has to choose a discrete path: token, token,
-token. A continuous state can, at least in principle, keep several partial
-possibilities alive before the model commits to words.
+## Where did the probability go?
 
-Recent work explores this directly. Coconut, for example, treats the last
-hidden state as a "continuous thought" and feeds it back as the next input
-embedding instead of immediately decoding it into text. SoftCoT and
-SwiReasoning explore related soft or switchable reasoning modes. The practical
-idea is not that natural language reasoning disappears. It is that a model can
-mix modes: use visible chain-of-thought when human-readable working memory is
-useful, and use latent computation when compact internal search is enough.
+Take the first sentence and raise the temperature from 1 to 2. “Car” is still at the top. Its probability falls to about 3.5%. All the tokens outside the five shown now account for roughly 94% between them.
 
-There is a tradeoff. Visible chain-of-thought costs tokens, but it gives humans
-something to inspect. Latent reasoning can be more efficient, but it is harder
-to monitor. Also, written chain-of-thought is not guaranteed to be a faithful
-transcript of the model's real causes. It can be a useful scratchpad, a
-rationalization, or both. So the safe mental model is:
+I think that’s easy to miss if you only look at a list of the most likely words. Raising the temperature helps a huge number of low-scoring alternatives a little each. Together they can take most of the probability.
 
-- **Hidden state reasoning** is the model's internal vector computation.
-- **Chain-of-thought** is reasoning externalized into language tokens.
-- **Latent reasoning methods** try to do more of the intermediate work before
-  paying the cost of text.
-- **Final answers** are still sampled token by token unless the whole interface
-  changes.
+The figure also gives the entropy in bits. If the entropy is H, then 2 raised to the power H tells you how many equally likely choices would give the same entropy. Those are the “effective choices” beside the slider. The model can have a vocabulary of more than 150,000 tokens and behave, by this measure, as if it had only a handful of choices.
 
-This fits the latent-space picture. Natural language is a narrow channel
-through the model's space. It is useful because humans can read it. It is
-inefficient because every idea has to squeeze through discrete tokens. Latent
-reasoning keeps some work in the wider continuous space, then only decodes when
-the model needs to communicate.
+Select **Sample** to draw the next token 24 times. Each draw starts from the same unfinished sentence. Generating 24 consecutive tokens would be a different experiment. After choosing “usual”, the model would be scoring continuations of “I drove to work in my usual”. After choosing “car”, it might be ready for a full stop.
 
-## Step 8: generation samples a path
+## Why write out intermediate steps?
 
-Text generation turns that probability distribution into one actual token, then
-adds that token back into the context and repeats the process. Each chosen token
-changes the next set of probabilities. After many steps, a whole answer has been
-built one token at a time.
+When a model writes down part of a calculation, it can use that text on the next step. If it has already worked out the time a train arrives, a later position can refer back to that time to check a connection. This is one reason chain-of-thought prompting can help.
 
-Temperature and related settings control how adventurous this sampling is. Lower
-temperature concentrates probability on already likely tokens. Higher
-temperature spreads probability mass across more alternatives. In the next-token figure above, move the temperature slider and watch
-probability leave the top token and spread into the long tail. In the measured
-example, raising the temperature from 1 to 2 drops "car" from 71% to 3.5% and
-puts about 92% of the probability on tokens outside the ten words shown.
+There’s a cost. Every intermediate token has to be generated, stored and made available to later positions. It also forces the model to commit to a particular sequence of words. Could it carry some of that work forward as vectors?
 
-## Step 9: repeated runs form a cloud
+Coconut feeds the last hidden state back as the next input embedding for some intermediate steps. SoftCoT explores continuous intermediate representations, and SwiReasoning explores switching between latent computation and text. These are specific changes to how the model reasons. Every ordinary transformer already computes hidden states.
 
-If you run the same prompt many times, you may not get one perfect point. You
-get a distribution over possible strings. If you embed those generated answers
-and plot them, you can think of the result as a **run cloud**.
+The trade-off I care about is what you can check. An intermediate calculation in text costs tokens, but I can redo the arithmetic. A vector is harder to inspect. Even a convincing written explanation can leave out what actually influenced the answer, so being able to check a step and being able to explain the model’s behaviour are separate things.
 
-There are two different reasons this can happen. The first is intentional:
-sampling and temperature ask the decoder to choose among plausible tokens. The
-second is unintentional: even with nominal sampling disabled, a production
-serving system can introduce tiny numerical differences before the decoder makes
-its choice.
+## What if we always take the highest score?
 
-So the densest part of the run cloud is the kind of answer the system most often
-produces under those settings and serving conditions. The width of the cloud is
-how much practical variation you should expect. Some prompts create tight
-clouds: many runs say almost the same thing. Other prompts create wider clouds:
-runs drift into different examples, styles, or reasoning paths.
+At temperature zero the usual convention is greedy decoding. Pick the highest logit. If the weights, input, arithmetic and tie-breaking rule stay identical, the same token wins every time.
 
-## Step 10: randomness has layers
+There’s a good example of how much is hidden in that “if”. Thinking Machines Lab asked Qwen3-235B-A22B-Instruct-2507 to tell them about Richard Feynman 1,000 times at temperature zero. They got 80 distinct completions. All 1,000 agreed for the first 102 tokens. At token 103, 992 continued with “Queens, New York” and eight with “New York City”.
 
-"Randomness" is too blunt. Several layers can contribute to the spread:
+Their explanation involves **dynamic batching**. On a busy server, your request might run beside a different set of requests each time. A different batch shape can change which implementation of an operation runs and the order in which it adds numbers. Floating point addition is sensitive to that order.
 
-- **Sampling variance**: the decoder intentionally chooses among plausible next
-  tokens.
-- **Numerical variance**: floating point addition is not associative, so summing
-  the same numbers in a different order changes the last bits of the result.
-- **Serving variance**: batching, kernels, hardware, model versions, and backend
-  configuration can change whether repeated calls are exactly reproducible.
+The calculation for a given batch can be deterministic throughout. What changes between calls is the batch. When the researchers used kernels designed to give the same results across batch sizes, all 1,000 completions matched.
 
-So there are two things to keep separate: the probabilities the model computes,
-and the run cloud you observe when the system actually generates answers.
+How big a numerical change would you need to see a different word? For “car” versus “usual” you’d have to overcome a lead of 2.83 logits. In a longer answer, sooner or later you might get a much closer call.
 
-There is an important practical result here. A deployed model can sometimes
-produce different answers even when the requested temperature is zero. That
-does not mean the model contains a little random creature making choices. The
-cleaner explanation is that real serving systems can change the exact
-computation. Thinking Machines Lab argues that the central culprit is often
-dynamic batching. Your request may be processed alone in one run and beside
-other requests in another run. If the kernels are not **batch invariant**, the
-same request can receive slightly different numerical results when the batch
-shape changes. This is not just "the model decided randomly." It is an implementation-level
-perturbation: floating point arithmetic, reduction order, kernel shape, and
-server load affect the logits by a tiny amount.
+## A decision separated by 0.0417 logits
 
-Their argument is not the popular one that parallel threads race each other and
-add numbers in a random order. For a fixed batch the forward pass is
-deterministic; what changes between calls is the batch a request lands in, and
-with it the order in which the sums are done. In their test, 1,000 completions
-of one prompt at temperature 0 from Qwen3-235B contained 80 unique texts. They
-were identical for the first 102 tokens and split at token 103 (992 continued
-"Queens, New York", 8 "New York City"). With batch-invariant kernels, all 1,000
-were identical.
+In one 240-token greedy answer from the small Qwen model, eight positions had a gap below 0.1. At token 59, after “… space is a way of representing”, the model had “data” and “the” only 0.0417 logits apart.
 
-Those differences are usually tiny. Most of the time they do not matter. But if
-two next-token choices are almost tied, a tiny logit difference can flip which
-token wins. After that first different token, generation is autoregressive: the
-new token is added back into the context, so the next prediction is now made
-from a slightly different state. A tiny branch can become a visibly different
-answer.
+I also compared two numerical formats on the same tokens. Switching from fp32 to the lower-precision bf16 shifted the leading logits with a standard deviation of about 0.071. The 99th percentile of the absolute shift was about 0.19. On this CPU, using a batch of one or seven in bf16 gave identical results. The precision comparison gives me a scale to experiment with. It doesn’t reproduce the batching effect in the Feynman example.
 
-The boundary test below uses real scores from the same small model. In one
-measured answer of 240 greedy tokens, 8 steps had a gap under 0.1 between the
-top two logits, while running the same tokens in bf16 instead of fp32 moved the
-leading logits by about 0.07. The figure first isolates one decision (gap and
-noise sliders), then asks how many such decisions a whole answer contains. It is
-a worst case: it assumes fresh independent noise at every step, while real
-servers repeat the same few batch configurations, so real outputs cluster more.
+Try the close call below, then switch to “car vs usual”. Leave temperature at zero to isolate the effect of changing the scores.
 
 [[visual:nondeterminism-boundary]]
 
-So the useful picture is not "the model jumps randomly across latent space."
-It is more like this:
+Each dot in **100 runs** represents one simulated decision between two tokens. I add independent Gaussian noise with standard deviation σ to each score. Their difference then has standard deviation √2 × σ. **Flip odds** shows how often that noise would be enough to reverse a greedy choice as you widen the gap.
 
-- The same prompt lands in almost the same region each time.
-- Sampling can deliberately choose different plausible tokens.
-- Implementation nondeterminism can create a small cloud around the same state
-  even when nominal temperature is zero.
-- If the cloud is far from a decision boundary, every run looks the same.
-- If the cloud crosses a boundary between two near-tied continuations, runs can
-  branch.
-- Once a branch starts, later tokens can amplify the difference.
+**Gaps** shows the actual measurements at all 240 positions. **Answer** asks a different question. How likely is it that we’ve already chosen a different token by this point?
 
-Some researchers call the observed hidden randomness at nominal temperature
-zero a kind of **background temperature**. That phrase is useful because it
-keeps the two knobs separate: the temperature you ask for, and the effective
-variation created by the serving system.
+For each position, take the probability of keeping the original token. Multiply those probabilities up to the position you care about. Subtract that product from one and you get the probability of having left the original sequence at least once.
 
-There is also a separate kind of noise during training. Stochastic gradient
-descent trains the weights by looking at mini-batches of data, so the training
-path can wiggle through the loss landscape. That is different from generation
-time. During a normal chat, the weights are already fixed. The noise you see is
-mostly about decoding choices and serving details, not the model learning a new
-valley while it answers.
+The model only needs the measured gaps up to the first change. After that, we don’t know which scores we’d see because the context has changed. We can still say that the two strings differ.
 
-## Step 11: small experiments make the cloud visible
+That calculation assumes fresh independent perturbations at every position and ignores candidates below second place. A real server can reuse the same few batch configurations. In the Feynman experiment, the most common completion occurred 78 times. I wouldn’t use the percentage in the figure to predict how often a particular API will give you a different answer.
 
-The simplest experiment is not to prove what happens inside a specific GPU. It
-is to measure the outside behavior. Send the exact same prompt many times, keep
-the model, temperature, and settings fixed, then compare the outputs. Count how
-often the text is identical. If it differs, find the first token or word where
-the runs diverge. That first divergence is the boundary you are looking for.
+## What I’d measure on an API
 
-The repo includes a small code artifact for that style of test in
-`experiments/llm-nondeterminism`. The Python script generates the boundary effect plots locally, and a second
-script, `measure_logits.py`, produces the real numbers behind the figures above:
-next-token scores, the gap between the top two scores at every step of a greedy
-answer, and the size of bf16 noise. The API collector records repeated completions as JSONL
-and prints a compact summary. If repeated temperature-zero runs still produce
-multiple unique outputs, that is evidence of serving-level variation. Higher
-temperature runs mostly measure intentional sampling.
+Send exactly the same request several times. Keep the model version, prompt, temperature and other decoding settings fixed. Save the responses, count distinct strings and find the first place where they diverge. If you have token IDs, compare those directly. Otherwise a word comparison is a useful first pass.
 
-The experiment is deliberately modest. It cannot see the model's true latent
-space, and it cannot prove which GPU kernel caused a difference. What it can do
-is make the run cloud concrete: same prompt, same settings, observed output
-spread.
+I put the code in [experiments/llm-nondeterminism](https://github.com/SebastianBoehler/sebastianboehler/tree/master/experiments/llm-nondeterminism). The local boundary experiment isolates a score reversal. The script measure_logits.py generates the measurements used here. The API collector saves completions as JSONL and reports where the words first differ.
 
-## Step 12: skills are context engineering
+If you embed the complete responses and plot them, you get a cloud of points. Two strings that differ in punctuation can land close together. Two that disagree about a fact might also land close together. I’d keep the original text beside the plot, especially if the difference I care about is a number or a name.
 
-A skill is a structured way to add context before the model has to decide what
-to do. It might include definitions, procedures, examples, constraints, file
-paths, style rules, or domain vocabulary. That extra context changes the start
-point.
+Some researchers call the residual variation at a requested temperature of zero **background temperature**. It’s a useful reminder to distinguish the setting you send from the variation you observe. A collection of API responses alone can’t identify which kernel ran. And the noise from mini-batches during [training](/blog/physics-in-machine-learning) is a separate question again. In these experiments the weights stay fixed.
 
-In agent systems, "skill" often means something more specific than a prompt
-snippet: a file, workflow, tool contract, or memory surface that the harness can
-load when the task calls for it. That system-level version is covered in
-[Context Engineering for Agents](/blog/context-engineering-for-agents). Here,
-the important point is simpler: loaded context changes the state from which the
-model predicts.
+## What a prompt can change
 
-In the latent-space picture, a skill does not make the model smarter by itself.
-It steers the model closer to the region where the useful answer already lives.
-It narrows the distribution. It makes irrelevant continuations less likely and
-domain-specific continuations more likely. The model has not learned new
-weights. It is using the text you gave it as steering information.
+If I ask for an intuitive explanation and then add a few worked mathematical examples, I’ve changed both the information available to the model and the kind of answer I’m showing it how to give. A skill file, a retrieved document or a tool result can do the same thing. I wrote more about how an agent decides what to load in [Context Engineering for Agents](/blog/context-engineering-for-agents).
 
-This is why context engineering matters. You are not only asking a question.
-You are shaping the state from which the model predicts. A weak context leaves
-the model high on the landscape, where many paths are plausible. A strong
-context places it near a basin: a region where the next steps are more coherent,
-more specific, and less likely to wander.
+[Research on function vectors](https://arxiv.org/abs/2310.15213) provides a particularly interesting comparison. The authors identify a small set of attention heads carrying information about a task. Adding a vector derived from those activations to a middle layer can get the model to carry out the task even in a different context or without demonstrations.
 
-The phrase "local minimum" is useful only as a metaphor. During a chat, the
-model is not training its weights or literally optimizing into a minimum. The
-weights are fixed. What changes is the hidden state and the probability
-distribution. If we draw a landscape where valleys mean "answers the model is
-more likely to give", then a basin means a region of likely continuations. No
-optimizer is rolling downhill during normal generation; the landscape is just a
-picture for the probabilities.
+That’s a direct intervention on activations. A normal prompt goes through the tokenizer and the full model. I wouldn’t assume that every instruction adds one clean direction to the hidden state. What the experiment shows is that changing the state can affect which operation the model performs.
 
-Different initial contexts can therefore lead to completely different clusters
-of outputs. The same user can ask about latent space as a beginner, as a
-mathematician, as a programmer, or as a writer. Those are not tiny wording
-changes. They are different start points, and they pull the conversation toward
-different answer families.
+There’s a practical consequence for agents, too. Text from a document and instructions from a user can both affect the next action. If the model treats an instruction inside an untrusted document as part of its task, you have a prompt injection problem.
 
-This is the useful version of the physics analogy: a prompt or skill is not a
-new law of nature, but it can act like a constraint on the answer space. It
-reduces the directions that are plausible, the same way a physical simulator or
-reward constraint reduces useless moves for an RL agent.
+I keep coming back to “usual”. If I were testing whether a prompt gets a model to name a vehicle, I could easily count that token as a failure. Give it one more word and it might say “usual car”. For a question about the next token, I’d look at the scores. For a question about whether the prompt works, I’d read a set of finished answers.
 
-### Inputs are both data and control
-
-The deeper principle is that inputs do not merely give a language model
-information. They also configure its computation. Instructions,
-demonstrations, retrieved documents, tool output, and quoted text all change
-hidden states and attention patterns. Each can shift which behavior the model is
-prepared to execute next.
-
-[Research on function vectors](https://arxiv.org/abs/2310.15213) gives a concrete
-causal example. The authors extract compact task representations transported by
-a small set of attention heads. Adding one of these vectors to a middle-layer
-hidden state can make a model execute the represented task in zero-shot or
-unrelated contexts. The intervention changes activations directly, but it shows
-that a shift in internal state can do more than change the topic or tone: it can
-invoke a behavior.
-
-Ordinary prompts influence those activations indirectly, through tokens and the
-model's full computation. That distinction matters. The function-vector result
-does not prove that a prompt adds one clean vector, or that every instruction
-uses the same mechanism. It does support the broader picture of input as a way
-to steer internal computation.
-
-This is also the foundation of prompt injection. Transformers have no inherent
-trust boundary separating "instructions" from "data"; both arrive through the
-same token channel. An untrusted document or tool result can therefore contain
-text that pulls the model away from the intended task and toward an attacker's
-task. Helpful context engineering and malicious prompt injection use the same
-general property: input changes state. They differ in authorization and intent.
-
-## Step 13: prompts steer regions
-
-This changes how prompt engineering should feel. A prompt is not a magic spell.
-It is a steering function. It pushes the model toward a region, a style, and a
-range of likely continuations.
-
-A strong prompt is therefore not just one that produces a good answer once. It
-is one whose run cloud stays inside the region you want. If the cloud is wide,
-you either accept variety, lower the sampling spread, add constraints, or break
-the task into smaller steps.
-
-The main takeaway: latent space is a way to reason about direction. Prompts
-change the model's internal state, conversations change the context, decoding
-samples from the resulting probabilities, and repeated runs reveal the cloud of
-answers the model is likely to produce.
-
-## Papers behind the mental model
+## Sources
 
 - [Distributed Representations of Words and Phrases and their Compositionality](https://arxiv.org/abs/1310.4546)
 - [How Contextual are Contextualized Word Representations?](https://arxiv.org/abs/1909.00512)

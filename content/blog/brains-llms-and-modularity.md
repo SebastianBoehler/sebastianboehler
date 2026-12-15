@@ -1,311 +1,89 @@
 ---
 title: "Why Brains and LLMs Both Become Modular"
-description: "A careful walk from brain networks to dense LLM circuits, MoE models, and the deeper idea that modularity may be a solution to interference."
+description: "If you change the units a language model uses for arithmetic, what else breaks? A study of six dense models puts a number on the answer."
 date: "2026-07-01"
 tags: ["LLMs", "Neuroscience", "Mechanistic Interpretability", "MoE"]
 ---
 
-The easy version of the brain and machine learning analogy is usually wrong.
-A biological neuron is not a transformer neuron. A synapse is not just a scalar
-weight. The brain does not run ordinary backpropagation through a PyTorch graph.
+A detective is trying to work out whether a witness is lying. You have to follow who said what, work out what the witness could have known and check whether someone could have made it across town in six minutes.
 
-But there is a better comparison at a higher level:
+It’s one paragraph. You can get the grammar right and the physics completely wrong.
 
-What kind of structure does an intelligent system develop when it has to solve
-many different kinds of problems?
+What I’d like to know is how much of the same machinery a language model uses for each part. If I interfere with the units it needs to reason about speed, will it also have trouble working out who knew what?
 
-That is why the recent preprint [Modular Cognitive Architecture Emerges in Large
-Language Models](https://pengrui-han.github.io/LLM_Modularity_Page/assets/paper.pdf)
-is interesting. It does not simply say "LLMs are like brains." The more careful
-claim is that brains and dense LLMs, despite being optimized in radically
-different ways, appear to develop a similar kind of functional separation.
+That’s why I found the preprint [Modular Cognitive Architecture Emerges in Large Language Models](https://pengrui-han.github.io/LLM_Modularity_Page/assets/paper.pdf) by Han, Andreas, Fedorenko and de Varda interesting. The authors do a version of that experiment. They find a much bigger effect when the two tasks belong to the same domain.
 
-Brains separate language, formal reasoning, social reasoning, and physical
-reasoning into partially distinct networks. The paper asks whether LLMs do
-something analogous internally.
+## Why compare a transformer with a brain?
 
-The answer appears to be yes, with caveats.
+In humans, some networks respond particularly strongly to language. Demanding formal tasks recruit parts of the multiple-demand network. Reasoning about other people’s beliefs involves regions associated with theory of mind. There’s also evidence for regions involved in intuitive physical reasoning. These networks communicate, and a problem like the detective story can draw on several at once.
 
-## Step 1: what modularity means
+It’s hard to tell from a brain alone why that organisation develops. Evolution, development, energy use and the physical cost of connecting cells all constrain the solution. A dense transformer trained to predict tokens has a very different set of constraints. Every token goes through the same stack of layers. Nobody had to set aside part of that stack for buoyancy or grammar.
 
-Modularity means that different parts of a system specialize for different
-kinds of work.
+If you still find a similar division of labour, it’s worth asking what computational problem both systems might be solving. First you need a definition of specialisation that you can actually test.
 
-That sounds obvious until you ask what the alternative is. A system could use
-the same distributed pool of units for everything. Every problem would be solved
-by heavily overlapping resources. Some overlap is useful, but total overlap
-creates a problem: computations start interfering with each other.
+## Finding the units that matter
 
-If the same internal machinery handles grammar, arithmetic, belief attribution,
-and intuitive physics, then updates or activity patterns that help one domain
-can damage another. A clean system needs both sharing and separation.
+The authors start with 46 tasks. The four groups come from the neuroscience literature.
 
-The human brain seems to do this. Language processing uses a language network.
-Demanding formal tasks recruit the multiple-demand network. Thinking about
-other minds uses theory-of-mind regions. Intuitive physical reasoning recruits
-physical-reasoning regions.
+- **Language** includes agreement, anaphora, negative polarity, word categories and applying a morphological rule to a made-up word.
+- **Formal reasoning** includes arithmetic, logic, code, sorting, sequences and equations.
+- **Physical reasoning** includes buoyancy, elasticity, solubility, stability, temperature and motion.
+- **Social reasoning** includes beliefs, goals, emotions, relationships and judgements about appropriate behaviour.
 
-These are not sealed boxes. Real brains are interactive. But the broad
-organization is not random either. Some cognitive work is repeatedly routed
-through partly separable systems.
+For each task they construct pairs of inputs. Change a grammatical cue or an operand and the correct continuation changes. They keep pairs where the model gets both versions right. Depending on the model, that leaves between 35 and 46 usable tasks.
 
-## Step 2: why LLMs make this question sharper
+Now take one hidden unit in a transformer’s feedforward network, also called the multilayer perceptron or MLP. How much does its activation change between the two inputs? And how sensitive is the model’s preference for the correct answer to a change in that activation?
 
-Brains are biological systems. They are shaped by evolution, development,
-embodiment, energy cost, cell biology, and a lifetime of interaction with the
-world. If the brain is modular, that modularity could be there for many reasons.
+Attribution patching combines those two pieces of information to estimate the unit’s contribution. For each task the authors keep the top 0.1% of positively attributed units across layers. Attention heads aren’t part of this selection.
 
-Maybe modularity is useful for computation. Maybe it is mainly a side effect of
-biological constraints. Maybe it is both.
+They repeat the analysis on six instruction-tuned, open-weight models, ranging from 24 to 123 billion parameters. These are Mistral-Small-24B, Qwen2.5-32B, OLMo-2-32B, Llama-3.1-70B, Qwen2.5-72B and Mistral-Large-123B.
 
-LLMs give us a second kind of system to compare against. They are not evolved
-animals. They are trained with gradient descent to predict tokens across huge
-text corpora. They do not have a metabolic budget in the biological sense.
-They do not have cortical tissue. They do not grow up inside a body.
+## What happens when you intervene?
 
-So if dense LLMs still develop functional modularity, the explanation cannot be
-only "biology made it that way."
+One way to compare two tasks is to count the units they share and divide by the number of distinct units in either set. That’s the Jaccard index. The average was 12.9% within a domain and 3.0% across domains. All six models showed the same ordering. Within-domain averages ranged from 11.1 to 14.2%, compared with 2.3 to 3.5% across domains.
 
-That does not prove modularity is a universal law of intelligence. But it makes
-the hypothesis more serious.
-
-## Step 3: how the paper tests it
-
-The paper studies 46 tasks across four cognitive domains:
-
-- Language: agreement, anaphora, negative polarity items, hypernymy, and a wug-style morphology task.
-- Formal reasoning: arithmetic, logic, code, sorting, sequence completion, and equations.
-- Physical reasoning: Newtonian prediction, object properties, buoyancy, elasticity, solubility, speed, stability, and temperature.
-- Social reasoning: beliefs, goals, emotions, social relations, interactions, appropriateness, and morality.
-
-For each task, the authors build minimal pairs. A prompt and a slightly modified
-version have different correct continuations. For example, a grammatical cue,
-an arithmetic operand, a physical property, or a social situation changes, and
-the right answer flips.
-
-Then they use attribution patching to ask which MLP units matter for the model's
-choice. In simple terms, a unit matters when two things are true:
-
-- Its activation changes between the original and alternative input.
-- Changing that activation would affect the model's preference for the correct continuation.
-
-For each task, they keep the top 0.1% positively attributed units. A "unit" here
-is a neuron in the hidden layer of a transformer MLP block, across all layers;
-attention heads are not included. Each model is only scored on items it gets
-right in both versions of a minimal pair, so the number of usable tasks per
-model ranges from 35 to 46. Then they
-ask: do tasks in the same cognitive domain reuse the same units more than tasks
-from different domains?
-
-They run this across six instruction-tuned open-weight LLMs from 24B to 123B
-parameters: Mistral-Small-24B, Qwen2.5-32B, OLMo-2-32B, Llama-3.1-70B,
-Qwen2.5-72B, and Mistral-Large-123B.
-
-## Step 4: what they find
-
-The core result is clean.
-
-Tasks in the same domain share much more of their top-attributed units than
-tasks from different domains. The paper reports 12.9% within-domain overlap versus 3.0% cross-domain overlap,
-measured as intersection over union (Jaccard) of each task's top units. The task overlap structure also clusters into
-the four neuroscience-inspired domains with an adjusted Rand index of 0.78.
-
-The pattern is not just visible after averaging models together. The authors
-report the same broad within-domain greater than cross-domain pattern in each
-of the six large models.
-
-The layer result is also interesting. The domain-relevant units are often in
-similar mid-to-late parts of the model, but the units are largely different.
-So the claim is not that language lives in one layer and physics lives in
-another layer. It is more subtle: different domains can coexist in the same
-depth range while using different subpopulations.
-
-That is closer to functional specialization than to a simple layer-by-layer
-pipeline, with one qualification: the paper also finds language-related units
-earlier in the stack, which it reads as a partial hierarchy of parsing first and
-reasoning later.
-
-## Step 5: why ablation matters
-
-Overlap alone is not enough. Maybe the same units light up for superficial
-reasons. Maybe the attribution method is finding a correlate, not a cause.
-
-So the paper performs ablations. For every source-task and target-task pair,
-the authors identify the source task's top units, then replace those units' activations with the values they take on the
-alternative input (counterfactual activation patching) while the model performs
-the target task.
-
-If the system is modular, ablating language-relevant units should hurt other
-language tasks more than physical or social tasks. Ablating formal-reasoning
-units should hurt formal tasks more than language tasks. And so on.
-
-That is what they find. Within-domain ablations reduce accuracy by 25.9 percentage points on average,
-while cross-domain ablations reduce it by only 2.5 points. The causal effect
-is about ten times larger within domain than across domains.
-
-This is the strongest part of the paper. It moves the story from "these tasks
-activate overlapping units" to "these units are selectively important for
-behavior." One caveat the paper reports: for the social domain the ablation
-effect is not statistically significant in the tests it gives (p = 0.074 and
-0.146).
+I find the next experiment much more convincing. Pick the units that matter for one task. While the model solves a second task, replace those units’ activations with the values they would have taken on the alternative input. This particular kind of ablation is called counterfactual activation patching. You can now measure the damage to the second task.
 
 [[visual:modularity-bridge]]
 
-## Step 6: the controls make the result harder to dismiss
+On average, accuracy dropped by 25.9 percentage points within a domain and 2.5 points across domains. The ratio ranged from 6.1 to 12.3 across models. The score requires both members of a pair to be correct, so chance performance is 25%.
 
-There are several obvious objections.
+That average hides an important exception. For social reasoning the authors report p-values of 0.074 and 0.146 in their two tests. I wouldn’t claim the same strength of evidence for all four domains.
 
-The first is that tasks in the same domain use similar words. Physical tasks
-mention objects and materials. Social tasks mention people and feelings. Maybe
-the result is just semantic similarity.
+There’s also a useful distinction between **which units** and **which layers**. Many of the relevant units sit at similar depths in the middle and later layers. Different tasks use different subsets there. Some language units also appear earlier, consistent with a partial ordering where parsing comes first.
 
-The paper addresses this with semantic controls: TF-IDF, GloVe, SBERT, and
-Qwen input-token embeddings. These baselines do not recover the same four-domain structure as well as the
-neuron-overlap matrix (adjusted Rand index 0.78 against 0.04 to 0.39 for the
-text baselines), and the same-domain effect
-survives regression controls.
+## Could you get the same result from the words alone?
 
-The second objection is that the pipeline might create modularity even in a
-model that cannot solve the tasks. The authors run a control on GPT-2-small.
-GPT-2 performs language tasks reasonably but fails the reasoning domains. The
-modularity signal mostly collapses outside language. That suggests the result depends on task competence, not just prompt format,
-although GPT-2-small is also a 124M-parameter model, so size and competence are
-confounded.
+Buoyancy questions mention materials. Questions about beliefs mention people. Maybe you could recover the four groups without looking inside a model at all.
 
-The third objection is threshold choice. The paper repeats overlap analyses
-across top 0.05%, 0.1%, 1%, and 5% unit sets. The modularity effect weakens as
-the selected set gets broader, which is what you would expect if the sharpest
-domain-specific signal lives in the most important units, but it remains significant across thresholds (the within-to-cross ratio falls
-from about 5.4 to 1.4).
+The authors cluster tasks using four measures of text similarity. The adjusted Rand index measures how well those clusters agree with the proposed domains after accounting for chance. The text baselines score between 0.04 and 0.39. Clustering by unit overlap scores 0.78. The within-domain effect also survives their regression controls.
 
-None of this makes the paper immune to criticism. It is still a preprint. The
-tasks are proxies. The mapping from a task to a human brain network is sometimes
-a well-motivated hypothesis rather than direct neural evidence for that exact
-task. And "transformer MLP unit" is not the same thing as "biological neuron."
+Two other checks help put the result in perspective.
 
-But the controls are real enough that the result should not be waved away as a
-cute analogy.
+- In GPT-2-small, which can do some of the language tasks but struggles with the reasoning tasks, most of the structure outside language disappears. Competence might matter here. With only 124 million parameters, GPT-2-small also differs enormously in size.
+- On one model the authors vary the fraction of units they keep from 0.05% through 0.1%, 1% and 5%. The within-to-across ratio falls from about 5.4 to 1.4. The effect remains significant, but how modular the model looks depends a lot on where you draw the line.
 
-## Step 7: where MoE fits
+These are results from a preprint. Some of the links between a particular task and a human brain network are hypotheses. The researchers measured language models in this experiment.
 
-This is where mixture-of-experts models become interesting.
+## Would a mixture of experts make this easier to see?
 
-In a dense LLM, every token passes through the same broad parameter stack. The
-paper finds implicit modularity inside that dense system: no one explicitly
-told the model to allocate one internal population to language, another to
-formal reasoning, another to physical reasoning, and another to social
-reasoning.
+A mixture-of-experts model, or MoE, has a learned router that picks a subset of expert blocks for each token. This lets you add parameters without paying to use every one of them on every token.
 
-MoE models are different. They build modularity into the architecture. A router
-chooses which expert blocks process a token. Only a subset of parameters is
-active for each token. This is usually sold as an efficiency and scaling trick:
-increase total parameter count without activating everything on every forward
-pass.
+It’s tempting to look for the physics expert. But an expert might specialise in punctuation, a language, a position in a sequence or the format of a particular data source. Load balancing also influences which tokens reach it. A routing log can tell you where tokens went. To establish what the expert contributed, I’d want an intervention like the one above.
 
-But MoE also raises a deeper question:
+The distinction I care about is that in the dense models, the researchers had to discover the groups of units after training. In an MoE you can point to the expert boundaries before training starts. Whether those boundaries end up matching anything like the four domains is an open question.
 
-Are engineered experts just a compute optimization, or can they become
-cognitive modules?
+## My guess is interference
 
-The answer is not automatic. An MoE expert may specialize by language, token
-format, topic, syntax, data source, position in a sequence, routing artifact, or
-load-balancing pressure. "Expert" does not mean "physics module" or "social
-reasoning module."
+Go back to the witness. You need the timeline and the witness’s belief about that timeline in mind at the same time. They might contradict each other. Keeping those representations partly separate could help. During training it could also let the model improve at one task without undoing what it learnt on another.
 
-That distinction matters.
+The authors suggest interference as a possible explanation. Their experiment measures what happens when you change activations during inference. It doesn’t test whether separating computations protects a skill during training.
 
-The paper finds implicit cognitive modularity: dense models appear to separate
-some cognitive domains internally. MoE provides explicit architectural
-modularity: the model is forced to route computation through different expert
-pools. Those are related ideas, but they are not the same thing.
+Two things make me cautious. The first is superposition. A network can represent many features using overlapping directions, and a single unit can respond to several unrelated features. Counting units gives you a coarse view of that structure. The second is the training data. People wrote the text these models learnt from. Some of the structure we recognise might already be in the corpus.
 
-The interesting future question is whether they can be made to line up.
+There’s a separate question about what persists between computations. In a [minimal model of a neuronal network](https://arxiv.org/abs/2607.14000), activity can go quiet while short-lived synaptic changes retain a state. How many fresh excitatory neurons that state can recruit strongly predicts whether activity returns. A transformer’s key-value cache comes to mind as a loose analogy for carrying information between tokens. That comparison is mine. The transformer’s weights stay fixed during ordinary inference.
 
-Could an MoE model learn experts that correspond more cleanly to language,
-formal reasoning, physical reasoning, and social reasoning? Would that improve
-interpretability? Would it reduce interference during training? Would it make
-models easier to steer or patch? Or would forcing clean expert boundaries make
-the model worse because real reasoning often needs multiple systems at once?
-
-That is the useful comparison:
-
-- Dense LLM modularity is discovered after training.
-- MoE modularity is imposed by architecture.
-- Brain modularity is shaped by biology, development, and task pressure.
-- The shared pressure may be interference management.
-
-## Step 8: why modularity might emerge at all
-
-Suppose a system has to solve many problems with one set of parameters. Some
-problems require grammar. Some require arithmetic. Some require social
-inference. Some require physical prediction. Many real prompts require several
-of these at once.
-
-A detective story might require language parsing, social reasoning about
-motives, formal reasoning about timelines, and physical reasoning about whether
-an event could have happened. A good system cannot simply collapse all of that
-into one undifferentiated soup.
-
-It needs interaction, but it also needs separation.
-
-That gives a first-principles reason for modularity: separable internal codes
-reduce interference. The paper itself offers this as a hypothesis rather than
-something it tests. They let the system represent different kinds of
-information at the same time without every computation overwriting every other
-computation.
-
-This also connects to learning. If the same units support everything, then
-updates that improve one skill can damage another. If partly distinct
-subpopulations carry different computations, the system can change one domain
-with less collateral damage elsewhere.
-
-That does not require a brain. It is a generic pressure on any large adaptive
-system trained across heterogeneous tasks.
-
-Two caveats pull the other way, and both are my own reading, not the paper's.
-The pressure toward separation competes with superposition: networks often pack
-more features than they have neurons by overlapping them, so a single neuron is
-frequently polysemantic and "units" are a lossy view of what a model represents.
-That is a reason to read neuron-level overlap as a coarse measure. And LLMs
-learn from text written by people, so some of the domain structure may be
-inherited from the corpus rather than discovered from scratch.
-
-A [new minimal-model study](https://arxiv.org/abs/2607.14000) adds a second axis:
-a neuronal network can be silent while finite-lived synapses still carry a
-hidden state. The number of fresh excitatory neurons that state can recruit
-strongly predicts whether activity returns. Transformer weights do not change transiently during inference, so this is not a
-mechanism they share directly. A transformer's key-value cache is a loosely
-analogous kind of silent state, carried between tokens without producing output,
-but that comparison is my own and the paper does not make it. It sharpens the
-design question: modularity asks *where* computation happens; memory asks *what
-persists between moments*.
-
-## Step 9: the careful takeaway
-
-The wrong takeaway is:
-
-LLMs have brain areas now.
-
-The better takeaway is:
-
-When a system is trained to support many different kinds of computation, it may
-benefit from separating those computations into partly distinct internal
-resources.
-
-That is the bridge between brains, dense LLMs, and MoE models. Brains show
-functional networks. Dense LLMs appear to develop implicit task-relevant unit
-populations. MoE models expose an architectural version of the same broad idea,
-although their experts are not automatically cognitive modules.
-
-So the paper is not interesting because it lets us say "LLMs are brains." It is
-interesting because it points at a deeper design pressure:
-
-Intelligence may need shared representations, but it also needs boundaries.
-
-For the lower-level analogy between synapses, myelin, credit assignment, and
-machine learning, see [Neuroscience and Machine Learning](/blog/neuroscience-and-machine-learning).
-This post is about the next level up: not how a connection changes, but how a
-large system organizes the work.
+I wrote about the lower-level comparison in [Neuroscience and Machine Learning](/blog/neuroscience-and-machine-learning). Here’s the experiment I’d like to see next. Train a model further on one domain, measure what happens to the others and check whether the original overlap predicts which skills get worse. That would get us closer to explaining why the separation emerged.
 
 ## Sources
 

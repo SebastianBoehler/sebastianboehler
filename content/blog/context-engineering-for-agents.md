@@ -1,250 +1,71 @@
 ---
 title: "Context Engineering for Agents"
-description: "How agent harnesses load instructions, skills, memory, tools, and files without stuffing everything into the first prompt."
+description: "A failing parser test is a good way to see which instructions an agent needs, which files it should open and what it can leave alone."
 date: "2026-06-14"
 tags: ["Agents", "Context Engineering", "Skills"]
 visual: "context-engineering"
 ---
 
-An LLM agent is not only a model. It is a model inside a harness.
+“Fix the failing parser test in this repository.”
 
-The model predicts tokens. The harness decides what the model can see, what
-tools it can call, what files it can read, what instructions are active, and
-what gets added back into the conversation after each action. That surrounding
-system is where a lot of agent behavior comes from.
+What would you want the model to see next? I’d want the failing assertion, the input that produced it and probably a few lines of the parser. Most of that information doesn’t exist in the conversation yet. The agent has to go and get it.
 
-This is why context engineering is different from ordinary prompting. A prompt
-is one piece of text. Context engineering is the design of the whole information
-flow around the model.
+That’s what makes context engineering interesting to me. You can spend a lot of time getting the first prompt right. A few seconds later, the most useful thing in the context window might be a line of output from a test runner.
 
-## Step 1: the context window is a budget
+## What goes in before the first command?
 
-A model can only attend to the tokens inside its context window. Bigger windows
-help, but they do not remove the problem: accuracy on retrieval-style tasks
-drops when the relevant passage sits in the middle of a long context ("Lost in
-the Middle"), and a 2025 evaluation of 18 models found performance degrading as
-input grows even on simple tasks (Chroma's "Context Rot" report). Anthropic
-describes this as a finite attention budget. If you load every policy, every tool
-manual, every memory, every style rule, and every file at the start, three
-things go wrong:
+The software around the model, often called the harness, decides which instructions to include, which tools to expose and what comes back after a tool call. It can give the model a whole debugging manual up front, or tell it where to find one.
 
-- The important instruction is harder to find.
-- Irrelevant text competes with relevant text.
-- The agent spends attention on context that the current task does not need.
+I’d start with the rules that apply to every task, the user’s request and a short index of what’s available. In a repository, an AGENTS.md file is a useful place to explain how to run tests, which files are generated and what to do about unrelated edits from another thread.
 
-So a good agent harness usually starts with a small bootstrap context. That
-bootstrap says what kind of agent this is, what rules are always active, and
-where more context can be found.
-
-The bootstrap is not the whole brain. It is the map.
+Try switching from debugging to plotting a CSV. The list of available sources stays the same.
 
 [[visual:context-engineering]]
 
-## Step 2: bootstrap context tells the agent what exists
+Why bother if everything fits? In “Lost in the Middle”, models often did worse at finding relevant information when it appeared in the middle of a long input. Chroma’s 2025 evaluation of 18 models also found that performance could degrade with input length, even on simple tasks. The size of the effect depends on the model and the task. A context window tells you how much text fits. It tells you very little about how reliably the model will use a particular line.
 
-Many coding agents start by loading a repo instruction file such as
-`AGENTS.md`. That file may say:
+## When to open a skill
 
-- how to edit code in this repo,
-- how to run tests,
-- what should never be changed,
-- where skills live,
-- where memory lives,
-- which tools are available,
-- when to search the web,
-- when to ask before taking risky actions.
+Suppose the parser runs in the browser and only fails when you paste text into a form. Now I’d like the agent to know how to reproduce the bug in a browser. Five minutes earlier, I had no reason to think that would matter.
 
-This matters because the model cannot use a skill it does not know exists. The
-initial context needs enough information to route. It does not need every
-workflow in full detail.
+A skill can package instructions, examples, scripts and a way to verify the result. Anthropic calls its approach to loading these pieces progressive disclosure. The name and description appear first. The agent can open the full instructions when the task matches, then read a particular reference or run a bundled script as needed.
 
-A useful bootstrap says:
+There’s a small design problem here. If the description just says “frontend”, how does the agent know the skill covers clipboard events? A good description names the situations in which the skill would change what the agent does. That lets you leave out pages of detail without making the skill impossible to find.
 
-- Here are the always-on rules.
-- Here are the available context sources.
-- Here is how to decide which source is relevant.
-- Here is how to load only the needed source.
+## What I’d trust a memory to tell me
 
-That is the core trick. Do not preload everything. Preload the index.
+A debugging skill explains how to investigate the failure. A memory might say the same test broke after the last dependency update. That gives the agent a specific place to look in the diff.
 
-## Step 3: skills are delayed context
+I’d treat those two pieces of information differently. A note that the site deploys from master might have been accurate when someone wrote it. If the branch matters today, check the current deployment configuration. A note that another thread was editing the parser yesterday is a reason to inspect the working tree before touching it.
 
-A skill is not magic. It is usually a structured packet of context. It might
-contain:
+Memory can also contain private details. If the task is to plot a CSV, there’s little reason to retrieve a month of project history in the first place.
 
-- workflow instructions,
-- tool usage rules,
-- examples,
-- domain vocabulary,
-- scripts,
-- templates,
-- assets,
-- verification steps.
+## What comes back from a tool call?
 
-The important part is delayed loading. The harness can tell the model: "There
-is a plotting skill, a browser-testing skill, a PDF skill, a React skill, and a
-deployment skill. Load the one that matches the task."
+Imagine the test runner prints several thousand lines. Returning only “failed” loses the evidence. Returning the entire log makes the agent search for the same assertion again on the next turn.
 
-That gives the agent two advantages. First, the initial context stays small.
-Second, the loaded context becomes more relevant. When the task is "debug this
-React page," the React and browser-testing instructions should dominate. The PDF
-skill should not be sitting in the prompt just because it exists.
+For this bug I’d keep the command, the failing test name, the expected and actual values, and the relevant stack frames. I’d leave the full log somewhere the agent can inspect if the first explanation falls apart.
 
-This pattern is usually called progressive disclosure. In Anthropic's Agent
-Skills, only a skill's name and description are always loaded; the full
-instructions load when the skill is triggered, and bundled files or scripts only
-on demand.
+Then I’d want to see a small sequence of decisions.
 
-In latent-space terms, skills steer the model. In harness terms, skills are a
-retrieval system for operational instructions.
+- Reproduce the failure on the current checkout. If it passes, check what differed in the original run.
+- Open the test and the parser together. Establish which behaviour the caller expects before changing either file.
+- Make the smallest change that explains the difference. Run the failing case again, then the related tests.
+- Inspect the diff. Report what ran and which behaviour still hasn’t been checked.
 
-## Step 4: memory is not the same as a skill
+The next piece of context depends on the last observation. A browser screenshot might now be useful. A citation guide probably still isn’t.
 
-Memory answers a different question.
+## How much of the history should survive?
 
-A skill says: "Here is how to do this kind of task."
+ReAct describes a model alternating between reasoning, acting and observing the result. Toolformer asks how a model can learn when an API call helps. Voyager saves code it can reuse after trying it in an environment. Generative Agents uses memory, reflection and planning to keep behaviour coherent over time.
 
-Memory says: "Here is what has happened before in this workspace, repo, user
-relationship, or project."
+They’re answering different questions, but they all have to decide what to carry forward. For a long coding session, I’d keep a short record of the original request, the current hypothesis, the evidence against previous guesses and the last command that reproduced the problem. An independent investigation can run in a separate context and return the finding and a pointer to the evidence.
 
-For example, memory might tell an agent:
+When the conversation gets compressed, the difference between “the parser drops a newline” and “we suspect the parser drops a newline” matters quite a bit. Lose one word and the next round of debugging starts with an assumption presented as a result.
 
-- the user prefers small commits,
-- this repo has unrelated changes from parallel threads,
-- the production site deploys from `master`,
-- a previous dependency bump broke the build,
-- a certain API key lives in a project environment,
-- generated outputs should stay ignored.
+In [Prompt Trajectories in Latent Space](/blog/latent-space) I look at how changing the input changes the model’s hidden states and next-token scores. Here the engineering decision comes one step earlier. Of everything the agent could read, which piece of evidence would actually change its next move?
 
-That context can be useful, but it is dangerous if loaded blindly. Old memory
-can be stale. Irrelevant memory can distract. Personal memory can be sensitive.
-So memory should be retrieved with a reason, checked against the current
-workspace when possible, and kept smaller than the task itself.
-
-Good memory retrieval is not "remember everything." It is "retrieve the few
-facts that change the next action."
-
-## Step 5: tools change the loop
-
-Agent papers often frame this as reasoning plus acting. ReAct is a clean
-example: the model reasons, takes an action, observes the result, and updates
-the next step. Toolformer explores models learning when API calls are useful.
-Voyager stores reusable code skills and improves them from environment
-feedback. Generative Agents uses memory, reflection, and planning to keep
-behavior coherent over time.
-
-The common idea is simple: the model is no longer only producing an answer from
-static text. It can interact with something outside itself.
-
-That changes context engineering. Tool results become new context:
-
-- a test failure,
-- a browser screenshot,
-- a search result,
-- a file diff,
-- a database schema,
-- a command error,
-- a deployment log.
-
-The harness has to decide what part of that result should be inserted back into
-the prompt. Too little context and the model cannot act. Too much context and
-the model loses the thread.
-
-## Step 6: context engineering is routing
-
-The useful mental model is a router.
-
-The user asks for something. The bootstrap context tells the agent what sources
-exist. The model or harness decides what to load. The loaded context changes the
-working state. The agent acts. The result of the action becomes new context.
-Then the loop continues.
-
-For a coding bug:
-
-- Load repo instructions.
-- Inspect relevant files.
-- Load debugging or frontend-testing skill.
-- Run the failing command.
-- Add the error output.
-- Patch the smallest relevant file.
-- Run verification.
-- Summarize what changed.
-
-For a research answer:
-
-- Load source-quality rules.
-- Search or open primary sources.
-- Keep citations.
-- Ignore unrelated memories.
-- Explain uncertainty.
-- Link the sources used.
-
-For a data task:
-
-- Load spreadsheet or plotting workflow.
-- Inspect the file schema.
-- Run analysis.
-- Generate the chart.
-- Keep generated artifacts out of git unless asked.
-
-The model is the reasoning engine, but the harness is managing what evidence and
-instructions reach that engine.
-
-## Step 7: context can fail
-
-Bad context engineering creates predictable failures:
-
-- **Overload**: too much irrelevant text enters the window.
-- **Missing route**: the model does not know a relevant skill exists.
-- **Stale memory**: old facts override the current workspace.
-- **Tool blindness**: the model guesses instead of inspecting files or logs.
-- **Instruction conflict**: two loaded rules point in different directions.
-- **Premature specificity**: the bootstrap overfits one workflow and blocks
-  another.
-
-The fix is not always "add more context." Often the fix is better routing:
-smaller bootstrap, clearer source index, stronger retrieval criteria, and
-explicit verification after tool use.
-
-## Step 8: the practical design pattern
-
-A good agent context system has layers:
-
-- **Always-on rules**: safety, repo boundaries, communication style.
-- **Source index**: what skills, memories, tools, and files exist.
-- **Retrieval policy**: when to load each source.
-- **Working context**: the small set of facts active for this task.
-- **Feedback loop**: tool outputs and user corrections added back in.
-- **Notes and isolation**: write progress to a file outside the window, and give sub-tasks to sub-agents that work in their own context and return only a short summary.
-- **Compaction**: summary when the context gets too large.
-
-This is why skills should not all be pasted into the first prompt. The first
-prompt should teach the agent how to find the right skill. The skill itself
-should load only when relevant.
-
-The point is not to hide information from the model. The point is to preserve
-attention for the information that actually changes the next action.
-
-## Step 9: how this connects back to latent space
-
-The latent-space article describes prompts and skills as steering the model's
-hidden state. This article describes the system around that steering.
-
-The harness decides which text enters the model. That text changes attention,
-hidden states, logits, and tool choices. A skill is one kind of steering text. A
-memory is another. A test failure is another. A file diff is another.
-
-So context engineering is not just "write a better prompt." It is:
-
-- decide what should be visible now,
-- decide what should stay retrievable but unloaded,
-- decide what tool results should come back,
-- decide what should be summarized,
-- decide when to stop and ask the user.
-
-Good agents are not only smarter models. They are better context loops.
-
-## Sources behind the model
+## Sources
 
 - [Effective context engineering for AI agents (Anthropic)](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [Equipping agents for the real world with Agent Skills (Anthropic)](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)

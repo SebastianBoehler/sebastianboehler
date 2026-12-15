@@ -1,22 +1,17 @@
-/* Chart tokens and marks for the teaching figures.
-   Categorical slots 1-3 come from the validated reference palette
-   (blue, orange, aqua) and were re-checked against this site's surfaces:
-   all-pairs CVD >= 9 and normal-vision >= 20 in both modes. Aqua is below 3:1
-   on the light surface, so it is only ever used with a direct label. */
 .concept-lab {
-  --viz-1: #2a78d6;
-  --viz-2: #eb6834;
+  --viz-1: #2059d5;
+  --viz-2: #d8591e;
   --viz-3: #1baf7a;
-  --viz-ink: var(--text);
-  --viz-ink-2: var(--muted);
-  --viz-grid: color-mix(in oklch, var(--line) 55%, transparent);
-  --viz-axis: var(--line);
-  --viz-surface: var(--surface);
+  --viz-ink: var(--lab-ink);
+  --viz-ink-2: var(--lab-muted);
+  --viz-grid: color-mix(in oklch, var(--lab-rule) 55%, transparent);
+  --viz-axis: var(--lab-rule);
+  --viz-surface: var(--lab-paper);
 }
 
 html.dark .concept-lab {
-  --viz-1: #3987e5;
-  --viz-2: #d95926;
+  --viz-1: #86abff;
+  --viz-2: #ff985a;
   --viz-3: #199e70;
 }
 
@@ -103,31 +98,29 @@ html.dark .concept-lab {
   align-items: center;
 }
 
-.viz-table-twin {
-  margin-top: 1rem;
-  border-top: 1px solid var(--lab-rule);
-  padding-top: 0.6rem;
+.lab-table-trigger {
   color: var(--lab-muted);
-  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+  border-radius: .55rem;
+  order: 1;
 }
 
-.viz-table-twin summary {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 600;
+.lab-table-trigger:hover { background: var(--lab-tint); }
+
+.viz-table-twin {
+  margin: auto;
+  padding: 1rem;
+  width: min(42rem, 95vw);
+  border-radius: .9rem;
+  background: var(--lab-paper);
+  color: var(--lab-ink);
+  font-size: .88rem;
 }
 
-.viz-table-twin summary:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.viz-table-scroll {
-  max-height: 16rem;
-  overflow: auto;
-}
+.viz-table-twin::backdrop { background: #071a3b77; }
+.viz-table-scroll { max-height: 65svh; overflow: auto; }
+.viz-table-twin thead { position: sticky; top: 0; background: var(--lab-paper); }
 
 .viz-table-twin table {
   width: 100%;
@@ -153,81 +146,51 @@ html.dark .concept-lab {
   font-weight: 600;
 }
 
-/* Sliders */
-.lab-slider {
-  min-width: 11rem;
-}
 
 .lab-slider label {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.2rem;
+  gap: .35rem;
   color: var(--lab-muted);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
+  font-weight: 520;
+  font-size: .84rem;
 }
 
 .lab-slider output {
-  color: var(--lab-ink);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  text-transform: none;
+  color: var(--lab-accent);
+  font-weight: 650;
+  white-space: nowrap;
 }
 
 .lab-slider input[type="range"] {
+  display: block;
+  appearance: none;
   width: 100%;
   height: 44px;
   margin: 0;
-  background: transparent;
-  accent-color: var(--lab-accent);
+  background: linear-gradient(to right, var(--lab-accent) var(--fill), var(--lab-rule) var(--fill)) center / 100% 4px no-repeat;
   cursor: pointer;
 }
 
-.lab-slider p {
-  margin-top: 0.1rem;
-  color: var(--lab-muted);
-  font-size: 0.75rem;
-  line-height: 1.4;
+.lab-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--lab-paper);
+  border: 4px solid var(--lab-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0d2e5c30;
 }
 
-.lab-slider[data-disabled="true"] {
-  opacity: 0.45;
-}
-
-.lab-slider[data-disabled="true"] input {
-  cursor: not-allowed;
-}
-
-.lab-controls {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0.25rem 1.5rem;
-}
-
-.lab-readout {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 0.75rem 1.5rem;
-  margin: 0;
-}
-
-.lab-readout dt {
-  color: var(--lab-muted);
-  font-size: 0.72rem;
-  font-weight: 650;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-
-.lab-readout dd {
-  margin: 0.15rem 0 0;
-  color: var(--lab-ink);
-  font-size: 1.15rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+.lab-slider input::-moz-range-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--lab-paper);
+  border: 4px solid var(--lab-accent);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #0d2e5c30;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,7 +219,7 @@ html.dark .concept-lab {
 
 .viz-bars li {
   display: grid;
-  grid-template-columns: var(--bar-label, minmax(6.5rem, 0.55fr)) minmax(0, 1.6fr) 3.5rem;
+  grid-template-columns: var(--bar-label, minmax(6.5rem, 0.55fr)) minmax(0, 1.6fr) 4.2rem;
   gap: 0.2rem 0.75rem;
   align-items: center;
   min-height: 2rem;
@@ -270,13 +233,15 @@ html.dark .concept-lab {
 
 .viz-bar-track {
   display: block;
-  height: 14px;
+  height: 18px;
+  background: var(--lab-tint);
 }
 
 .viz-bar {
   display: block;
   height: 100%;
   border-radius: 0 4px 4px 0;
+  transition: width 200ms ease;
 }
 
 .viz-bar-1 { background: var(--viz-1); }
@@ -299,12 +264,9 @@ html.dark .concept-lab {
 }
 
 @media (max-width: 520px) {
-  .viz-bars li {
-    grid-template-columns: minmax(0, 1fr) 4.25rem;
-  }
-
-  .viz-bar-track {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
+  .viz-bars li { grid-template-columns: minmax(0, 1fr) 1fr 3.75rem; gap: .3rem; }
+  .viz-bar-track { height: 14px; }
+}
+@media (forced-colors: active) {
+  .lab-slider input[type="range"] { appearance: auto; }
 }

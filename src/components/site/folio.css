@@ -57,7 +57,7 @@
 .essay-index__entry--latest { border-left: 2px solid var(--text); padding-inline: clamp(.85rem, 3vw, 1.65rem); background: var(--field); }
 .essay-index__entry--latest .essay-index__row { min-height: 10rem; align-items: center; border: 0; }
 .essay-index__entry--latest { border-bottom: 1px solid var(--line); }
-.essay-index__latest { display: block; color: var(--text); margin-bottom: .4rem; }
+.folio-cover__main:only-child { grid-column: 1 / -1; }
 .essay-header { background: var(--field); border-bottom: 1px solid var(--line); }
 .essay-header__inner { padding-block: 1.1rem clamp(2.6rem, 7vw, 5.5rem); }
 .essay-header__grid { display: grid; grid-template-columns: minmax(7rem, .63fr) minmax(0, 2fr); gap: 1.25rem 2rem; padding-top: clamp(1.7rem, 5vw, 4.1rem); }
@@ -72,10 +72,10 @@
 .essay-end { border-top: 1px solid var(--line); margin-top: var(--section-space); padding-top: .9rem; }
 @media (max-width: 46rem) {
   .essay-header__grid { grid-template-columns: minmax(0,1fr); gap: .75rem; }
-  .essay-header__meta { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+  .essay-header__meta { order: 1; display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
   .essay-header__meta ul { display: flex; flex-wrap: wrap; gap: .2rem .65rem; margin: 0; }
   .essay-index__row { grid-template-columns: minmax(0,1fr) auto; }
-  .essay-index__row > .folio-index { grid-column: 1 / -1; }
+  .essay-index__row > .folio-index { order: 1; grid-column: 1 / -1; }
   .essay-index__entry--latest .essay-index__row { min-height: initial; }
 }
 .work-artifact__frame { aspect-ratio: 3 / 2; overflow: hidden; background: #fff; border: 1px solid var(--line); }

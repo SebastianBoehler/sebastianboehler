@@ -1,149 +1,113 @@
 "use client"
 
 import { useState } from "react"
-import { ConceptLab } from "@/components/blog/visuals/ConceptLab"
-import { Annotation, SegmentedChoice } from "@/components/blog/visuals/VisualPrimitives"
+import { CheckCircle2, Circle, LockKeyhole } from "lucide-react"
+import { ConceptLab } from "./visuals/ConceptLab"
+import { SegmentedChoice } from "./visuals/VisualPrimitives"
 
-type TaskId = "bugfix" | "research" | "data"
-type Strategy = "selective" | "preload"
-type Route = "always on" | "load now" | "hold back"
-
-const TASKS: readonly {
-  id: TaskId
-  label: string
-  prompt: string
-  rationale: string
-  sources: readonly { label: string; selective: Route }[]
-}[] = [
+const tasks = [
   {
-    id: "bugfix",
-    label: "Repo bugfix",
-    prompt: "Fix the failing parser test in this repository.",
-    rationale: "The agent needs the repository contract, the failure, and the debugging workflow—not citation or plotting guidance.",
-    sources: [
-      { label: "Core safety rules", selective: "always on" },
-      { label: "Repository instructions", selective: "load now" },
-      { label: "Failing test output", selective: "load now" },
-      { label: "Debugging workflow", selective: "load now" },
-      { label: "Citation rules", selective: "hold back" },
-      { label: "Plotting workflow", selective: "hold back" },
-      { label: "Browser guidance", selective: "hold back" },
-    ],
+    id: "bug",
+    label: "Debug",
+    prompt: "Fix the failing parser test.",
+    needs: ["Repository rules", "Test output", "Debugging guide"],
   },
   {
     id: "research",
-    label: "Research answer",
-    prompt: "Explain the current evidence and cite the primary sources.",
-    rationale: "The working context should prioritize search quality, source notes, and citation discipline while leaving repository internals out.",
-    sources: [
-      { label: "Core safety rules", selective: "always on" },
-      { label: "Search guidance", selective: "load now" },
-      { label: "Citation workflow", selective: "load now" },
-      { label: "Source notes", selective: "load now" },
-      { label: "Repository instructions", selective: "hold back" },
-      { label: "Plotting workflow", selective: "hold back" },
-      { label: "Browser guidance", selective: "hold back" },
-    ],
+    label: "Research",
+    prompt: "Check the claim against the original paper.",
+    needs: ["Search guide", "Citation rules", "Source notes"],
   },
   {
     id: "data",
-    label: "Data workflow",
-    prompt: "Analyze the supplied CSV and explain the chart.",
-    rationale: "Local-file, spreadsheet, and plotting instructions matter now. Web research and repository-specific rules can wait.",
-    sources: [
-      { label: "Core safety rules", selective: "always on" },
-      { label: "Local file contract", selective: "load now" },
-      { label: "Spreadsheet workflow", selective: "load now" },
-      { label: "Plotting guidance", selective: "load now" },
-      { label: "Citation rules", selective: "hold back" },
-      { label: "Repository instructions", selective: "hold back" },
-      { label: "Browser guidance", selective: "hold back" },
-    ],
+    label: "Plot data",
+    prompt: "Plot the measurements in this CSV.",
+    needs: ["File schema", "CSV reader", "Plotting guide"],
   },
-]
-
-const taskChoices = TASKS.map(({ id, label }) => ({ id, label }))
-const strategyChoices = [
-  { id: "selective", label: "Route selectively" },
-  { id: "preload", label: "Load everything" },
 ] as const
+const sources = tasks.flatMap((task) => task.needs)
+type Task = (typeof tasks)[number]
 
 export default function ContextEngineeringVisual() {
-  const [taskId, setTaskId] = useState<TaskId>("bugfix")
-  const [strategy, setStrategy] = useState<Strategy>("selective")
-  const task = TASKS.find((candidate) => candidate.id === taskId) ?? TASKS[0]
-  const heldBack = strategy === "selective" ? task.sources.filter((source) => source.selective === "hold back").length : 0
+  const [task, setTask] = useState<Task>(tasks[0])
+  const [all, setAll] = useState(false)
+  const needed = new Set<string>(task.needs)
+  const extra = sources.length - needed.size
 
   return (
     <ConceptLab
-      title="Route context to the task"
-      description="Keep the catalog fixed. Change the task or loading strategy and watch the working context change."
-      methodology="qualitative routing model"
-      insights={[
-        {
-          label: "What changed",
-          tone: "intervention",
-          body: strategy === "selective" ? "Only task-relevant sources enter working context." : "Every available source is loaded before the task begins.",
-        },
-        {
-          label: "What stayed fixed",
-          body: "The source catalog, core safety rules, and user request remain available in both strategies.",
-        },
-        {
-          label: "Takeaway",
-          tone: "accent",
-          body: "Context engineering is deciding what must be active now—not collecting the largest possible prompt.",
-        },
-      ]}
-      caption="Figure 1. A routing sketch, not a token-budget benchmark. The useful distinction is always active, relevant now, or available later."
+      title="What goes into the prompt?"
+      action={
+        <SegmentedChoice
+          label="Task"
+          choices={tasks}
+          value={task.id}
+          onChange={(id) => setTask(tasks.find((t) => t.id === id)!)}
+        />
+      }
+      result={
+        all ? (
+          <>
+            The agent loads <strong>all {sources.length} sources</strong>. Only {needed.size} help with this request. Try
+            changing the task.
+          </>
+        ) : (
+          <>
+            The agent loads{" "}
+            <strong>
+              {needed.size} of {sources.length} sources
+            </strong>
+            . The other {extra} stay available if the task changes. Each block represents a source, regardless of length.
+          </>
+        )
+      }
     >
-      <div className="space-y-7">
-        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-          <SegmentedChoice label="Choose a task" choices={taskChoices} value={taskId} onChange={setTaskId} />
-          <SegmentedChoice label="Choose a loading strategy" choices={strategyChoices} value={strategy} onChange={setStrategy} />
-        </div>
-
-        <Annotation label="User task" tone="intervention">
-          <p className="font-medium text-[var(--lab-ink)]">{task.prompt}</p>
-          <p className="mt-2">{task.rationale}</p>
-        </Annotation>
-
-        <section aria-label="Context routing decision">
-          <div className="grid grid-cols-[minmax(0,1fr)_8rem] gap-4 border-y border-[var(--lab-rule)] py-2 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lab-muted)]">
-            <span>Context source</span>
-            <span>Decision</span>
-          </div>
-          {task.sources.map((source) => {
-            const route = routeFor(source.selective, strategy)
-            return (
-              <div
-                key={source.label}
-                className="grid min-h-12 grid-cols-[minmax(0,1fr)_8rem] items-center gap-4 border-b border-[var(--lab-rule)] text-sm"
-              >
-                <span className={route === "hold back" ? "text-[var(--lab-muted)]" : "font-medium"}>{source.label}</span>
-                <span className={routeTone(route)}>{route}</span>
-              </div>
-            )
-          })}
-        </section>
-
-        <p className="text-sm leading-6 text-[var(--lab-muted)]" aria-live="polite">
-          {strategy === "selective"
-            ? `${heldBack} unrelated sources remain discoverable without competing with the active task.`
-            : "The task signal now competes with every unrelated instruction in the catalog."}
-        </p>
+      <div className="lab-toolbar">
+        <p className="lab-quote">“{task.prompt}”</p>
+        <SegmentedChoice
+          label="Loading strategy"
+          choices={[
+            { id: "some", label: "Only relevant" },
+            { id: "all", label: "Load all" },
+          ]}
+          value={all ? "all" : "some"}
+          onChange={(id) => setAll(id === "all")}
+        />
       </div>
+      <div className="flex gap-1" aria-hidden="true">
+        {sources.map((source) => (
+          <span
+            key={source}
+            className="flex-1 h-6 rounded-sm transition-colors"
+            style={{
+              background: needed.has(source) ? "var(--lab-accent)" : all ? "var(--lab-intervention)" : "var(--lab-tint)",
+            }}
+          />
+        ))}
+      </div>
+      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-y-2 text-sm">
+        {sources.map((source) => {
+          const active = needed.has(source)
+          const Icon = all || active ? CheckCircle2 : Circle
+          return (
+            <li
+              key={source}
+              className="flex items-center gap-2"
+              style={{ color: active ? "var(--lab-accent)" : all ? "var(--lab-intervention)" : "var(--lab-muted)" }}
+            >
+              <Icon size={16} className="shrink-0" aria-hidden="true" />
+              <span>
+                <span className="sr-only">{active ? "Relevant, loaded" : all ? "Unrelated, loaded" : "Unloaded"} </span>
+                {source}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="flex items-center gap-2 text-sm">
+        <LockKeyhole size={16} />
+        Core rules apply to every task.
+      </p>
     </ConceptLab>
   )
-}
-
-function routeFor(route: Route, strategy: Strategy): Route {
-  if (strategy === "preload" && route === "hold back") return "load now"
-  return route
-}
-
-function routeTone(route: Route) {
-  if (route === "always on") return "text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lab-ink)]"
-  if (route === "load now") return "text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lab-accent)]"
-  return "text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lab-muted)]"
 }

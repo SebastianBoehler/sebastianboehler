@@ -245,7 +245,7 @@ function enqueueThemeRender(
 function animateRoute(runtime: PlotRuntime, frameId: PromptFrameId, revision: number) {
   const startedAt = performance.now()
   let lastPaint = 0
-  const duration = 4_200
+  const duration = 1_100
   const draw = (now: number) => {
     if (runtime.disposed || revision !== runtime.contentRevision || !runtime.node || !runtime.plotly) return
     const elapsed = now - startedAt

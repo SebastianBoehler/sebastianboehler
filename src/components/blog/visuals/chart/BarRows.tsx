@@ -42,12 +42,10 @@ export function BarRows({
           <span className="viz-bar-track" aria-hidden="true">
             <span
               className={`viz-bar viz-bar-${row.series ?? 1}`}
-              style={{ width: `${Math.max(0.5, (row.value / top) * 100)}%` }}
+              style={{ width: `${Math.max(0, (row.value / top) * 100)}%` }}
             />
           </span>
-          <span className="viz-bar-value">
-            {row.display ?? `${formatNumber(row.value, 2)}${unit}`}
-          </span>
+          <span className="viz-bar-value">{row.display ?? `${formatNumber(row.value, 2)}${unit}`}</span>
           {row.note ? <span className="viz-bar-note">{row.note}</span> : null}
         </li>
       ))}

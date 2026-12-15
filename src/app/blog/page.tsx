@@ -51,7 +51,7 @@ export default async function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PageCover section="Portfolio / Writing" title="Writing archive" description="Notes on machine learning, research software, and building with AI. Some essays include interactive experiments.">
+      <PageCover title="Writing archive" description="Notes on machine learning, research software, and building with AI. Each essay includes an experiment or a figure you can explore.">
         <FolioJump href="#essay-index">Browse the essays</FolioJump>
       </PageCover>
       <section id="essay-index" className="folio-shell folio-section" aria-label="Essays in publication order">

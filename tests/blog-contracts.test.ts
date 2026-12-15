@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
+import MarkdownContent from "@/components/blog/MarkdownContent"
 import { PostRow } from "@/components/blog/PostRow"
 import { isVisualId } from "@/components/blog/PostVisual"
 import { getBlogPost, getBlogPosts } from "@/lib/blog"
@@ -30,6 +31,17 @@ test("orders valid posts and resolves every visual", async () => {
     if (post.image) {
       expect(await Bun.file(`public${post.image}`).exists()).toBeTrue()
     }
+  }
+})
+
+test("renders every inline experiment with an accessible name and live explanation", async () => {
+  for (const meta of await getBlogPosts()) {
+    const { content } = await getBlogPost(meta.slug)
+    const markup = renderToStaticMarkup(createElement(MarkdownContent, { content }))
+    const count = content.match(visualMarker)?.length ?? 0
+    expect(markup).not.toContain("[[visual:")
+    expect(markup.match(/<figure[^>]*aria-label="[^"]+"/g) ?? []).toHaveLength(count)
+    expect(markup.match(/<figcaption[^>]*aria-live="polite"/g) ?? []).toHaveLength(count)
   }
 })
 

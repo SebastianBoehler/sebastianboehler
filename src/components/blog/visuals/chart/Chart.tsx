@@ -1,5 +1,6 @@
 "use client"
 
+import { Table2, X } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import type { LinearScale } from "@/lib/viz/scale"
 import { formatNumber } from "@/lib/viz/scale"
@@ -45,13 +46,14 @@ interface ChartProps {
   className?: string
 }
 
-export function Chart({ label, height = 280, margin, className, children }: ChartProps) {
+export function Chart({ label, height: requestedHeight = 280, margin, className, children }: ChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>()
   // Math.sin/exp/log can differ in the last digit between Node (server) and the browser, which would
   // trip a hydration mismatch on unrounded SVG coordinates. The plot body is drawn after mount; the
   // svg keeps its full height so nothing shifts.
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
+  const height = width < 430 ? Math.min(166, requestedHeight) : requestedHeight
   const m = { ...DEFAULT_MARGIN, ...margin }
   const innerWidth = Math.max(40, width - m.left - m.right)
   const innerHeight = Math.max(40, height - m.top - m.bottom)
@@ -196,38 +198,61 @@ export function ChartTable({
   columns: readonly string[]
   rows: readonly (readonly (string | number)[])[]
 }) {
+  const ref = useRef<HTMLDialogElement>(null)
   return (
-    <details className="viz-table-twin">
-      <summary>{summary}</summary>
-      <div className="viz-table-scroll">
-        <table>
-          <caption className="sr-only">{caption}</caption>
-          <thead>
-            <tr>
-              {columns.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => (
-              <tr key={i}>
-                {row.map((cell, j) =>
-                  j === 0 ? (
-                    <th key={j} scope="row">
-                      {cell}
-                    </th>
-                  ) : (
-                    <td key={j}>{cell}</td>
-                  ),
-                )}
+    <>
+      <button
+        className="lab-table-trigger"
+        type="button"
+        title={summary}
+        aria-label={summary}
+        aria-haspopup="dialog"
+        onClick={() => ref.current?.showModal()}
+      >
+        <Table2 size={19} />
+      </button>
+      <dialog ref={ref} className="viz-table-twin" aria-label={caption}>
+        <header className="flex items-center justify-between gap-4">
+          <strong>{caption}</strong>
+          <button
+            type="button"
+            className="grid place-items-center"
+            aria-label="Close table"
+            onClick={() => ref.current?.close()}
+          >
+            <X size={18} />
+          </button>
+        </header>
+        <div className="viz-table-scroll">
+          <table>
+            <caption className="sr-only">{caption}</caption>
+            <thead>
+              <tr>
+                {columns.map((column) => (
+                  <th key={column} scope="col">
+                    {column}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </details>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i}>
+                  {row.map((cell, j) =>
+                    j === 0 ? (
+                      <th key={j} scope="row">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={j}>{cell}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </dialog>
+    </>
   )
 }

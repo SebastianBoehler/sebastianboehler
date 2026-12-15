@@ -1,4 +1,4 @@
-import { promptFrames, type PromptFrameId } from "@/components/blog/latentSpaceData"
+import type { PromptFrameId } from "@/components/blog/latentSpaceData"
 import {
   latentHeight,
   orbitPoints,
@@ -87,11 +87,10 @@ export function createLandscapeFigure(
   const ys = range(-2.75, 2.75, 50)
   const z = ys.map((y) => xs.map((x) => latentHeight(x, y)))
   const route = routes[frameId]
-  const frame = promptFrames.find((item) => item.id === frameId) ?? promptFrames[0]
   const destinations = Object.values(routes)
   const path = revealRoute(frameId, progress)
   const endpoint = route.points[route.points.length - 1]
-  const optionPoints = stage === 2 ? orbitPoints(endpoint, 3, 0.22) : []
+  const optionPoints = stage === 2 ? orbitPoints(endpoint, 3, 0.5) : []
   const runPoints = stage === 3 ? runCloud(endpoint) : []
   const contextualPoints = [...optionPoints, ...runPoints]
 
@@ -105,20 +104,18 @@ export function createLandscapeFigure(
         cmin: -1.05,
         cmax: 1.16,
         colorscale: [
-          [0, "#163b6d"],
-          [0.2, "#277c98"],
-          [0.42, "#62ba9d"],
-          [0.63, "#e4d34f"],
-          [0.82, "#f28e2b"],
-          [1, "#c9432f"],
+          [0, "#1c387a"],
+          [0.33, "#3865ca"],
+          [0.66, "#91baff"],
+          [1, "#d2e4ff"],
         ],
         contours: {
-          x: { show: true, start: -3.2, end: 3.2, size: 0.32, color: theme.rule, width: 1 },
-          y: { show: true, start: -2.7, end: 2.7, size: 0.3, color: theme.rule, width: 1 },
+          x: { show: true, start: -3.2, end: 3.2, size: 0.5, color: theme.rule, width: 1 },
+          y: { show: true, start: -2.7, end: 2.7, size: 0.5, color: theme.rule, width: 1 },
           z: { show: true, start: -1.8, end: 1.2, size: 0.22, color: theme.ruleSoft, width: 1, project: { z: true } },
         },
         hoverinfo: "skip",
-        lighting: { ambient: 0.65, diffuse: 0.82, specular: 0.12, roughness: 0.8, fresnel: 0.1 },
+        lighting: { ambient: 0.58, diffuse: 0.57, specular: 0.12, roughness: 0.8, fresnel: 0.1 },
         lightposition: { x: -180, y: -260, z: 420 },
         showscale: false,
       },
@@ -144,20 +141,17 @@ export function createLandscapeFigure(
         mode: "markers",
         x: path.head ? [path.head[0]] : [],
         y: path.head ? [path.head[1]] : [],
-        z: path.head ? [pointHeight(path.head, 0.18)] : [],
+        z: path.head ? [pointHeight(path.head, 0.36)] : [],
         marker: { color: theme.accent, size: 8.2, line: { color: theme.paper, width: 2.5 } },
         hoverinfo: "skip",
         showlegend: false,
       },
       {
         type: "scatter3d",
-        mode: stage === 2 ? "markers+text" : "markers",
+        mode: "markers",
         x: contextualPoints.map(([x]) => x),
         y: contextualPoints.map(([, y]) => y),
-        z: contextualPoints.map((point) => pointHeight(point, 0.28)),
-        text: stage === 2 ? frame.continuations.map((item) => item.label) : undefined,
-        textposition: "top center",
-        textfont: { color: theme.ink, size: 10, family: theme.fontFamily },
+        z: contextualPoints.map((point) => pointHeight(point, 0.62)),
         marker: {
           color: theme.accent,
           size: stage === 2 ? 6.2 : 5.2,
@@ -175,20 +169,15 @@ export function createLandscapeFigure(
       plot_bgcolor: theme.paper,
       scene: {
         aspectmode: "manual",
-        aspectratio: { x: 1.48, y: 1.08, z: 0.66 },
+        aspectratio: { x: 1.85, y: 1.33, z: 0.52 },
         bgcolor: theme.paper,
         camera,
         xaxis: groundAxis(),
         yaxis: groundAxis(),
         zaxis: { ...groundAxis(), range: [-2.2, 1.45], showbackground: true, backgroundcolor: theme.paper },
         annotations: [
-          landscapeAnnotation(route.points[0], "A · shared topic", false, theme, true),
-          ...destinations.map((item) => landscapeAnnotation(
-            item.points[item.points.length - 1],
-            item === route ? `B · ${item.destination}` : item.destination,
-            item === route,
-            theme,
-          )),
+          landscapeAnnotation(route.points[0], "Topic", false, theme, true),
+          landscapeAnnotation(endpoint, route.destination, true, theme),
         ],
       },
       autosize: true,
@@ -203,7 +192,7 @@ export function routeTraceUpdate(frameId: PromptFrameId, progress: number) {
   const path = revealRoute(frameId, progress)
   const line = { x: [path.x], y: [path.y], z: [path.z] }
   const head = path.head
-    ? { x: [[path.head[0]]], y: [[path.head[1]]], z: [[pointHeight(path.head, 0.18)]] }
+    ? { x: [[path.head[0]]], y: [[path.head[1]]], z: [[pointHeight(path.head, 0.36)]] }
     : { x: [[]], y: [[]], z: [[]] }
   return { line, head }
 }
@@ -228,7 +217,7 @@ function revealRoute(frameId: PromptFrameId, progress: number) {
   return {
     x: visible.map(([x]) => x),
     y: visible.map(([, y]) => y),
-    z: visible.map((point) => pointHeight(point, 0.12)),
+    z: visible.map((point) => pointHeight(point, 0.32)),
     head: visible.at(-1),
   }
 }
@@ -255,17 +244,17 @@ function landscapeAnnotation(
   return {
     x: point[0],
     y: point[1],
-    z: pointHeight(point, 0.22),
+    z: pointHeight(point, 0.42),
     text: `<b>${text}</b>`,
     showarrow: true,
     arrowcolor: active ? theme.accent : theme.muted,
     arrowwidth: 1.2,
     arrowhead: 0,
-    ax: isOrigin ? 28 : active ? 34 : -18,
-    ay: active ? -44 : -20,
+    ax: isOrigin ? 0 : 10,
+    ay: active ? -46 : -28,
     bgcolor: theme.paperOverlay,
     borderpad: 2,
-    font: { color: theme.ink, size: active ? 11 : 10, family: theme.fontFamily },
-    opacity: active ? 1 : 0.72,
+    font: { color: theme.ink, size: 12, family: theme.fontFamily },
+    opacity: 1,
   }
 }

@@ -1,7 +1,7 @@
 .root {
   position: relative;
   isolation: isolate;
-  height: 390px;
+  height: clamp(255px, 38svh, 330px);
   overflow: hidden;
   border: 1px solid var(--lab-rule);
   border-radius: 0.2rem;
@@ -14,36 +14,28 @@
 }
 
 .badge,
-.hint,
 .replay,
 .cameraControls {
   position: absolute;
   z-index: 1;
   color: var(--lab-muted);
-}
-
-.badge,
-.replay,
-.cameraControls {
   border: 1px solid var(--lab-rule);
   border-radius: 0.2rem;
   background: var(--lab-paper);
 }
 
 .badge {
-  top: 1rem;
-  left: 1rem;
+  top: .5rem;
+  left: .5rem;
   padding: 0.45rem 0.6rem;
   pointer-events: none;
   font-size: 0.67rem;
   font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .replay {
-  right: 1rem;
-  bottom: 1rem;
+  right: .5rem;
+  bottom: .5rem;
   display: inline-flex;
   gap: 0.4rem;
   align-items: center;
@@ -59,17 +51,9 @@
   border-color: var(--lab-muted);
 }
 
-.hint {
-  bottom: 4.55rem;
-  left: 1rem;
-  pointer-events: none;
-  font-size: 0.7rem;
-  font-weight: 550;
-}
-
 .cameraControls {
-  bottom: 1rem;
-  left: 1rem;
+  bottom: .5rem;
+  left: .5rem;
   display: flex;
   overflow: hidden;
 }
@@ -137,23 +121,13 @@
 
 @media (min-width: 640px) {
   .root {
-    height: 500px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .root {
-    height: 570px;
+    height: clamp(265px, 42svh, 375px);
   }
 }
 
 @media (max-width: 359px) {
   .replay {
     bottom: 4.75rem;
-  }
-
-  .hint {
-    bottom: 8.35rem;
   }
 }
 

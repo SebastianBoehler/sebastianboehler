@@ -41,7 +41,6 @@ export default function LatentLandscapePlot({ frameId, stage }: LatentLandscapeP
         <div role="alert" className={styles.failure}>3D landscape failed to load.</div>
       ) : (
         <>
-          <div className={styles.badge}>Fixed representation map</div>
           <div role="group" aria-label="Landscape view controls" className={styles.cameraControls}>
             <CameraButton
               label="Rotate landscape left"
@@ -70,7 +69,7 @@ export default function LatentLandscapePlot({ frameId, stage }: LatentLandscapeP
               Replay path
             </button>
           )}
-          <span aria-hidden="true" className={styles.hint}>Drag or use view controls</span>
+          <span aria-hidden="true" className={styles.badge}>{landscape.interactive ? "Drag to rotate" : "Loading map…"}</span>
         </>
       )}
     </div>

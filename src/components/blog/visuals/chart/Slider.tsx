@@ -1,6 +1,6 @@
 "use client"
 
-import { useId } from "react"
+import { type CSSProperties, useId } from "react"
 
 export function Slider({
   label,
@@ -10,8 +10,6 @@ export function Slider({
   step = 1,
   onChange,
   format = (v) => String(v),
-  hint,
-  disabled,
 }: {
   label: string
   value: number
@@ -20,28 +18,26 @@ export function Slider({
   step?: number
   onChange: (value: number) => void
   format?: (value: number) => string
-  hint?: string
-  disabled?: boolean
 }) {
   const id = useId()
   return (
-    <div className="lab-slider" data-disabled={disabled || undefined}>
+    <div className="lab-slider">
       <label htmlFor={id}>
         <span>{label}</span>
         <output htmlFor={id}>{format(value)}</output>
       </label>
       <input
         id={id}
+        aria-label={label}
+        style={{ "--fill": `${(100 * (value - min)) / (max - min)}%` } as CSSProperties}
         type="range"
         min={min}
         max={max}
         step={step}
         value={value}
-        disabled={disabled}
         aria-valuetext={format(value)}
         onChange={(event) => onChange(Number(event.target.value))}
       />
-      {hint ? <p>{hint}</p> : null}
     </div>
   )
 }

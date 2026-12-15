@@ -3,12 +3,12 @@ import { ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react"
 import type { Link as Source } from "@/content/work"
 
 export function PageCover({ section, title, description, children }: {
-  section: string; title: string; description: string; children?: React.ReactNode
+  section?: string; title: string; description: string; children?: React.ReactNode
 }) {
   return (
     <header className="folio-cover">
       <div className="folio-shell folio-cover__inner">
-        <p className="folio-index">{section}</p>
+        {section && <p className="folio-index">{section}</p>}
         <div className="folio-cover__main">
           <h1>{title}</h1>
           <p>{description}</p>

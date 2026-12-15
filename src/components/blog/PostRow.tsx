@@ -11,7 +11,6 @@ export function PostRow({ post, featured = false }: { post: BlogPostMeta; featur
     <article className={featured ? "essay-index__entry essay-index__entry--latest" : "essay-index__entry"}>
       <Link className="folio-row essay-index__row" href={`/blog/${post.slug}`} aria-label={`Read ${post.title}`}>
         <div className="folio-index">
-          {featured && <span className="essay-index__latest">Latest essay</span>}
           <time dateTime={post.date}>{dateFormatter.format(new Date(`${post.date}T00:00:00Z`))}</time>
         </div>
         <div><h2>{post.title}</h2><p>{post.description}</p></div>

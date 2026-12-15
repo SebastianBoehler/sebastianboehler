@@ -1,212 +1,74 @@
 "use client"
 
-import { type ReactNode, useMemo, useState } from "react"
-import {
-  DELAY_CHOICES,
-  DELAY_COPY,
-  describeLearningPlan,
-  FEEDBACK_CHOICES,
-  FEEDBACK_COPY,
-  RETRIEVAL_CHOICES,
-  RETRIEVAL_COPY,
-  type Feedback,
-  type Retrieval,
-  type ReturnDelay,
-} from "@/components/blog/learningFeedbackModel"
-import {
-  ConceptLab,
-  type LabInsight,
-} from "@/components/blog/visuals/ConceptLab"
-import {
-  Annotation,
-  ComparisonRows,
-  SegmentedChoice,
-} from "@/components/blog/visuals/VisualPrimitives"
+import { useState } from "react"
+import { ConceptLab } from "./visuals/ConceptLab"
+import { SegmentedChoice } from "./visuals/VisualPrimitives"
 
-export default function LearningFeedbackVisual() {
-  const [retrieval, setRetrieval] = useState<Retrieval>("recall")
-  const [feedback, setFeedback] = useState<Feedback>("explain")
-  const [returnDelay, setReturnDelay] = useState<ReturnDelay>("two-days")
-  const retrievalCopy = RETRIEVAL_COPY[retrieval]
-  const feedbackCopy = FEEDBACK_COPY[feedback]
-  const delayCopy = DELAY_COPY[returnDelay]
-  const plan = useMemo(
-    () => describeLearningPlan(retrieval, feedback, returnDelay),
-    [feedback, retrieval, returnDelay],
-  )
-  const insights: LabInsight[] = [
-    {
-      label: "Retrieval",
-      body: retrievalCopy.insight,
-      tone: retrieval === "recall" ? "accent" : "default",
-    },
-    {
-      label: "Feedback",
-      body: feedbackCopy.insight,
-      tone: feedback === "explain" ? "intervention" : "default",
-    },
-    { label: "Spacing", body: delayCopy.insight },
-  ]
+const moves = [
+  { id: "read", label: "Read again", detail: "Follow the proof with the solution open. Which steps look familiar?" },
+  { id: "recall", label: "Try from memory", detail: "Cover the proof. Write down each step until you get stuck." },
+] as const
+const checks = [
+  { id: "none", label: "Skip", detail: "Move on. A mistake can survive until the next attempt." },
+  {
+    id: "answer",
+    label: "Check result",
+    detail: "Compare the conclusions. Two proofs can agree even if one skips a step.",
+  },
+  { id: "explain", label: "Explain", detail: "Find the first step you can’t justify. Which assumption makes it work?" },
+] as const
+const delays = [
+  { id: "same", label: "Today", detail: "Try again now. The last line may still be fresh in your mind." },
+  { id: "days", label: "In 2 days", detail: "Try again in two days. Can you reconstruct the difficult step?" },
+  { id: "week", label: "In a week", detail: "Write the proof next week, starting with a blank page." },
+] as const
 
-  const comparisonRows = [
-    {
-      label: "What feels easy now?",
-      baseline: "The page looks familiar while it is still visible.",
-      changed:
-        retrieval === "recall"
-          ? "Producing an answer reveals what is actually available."
-          : "The material becomes more familiar, but retrieval remains untested.",
-    },
-    {
-      label: "What happens to errors?",
-      baseline: "No prediction is made, so the gap stays hidden.",
-      changed: feedbackCopy.purpose,
-    },
-    {
-      label: "What does the return show?",
-      baseline:
-        "Forgetting is discovered only when the knowledge is needed later.",
-      changed: delayCopy.purpose,
-    },
-  ]
-
-  return (
-    <ConceptLab
-      title="Build a learning loop, not a study score"
-      description="Choose a first move, a feedback response, and a return interval. The timeline shows what each decision makes observable without pretending to measure memory as a percentage."
-      methodology="Qualitative study plan"
-      insights={insights}
-      caption="A teaching comparison, not a biological memory model. The useful evidence is whether the learner retrieves, receives actionable feedback, repairs the gap, and can retrieve again after a delay."
-    >
-      <fieldset>
-        <legend className="lab-kicker">Plan the next study cycle</legend>
-        <div className="mt-4 grid gap-5 lg:grid-cols-3">
-          <ChoiceGroup label="First move">
-            <SegmentedChoice
-              label="Choose the first study move"
-              choices={RETRIEVAL_CHOICES}
-              value={retrieval}
-              onChange={setRetrieval}
-            />
-          </ChoiceGroup>
-          <ChoiceGroup label="After the attempt">
-            <SegmentedChoice
-              label="Choose the feedback type"
-              choices={FEEDBACK_CHOICES}
-              value={feedback}
-              onChange={setFeedback}
-            />
-          </ChoiceGroup>
-          <ChoiceGroup label="Return interval">
-            <SegmentedChoice
-              label="Choose when to return"
-              choices={DELAY_CHOICES}
-              value={returnDelay}
-              onChange={setReturnDelay}
-            />
-          </ChoiceGroup>
-        </div>
-      </fieldset>
-
-      <section className="mt-8">
-        <p className="sr-only" aria-live="polite" aria-atomic="true">
-          {plan.label}. {plan.note}
-        </p>
-        <div className="flex flex-col gap-4 border-y border-[var(--lab-rule)] py-5 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="lab-kicker">Study timeline</p>
-            <h3 className="mt-2 text-lg font-semibold text-[var(--lab-ink)]">
-              {plan.label}
-            </h3>
-          </div>
-          <p className="max-w-md text-sm leading-6 text-[var(--lab-muted)]">
-            {plan.note}
-          </p>
-        </div>
-
-        <ol className="divide-y divide-[var(--lab-rule)]">
-          <TimelineStep
-            index="01"
-            when="Start"
-            action="Study one worked example or explanation."
-            purpose="Create an initial model of the idea."
-          />
-          <TimelineStep
-            index="02"
-            when="Before checking"
-            action={retrievalCopy.action}
-            purpose={retrievalCopy.purpose}
-          />
-          <TimelineStep
-            index="03"
-            when="After the attempt"
-            action={feedbackCopy.action}
-            purpose={feedbackCopy.purpose}
-          />
-          <TimelineStep
-            index="04"
-            when={delayCopy.label}
-            action="Attempt the same idea again without looking first."
-            purpose={delayCopy.purpose}
-          />
-        </ol>
-
-        <div className="mt-7">
-          <ComparisonRows rows={comparisonRows} />
-        </div>
-
-        <div className="mt-6">
-          <Annotation label="Best next adjustment" tone={plan.tone}>
-            {plan.adjustment}
-          </Annotation>
-        </div>
-      </section>
-    </ConceptLab>
-  )
-}
-
-function ChoiceGroup({
+function StudyChoice({
   label,
-  children,
+  choices,
+  onChange,
+  index,
 }: {
   label: string
-  children: ReactNode
+  choices: readonly { id: string; label: string; detail: string }[]
+  index: number
+  onChange: (index: number) => void
 }) {
   return (
-    <div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.04em] text-[var(--lab-muted)]">
-        {label}
-      </p>
-      {children}
-    </div>
+    <li className="grid items-center gap-x-6 gap-y-2 sm:grid-cols-[19rem_1fr]">
+      <SegmentedChoice
+        label={label}
+        choices={choices}
+        value={choices[index].id}
+        onChange={(id) => onChange(choices.findIndex((item) => item.id === id))}
+      />
+      <p>{choices[index].detail}</p>
+    </li>
   )
 }
 
-function TimelineStep({
-  index,
-  when,
-  action,
-  purpose,
-}: {
-  index: string
-  when: string
-  action: string
-  purpose: string
-}) {
+export default function LearningFeedbackVisual() {
+  const [move, setMove] = useState(1)
+  const [check, setCheck] = useState(2)
+  const [delay, setDelay] = useState(1)
+  const advice =
+    move === 0
+      ? "Before checking, close the book. Otherwise you only find out what you can recall on your return."
+      : check === 0
+        ? "Check the proof before you repeat it. You could be practising an error."
+        : check === 1
+          ? "Try justifying each line. A correct conclusion can hide a faulty argument."
+          : delay === 0
+            ? "Add a later attempt to see what you remember once the solution is less familiar."
+            : "If the proof comes back easily, try a longer gap. If you can’t get started, shorten it."
+
   return (
-    <li className="grid gap-2 py-4 sm:grid-cols-[2.5rem_9rem_minmax(0,1fr)] sm:gap-4">
-      <span className="font-mono text-xs font-semibold text-[var(--lab-accent)]">
-        {index}
-      </span>
-      <strong className="text-sm text-[var(--lab-ink)]">{when}</strong>
-      <span>
-        <span className="block text-sm font-medium text-[var(--lab-ink)]">
-          {action}
-        </span>
-        <span className="mt-1 block text-sm leading-6 text-[var(--lab-muted)]">
-          {purpose}
-        </span>
-      </span>
-    </li>
+    <ConceptLab title="How would you practise a proof?" result={advice}>
+      <ol className="grid gap-5">
+        <StudyChoice label="First pass" choices={moves} index={move} onChange={setMove} />
+        <StudyChoice label="Feedback" choices={checks} index={check} onChange={setCheck} />
+        <StudyChoice label="Next attempt" choices={delays} index={delay} onChange={setDelay} />
+      </ol>
+    </ConceptLab>
   )
 }

@@ -6,6 +6,9 @@ I’m a computer science master’s student at the University of Tübingen and a
 
 ## Research
 
+**[Reusing optimised designs across gravitational-wave interferometer topologies](https://arxiv.org/abs/2612.25103)**<br>
+Learn2Design 2026 · arXiv preprint
+
 **[Financial Forecasting from Documents Under a Fixed Inference Budget](https://arxiv.org/abs/2612.09951)**<br>
 Agenthon 2026 · arXiv preprint · [Code](https://github.com/SebastianBoehler/agenthon-2026-t4-analysis)
 

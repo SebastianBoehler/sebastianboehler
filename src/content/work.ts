@@ -40,6 +40,7 @@ export type Project = {
   links: readonly Link[]
 }
 
+const learn2designPreprint: Link = { label: "arXiv", href: "https://arxiv.org/abs/2612.25103" }
 const agenthonPreprint: Link = { label: "arXiv", href: "https://arxiv.org/abs/2612.09951" }
 const agenthonCode: Link = { label: "Code", href: "https://github.com/SebastianBoehler/agenthon-2026-t4-analysis" }
 
@@ -87,6 +88,7 @@ export const neuripsCompetitions: readonly NeuripsCompetition[] = [
     summary:
       "Optimizers that design gravitational-wave detector interferometers in a differentiable simulator. I built a faster JAX simulator backend and presented my approach in an oral presentation and a poster in Sydney.",
     links: [
+      learn2designPreprint,
       { label: "Official leaderboard", href: "https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/competition_data/round4/leaderboard.csv" },
       { label: "Competition", href: "https://github.com/artificial-scientist-lab/Learn2Design-2026" },
     ],
@@ -124,6 +126,13 @@ export const competitions: readonly Competition[] = [
 ]
 
 export const publications: readonly Publication[] = [
+  {
+    title: "Reusing optimised designs across gravitational-wave interferometer topologies",
+    summary: "Tests whether settings from previously optimised detectors help design interferometers with new optical layouts.",
+    venue: "Learn2Design 2026 · arXiv preprint",
+    year: 2026,
+    links: [learn2designPreprint],
+  },
   {
     summary: "Our agent forecasts financial outcomes and quotes the passages that support each prediction.",
     title: "Financial Forecasting from Documents Under a Fixed Inference Budget",

@@ -41,6 +41,7 @@ export type Project = {
 }
 
 const learn2designPreprint: Link = { label: "arXiv", href: "https://arxiv.org/abs/2612.25103" }
+const learn2designCode: Link = { label: "Code", href: "https://github.com/SebastianBoehler/Learn2Design-2026-research" }
 const agenthonPreprint: Link = { label: "arXiv", href: "https://arxiv.org/abs/2612.09951" }
 const agenthonCode: Link = { label: "Code", href: "https://github.com/SebastianBoehler/agenthon-2026-t4-analysis" }
 
@@ -131,7 +132,7 @@ export const publications: readonly Publication[] = [
     summary: "Tests whether settings from previously optimised detectors help design interferometers with new optical layouts.",
     venue: "Learn2Design 2026 · arXiv preprint",
     year: 2026,
-    links: [learn2designPreprint],
+    links: [learn2designPreprint, learn2designCode],
   },
   {
     summary: "Our agent forecasts financial outcomes and quotes the passages that support each prediction.",

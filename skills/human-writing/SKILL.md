@@ -110,6 +110,32 @@ Return the requested text or review. Flag material ambiguity or meaning that cou
 Suggest durable skill changes when feedback reveals a recurring improvement, without turning a
 context-specific preference into a universal rule.
 
+## Whole-paper review
+
+Use for a research manuscript or substantial technical report when asked to assess the whole manuscript
+or prepare it for submission, not for correspondence, captions in isolation, or targeted copyedits.
+Review the argument before polishing the prose.
+
+1. **Find the contribution.** State the problem, why it is hard, and what the paper establishes in
+   two or three sentences. The abstract and introduction should make the same bounded claim.
+   Move implementation details to Methods. If a paragraph cannot be summed up in one sentence,
+   check whether it is doing two jobs.
+2. **Trace the evidence.** Map each headline claim to a figure, table, run or source. Check the
+   baseline, conditions, uncertainty and limitations that matter. Flag missing evidence, relevant
+   failures and confounded comparisons; do not turn an outcome into a causal claim. Verify that
+   cited sources support the precise sentence and distinguish unchecked from unsupported claims.
+3. **Skim like a reader.** Read the abstract, headings, key figures and captions without the body.
+   Check that the metric, comparison, conditions and takeaway are intelligible. If available, check
+   the compiled PDF against the source for mismatched numbers, broken references or unreadable
+   labels. Say what you could not check. Leave layout polish until the substance is stable.
+4. **Give the author decisions, not a rewrite.** Lead with material issues, locations and minimal
+   fixes. Rewrite only when asked and allowed. Before submission or substantive drafting, verify
+   the venue and track's AI-use and disclosure rules; do not assume permission when unknown.
+
+Adapted from the [Zhuang Liu Lab writing guide](https://github.com/zlab-princeton-internal/writing-guide)
+and its [figure guide](https://github.com/zlab-princeton-internal/figure-guide). See the
+[fictional paper-review fixture](evals/paper-review.md) for a causal-claim and scope check.
+
 ## Sources for these practices
 
 Using the author's goals and samples as guidance draws on [Li et al.'s human–AI writing study](https://arxiv.org/abs/2610.37916v2)

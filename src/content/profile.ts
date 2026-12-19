@@ -2,6 +2,7 @@ export type TimelineItem = {
   organization: string
   role: string
   period: string
+  organizationHref?: string
 }
 
 export type ProfileLink = {
@@ -35,6 +36,10 @@ export const experience: readonly TimelineItem[] = [
   { organization: "LI.FI", role: "Backend Developer", period: "Jul 2022–Jul 2023" },
   { organization: "Remotly", role: "Full-Stack Developer", period: "Dec 2020–May 2021" },
   { organization: "Boehler IT Solutions", role: "Freelance Full-Stack Developer", period: "Jan 2020–Jul 2022" },
+]
+
+export const leadership: readonly TimelineItem[] = [
+  { organization: "Tübingen Quant Society", organizationHref: "https://tuequant.de/", role: "Co-founder", period: "2026–present" },
 ]
 
 export const education: readonly TimelineItem[] = [

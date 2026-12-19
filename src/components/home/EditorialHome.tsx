@@ -1,6 +1,6 @@
 import Link from "next/link"
 import type { CSSProperties, ReactNode } from "react"
-import { education, experience, profile } from "@/content/profile"
+import { education, experience, leadership, profile } from "@/content/profile"
 import { competitions, projects, publications } from "@/content/work"
 import type { Competition, Link as WorkLink } from "@/content/work"
 import { quadrupedDemo } from "@/components/site/WorkArtifacts"
@@ -128,10 +128,13 @@ export function EditorialHome({ posts }: { posts: BlogPostMeta[] }) {
       </Section>
 
       <div className="academic-pair">
-        <Section id="background" title="Experience & education">
+        <Section id="background" title="Background">
           <ul>
-            {[experience[0], experience[1], ...education].map(({ organization, role, period }) => (
-              <li key={organization}><strong>{role}</strong> · {period}<p>{organization}</p></li>
+            {[experience[0], experience[1], ...leadership, ...education].map(({ organization, organizationHref, role, period }) => (
+              <li key={organization}>
+                <strong>{role}</strong> · {period}
+                <p>{organizationHref ? <a href={organizationHref}>{organization}</a> : organization}</p>
+              </li>
             ))}
           </ul>
         </Section>
